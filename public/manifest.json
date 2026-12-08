@@ -1,0 +1,17 @@
+{
+  "name": "HSE English Trainer",
+  "short_name": "HSE English",
+  "description": "Личный мобильный тренажёр подготовки к независимому экзамену по английскому ВШЭ",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#1D4ED8",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
