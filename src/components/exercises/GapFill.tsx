@@ -1,4 +1,5 @@
 import type { GapFillExercise } from '../../types/curriculum';
+import { normalizeAnswer } from '../../engine/checker';
 
 interface Props {
   exercise: GapFillExercise;
@@ -6,6 +7,7 @@ interface Props {
   locked: boolean;
   isCorrect?: boolean;
   onChange: (val: string) => void;
+  onSubmit?: () => void;
 }
 
 export function GapFill({
@@ -14,6 +16,7 @@ export function GapFill({
   locked,
   isCorrect,
   onChange,
+  onSubmit,
 }: Props) {
   const parts = exercise.sentenceWithGap.split('___');
   const before = parts[0] ?? '';
@@ -44,7 +47,7 @@ export function GapFill({
           {exercise.options.map((opt) => {
             const isSelected = value === opt;
             const isRightOpt = exercise.acceptedAnswers.some(
-              (a) => a.toLowerCase() === opt.toLowerCase(),
+              (a) => normalizeAnswer(a) === normalizeAnswer(opt),
             );
             let cls =
               'bg-white border-slate-200 text-slate-800 hover:border-blue-400';
@@ -85,11 +88,23 @@ export function GapFill({
             disabled={locked}
             value={value}
             onChange={(e) => onChange(e.target.value)}
+            onKeyDown={(e) => {
+              if (
+                e.key === 'Enter' &&
+                !locked &&
+                value.trim().length > 0 &&
+                onSubmit
+              ) {
+                e.preventDefault();
+                onSubmit();
+              }
+            }}
+            enterKeyHint="done"
             placeholder={exercise.placeholder ?? 'Введи ответ на английском...'}
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
-            className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-[16px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
+            className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
           />
         </div>
       )}

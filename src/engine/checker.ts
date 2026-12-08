@@ -21,7 +21,7 @@ export function normalizeAnswer(input: string): string {
     .replace(/[–—]/g, '-')
     .replace(/\s+/g, ' ')
     .replace(/\s+([,.;:?!])/g, '$1')
-    .replace(/[.!?]+$/g, '')
+    .replace(/[.!?,;:]+$/g, '')
     .trim();
 }
 
@@ -98,9 +98,12 @@ export function checkMatching(
   const allMatched = matchedPairIds.length === exercise.pairs.length;
   return {
     isCorrect: allMatched && !hadMistake,
-    correctDisplay: exercise.pairs
-      .map((p) => `${p.left} — ${p.right}`)
-      .join('; '),
+    correctDisplay: hadMistake
+      ? ''
+      : exercise.pairs.map((p) => `${p.left} — ${p.right}`).join('; '),
+    feedback: hadMistake
+      ? 'Все пары найдены, но по ходу были промахи — добавили задание в Банк ошибок для закрепления.'
+      : undefined,
   };
 }
 

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   CheckCircle2,
+  ClipboardCheck,
   HelpCircle,
   Sparkles,
   X,
@@ -42,21 +43,24 @@ export function LessonRunner({
   onExit,
 }: Props) {
   const [stepIndex, setStepIndex] = useState(0);
+  const [gradedTotal, setGradedTotal] = useState(0);
   const [correctCount, setCorrectCount] = useState(0);
   const [finished, setFinished] = useState(false);
 
   // Per-step state
   const [showHint, setShowHint] = useState(false);
   const [checkResult, setCheckResult] = useState<CheckResult | null>(null);
+  const [isSelfCheckResult, setIsSelfCheckResult] = useState(false);
   const [mcSelected, setMcSelected] = useState<string | null>(null);
   const [errSelected, setErrSelected] = useState<number | null>(null);
   const [chipIndices, setChipIndices] = useState<number[]>([]);
   const [gapValue, setGapValue] = useState('');
   const [matchedIds, setMatchedIds] = useState<string[]>([]);
-  const [matchingHadMistake, setMatchingHadMistake] = useState(false);
+  const [matchingMistakeCount, setMatchingMistakeCount] = useState(0);
   const [openText, setOpenText] = useState('');
   const [openRevealed, setOpenRevealed] = useState(false);
   const [openChecklist, setOpenChecklist] = useState<boolean[]>([]);
+  const [openMarkedForRetry, setOpenMarkedForRetry] = useState(false);
 
   const exercise: Exercise | undefined = lesson.exercises[stepIndex];
   const total = lesson.exercises.length;
@@ -64,15 +68,17 @@ export function LessonRunner({
   const resetStepState = () => {
     setShowHint(false);
     setCheckResult(null);
+    setIsSelfCheckResult(false);
     setMcSelected(null);
     setErrSelected(null);
     setChipIndices([]);
     setGapValue('');
     setMatchedIds([]);
-    setMatchingHadMistake(false);
+    setMatchingMistakeCount(0);
     setOpenText('');
     setOpenRevealed(false);
     setOpenChecklist([]);
+    setOpenMarkedForRetry(false);
   };
 
   const canCheck = (): boolean => {
@@ -94,9 +100,28 @@ export function LessonRunner({
   };
 
   const handleCheck = () => {
-    if (!exercise) return;
+    if (!exercise || checkResult !== null) return;
     let result: CheckResult;
 
+    if (exercise.type === 'open_write') {
+      setIsSelfCheckResult(true);
+      result = {
+        isCorrect: !openMarkedForRetry,
+        correctDisplay: '',
+        feedback: openMarkedForRetry
+          ? 'Задание добавлено в Банк ошибок, чтобы вернуться и переписать его позже.'
+          : 'Самопроверка завершена. Если хочешь детальный разбор — скопируй ответ мне в чат.',
+      };
+      setCheckResult(result);
+      if (openMarkedForRetry) {
+        onRecordMistake(lesson.id, exercise.id);
+      } else {
+        onClearMistake(exercise.id);
+      }
+      return;
+    }
+
+    setIsSelfCheckResult(false);
     switch (exercise.type) {
       case 'multiple_choice':
         result = checkMultipleChoice(exercise, mcSelected ?? '');
@@ -114,23 +139,12 @@ export function LessonRunner({
         result = checkGapFill(exercise, gapValue);
         break;
       case 'matching':
-        result = checkMatching(exercise, matchedIds, matchingHadMistake);
+        result = checkMatching(exercise, matchedIds, matchingMistakeCount > 0);
         break;
-      case 'open_write': {
-        const allChecked =
-          exercise.checklist.length > 0 &&
-          exercise.checklist.every((_, i) => Boolean(openChecklist[i]));
-        result = {
-          isCorrect: true,
-          correctDisplay: allChecked
-            ? 'Отлично! Все пункты чек-листа выполнены.'
-            : 'Ответ сравнён с эталоном. Если есть сомнения — скопируй его мне в чат.',
-        };
-        break;
-      }
     }
 
     setCheckResult(result);
+    setGradedTotal((t) => t + 1);
 
     if (result.isCorrect) {
       setCorrectCount((c) => c + 1);
@@ -142,7 +156,8 @@ export function LessonRunner({
 
   const handleNext = () => {
     if (stepIndex + 1 >= total) {
-      const accuracy = total > 0 ? Math.round((correctCount / total) * 100) : 100;
+      const accuracy =
+        gradedTotal > 0 ? Math.round((correctCount / gradedTotal) * 100) : 100;
       setFinished(true);
       onComplete(accuracy);
     } else {
@@ -152,8 +167,22 @@ export function LessonRunner({
     }
   };
 
+  const handleExitRequest = () => {
+    if (stepIndex > 0 && !finished) {
+      if (
+        !window.confirm(
+          'Выйти из урока? Прогресс текущего прохождения не сохранится.',
+        )
+      ) {
+        return;
+      }
+    }
+    onExit();
+  };
+
   if (finished) {
-    const accuracy = total > 0 ? Math.round((correctCount / total) * 100) : 100;
+    const accuracy =
+      gradedTotal > 0 ? Math.round((correctCount / gradedTotal) * 100) : 100;
     return (
       <div className="min-h-dvh max-w-lg mx-auto px-4 flex flex-col justify-center safe-top safe-bottom">
         <div className="bg-white border border-slate-200 rounded-3xl p-6 text-center space-y-5 shadow-xs">
@@ -170,13 +199,15 @@ export function LessonRunner({
           <div className="grid grid-cols-2 gap-3">
             <div className="bg-slate-50 rounded-2xl p-3.5">
               <div className="text-2xl font-bold text-blue-700">{accuracy}%</div>
-              <div className="text-xs text-slate-500 mt-0.5">Точность</div>
+              <div className="text-xs text-slate-500 mt-0.5">
+                Точность (автопроверка)
+              </div>
             </div>
             <div className="bg-slate-50 rounded-2xl p-3.5">
               <div className="text-2xl font-bold text-slate-900">
-                {correctCount}/{total}
+                {correctCount}/{gradedTotal}
               </div>
-              <div className="text-xs text-slate-500 mt-0.5">Верно</div>
+              <div className="text-xs text-slate-500 mt-0.5">Верно с 1 раза</div>
             </div>
           </div>
 
@@ -217,7 +248,7 @@ export function LessonRunner({
         <div className="flex items-center gap-3">
           <button
             type="button"
-            onClick={onExit}
+            onClick={handleExitRequest}
             className="p-2 -ml-2 rounded-xl text-slate-500 hover:bg-slate-200/60"
             aria-label="Выйти из урока"
           >
@@ -236,7 +267,11 @@ export function LessonRunner({
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 px-4 pt-4 pb-36 space-y-4">
+      <main
+        className={`flex-1 px-4 pt-4 space-y-4 transition-all ${
+          checkResult ? 'pb-72' : 'pb-28'
+        }`}
+      >
         {/* Meta & Hint */}
         <div className="flex items-center justify-between gap-2">
           <span
@@ -249,9 +284,9 @@ export function LessonRunner({
             <button
               type="button"
               onClick={() => setShowHint((v) => !v)}
-              className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-blue-700"
+              className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-blue-700 py-1.5 px-2 -mr-2 rounded-lg"
             >
-              <HelpCircle className="w-3.5 h-3.5" />
+              <HelpCircle className="w-4 h-4" />
               Подсказка
             </button>
           )}
@@ -267,11 +302,14 @@ export function LessonRunner({
           </div>
         )}
 
-        {exercise.chart && <ChartCard chart={exercise.chart} />}
+        {exercise.chart && (
+          <ChartCard key={`chart-${exercise.id}`} chart={exercise.chart} />
+        )}
 
         {/* Active Exercise */}
         {exercise.type === 'multiple_choice' && (
           <MultipleChoice
+            key={exercise.id}
             exercise={exercise}
             selectedId={mcSelected}
             locked={checkResult !== null}
@@ -281,6 +319,7 @@ export function LessonRunner({
 
         {exercise.type === 'error_spotter' && (
           <ErrorSpotter
+            key={exercise.id}
             exercise={exercise}
             selectedIndex={errSelected}
             locked={checkResult !== null}
@@ -290,6 +329,7 @@ export function LessonRunner({
 
         {exercise.type === 'chip_builder' && (
           <ChipBuilder
+            key={exercise.id}
             exercise={exercise}
             selectedIndices={chipIndices}
             locked={checkResult !== null}
@@ -299,31 +339,37 @@ export function LessonRunner({
 
         {exercise.type === 'gap_fill' && (
           <GapFill
+            key={exercise.id}
             exercise={exercise}
             value={gapValue}
             locked={checkResult !== null}
             isCorrect={checkResult?.isCorrect}
             onChange={setGapValue}
+            onSubmit={handleCheck}
           />
         )}
 
         {exercise.type === 'matching' && (
           <Matching
+            key={exercise.id}
             exercise={exercise}
             matchedIds={matchedIds}
+            mistakeCount={matchingMistakeCount}
             locked={checkResult !== null}
             onMatch={(id) => setMatchedIds((prev) => [...prev, id])}
-            onWrongAttempt={() => setMatchingHadMistake(true)}
+            onWrongAttempt={() => setMatchingMistakeCount((c) => c + 1)}
           />
         )}
 
         {exercise.type === 'open_write' && (
           <OpenWrite
+            key={exercise.id}
             exercise={exercise}
             lessonTitle={lesson.title}
             text={openText}
             revealed={openRevealed}
             checkedItems={openChecklist}
+            markedForRetry={openMarkedForRetry}
             onChangeText={setOpenText}
             onReveal={() => setOpenRevealed(true)}
             onToggleChecklist={(idx) =>
@@ -333,6 +379,7 @@ export function LessonRunner({
                 return next;
               })
             }
+            onToggleRetry={() => setOpenMarkedForRetry((v) => !v)}
           />
         )}
       </main>
@@ -341,21 +388,32 @@ export function LessonRunner({
       <footer
         className={`fixed bottom-0 inset-x-0 z-30 border-t transition-colors ${
           checkResult
-            ? checkResult.isCorrect
-              ? 'bg-emerald-50 border-emerald-200'
-              : 'bg-rose-50 border-rose-200'
+            ? isSelfCheckResult
+              ? 'bg-blue-50 border-blue-200'
+              : checkResult.isCorrect
+                ? 'bg-emerald-50 border-emerald-200'
+                : 'bg-rose-50 border-rose-200'
             : 'bg-[#FAF9F6]/95 backdrop-blur-xs border-slate-200'
         }`}
       >
         <div className="max-w-lg mx-auto px-4 pt-3 safe-bottom space-y-3">
           {checkResult && (
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 max-h-[38dvh] overflow-y-auto pr-1">
               <div
                 className={`flex items-center gap-2 text-sm font-bold ${
-                  checkResult.isCorrect ? 'text-emerald-800' : 'text-rose-800'
+                  isSelfCheckResult
+                    ? 'text-blue-900'
+                    : checkResult.isCorrect
+                      ? 'text-emerald-800'
+                      : 'text-rose-800'
                 }`}
               >
-                {checkResult.isCorrect ? (
+                {isSelfCheckResult ? (
+                  <>
+                    <ClipboardCheck className="w-5 h-5 shrink-0" />
+                    Самопроверка завершена
+                  </>
+                ) : checkResult.isCorrect ? (
                   <>
                     <CheckCircle2 className="w-5 h-5 shrink-0" />
                     Верно!
@@ -367,8 +425,13 @@ export function LessonRunner({
                   </>
                 )}
               </div>
+              {checkResult.feedback && (
+                <p className="text-xs font-medium text-slate-800 leading-relaxed">
+                  {checkResult.feedback}
+                </p>
+              )}
               {!checkResult.isCorrect && checkResult.correctDisplay && (
-                <div className="text-xs text-rose-900 bg-white/70 rounded-lg px-2.5 py-1.5 border border-rose-200">
+                <div className="text-xs text-rose-900 bg-white/75 rounded-lg px-2.5 py-1.5 border border-rose-200">
                   <span className="font-semibold">Правильный вариант: </span>
                   {checkResult.correctDisplay}
                 </div>
@@ -395,9 +458,11 @@ export function LessonRunner({
               type="button"
               onClick={handleNext}
               className={`w-full py-3.5 rounded-xl text-white font-semibold text-[15px] active:scale-[0.99] transition-all ${
-                checkResult.isCorrect
-                  ? 'bg-emerald-600 hover:bg-emerald-700'
-                  : 'bg-rose-600 hover:bg-rose-700'
+                isSelfCheckResult
+                  ? 'bg-blue-600 hover:bg-blue-700'
+                  : checkResult.isCorrect
+                    ? 'bg-emerald-600 hover:bg-emerald-700'
+                    : 'bg-rose-600 hover:bg-rose-700'
               }`}
             >
               {stepIndex + 1 >= total ? 'Завершить урок' : 'Дальше'}

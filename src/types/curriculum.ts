@@ -42,6 +42,14 @@ export interface LineChartData {
   unit: string;
   xLabels: string[];
   series: LineChartSeries[];
+  hidePointLabels?: boolean;
+}
+
+export interface PieChartData {
+  kind: 'pie';
+  title: string;
+  subtitle?: string;
+  items: { label: string; value: number; color: string }[];
 }
 
 export interface TableChartData {
@@ -52,7 +60,11 @@ export interface TableChartData {
   rows: string[][];
 }
 
-export type ChartSpec = BarChartData | LineChartData | TableChartData;
+export type ChartSpec =
+  | BarChartData
+  | LineChartData
+  | PieChartData
+  | TableChartData;
 
 interface BaseExercise {
   id: string;

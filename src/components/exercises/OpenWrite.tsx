@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Copy, Eye } from 'lucide-react';
+import { BookmarkPlus, Check, Copy, Eye } from 'lucide-react';
 import type { OpenWriteExercise } from '../../types/curriculum';
 import { formatOpenWriteForChat } from '../../engine/checker';
 
@@ -9,9 +9,11 @@ interface Props {
   text: string;
   revealed: boolean;
   checkedItems: boolean[];
+  markedForRetry: boolean;
   onChangeText: (val: string) => void;
   onReveal: () => void;
   onToggleChecklist: (idx: number) => void;
+  onToggleRetry: () => void;
 }
 
 export function OpenWrite({
@@ -20,9 +22,11 @@ export function OpenWrite({
   text,
   revealed,
   checkedItems,
+  markedForRetry,
   onChangeText,
   onReveal,
   onToggleChecklist,
+  onToggleRetry,
 }: Props) {
   const [copied, setCopied] = useState(false);
 
@@ -44,7 +48,6 @@ export function OpenWrite({
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Fallback for older Safari
       window.prompt('Скопируй текст для отправки в чат:', formatted);
     }
   };
@@ -64,7 +67,7 @@ export function OpenWrite({
             exercise.placeholder ??
             'Напиши 1–2 предложения на английском, опираясь на данные...'
           }
-          className="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-white text-[15px] leading-relaxed text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+          className="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-white text-base leading-relaxed text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
         />
         <div className="flex items-center justify-between text-xs text-slate-500 px-1">
           <span>Слов: {wordCount}</span>
@@ -137,24 +140,41 @@ export function OpenWrite({
             })}
           </div>
 
-          {/* Copy for Chat Review */}
-          <button
-            type="button"
-            onClick={handleCopyForChat}
-            className="w-full py-3 px-4 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:text-blue-800 text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
-          >
-            {copied ? (
-              <>
-                <Check className="w-4 h-4 text-emerald-600" />
-                Скопировано! Вставь мне в чат для разбора
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4" />
-                Скопировать ответ для проверки в чат
-              </>
-            )}
-          </button>
+          {/* Actions */}
+          <div className="space-y-2">
+            <button
+              type="button"
+              onClick={handleCopyForChat}
+              className="w-full py-3 px-4 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:text-blue-800 text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-4 h-4 text-emerald-600" />
+                  Скопировано! Вставь мне в чат для разбора
+                </>
+              ) : (
+                <>
+                  <Copy className="w-4 h-4" />
+                  Скопировать ответ для проверки в чат
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={onToggleRetry}
+              className={`w-full py-2.5 px-4 rounded-xl border text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors ${
+                markedForRetry
+                  ? 'border-amber-300 bg-amber-50 text-amber-900'
+                  : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300'
+              }`}
+            >
+              <BookmarkPlus className="w-4 h-4" />
+              {markedForRetry
+                ? 'Отмечено: добавится в Банк ошибок для переписывания'
+                : 'Добавить в Банк ошибок, чтобы переписать позже'}
+            </button>
+          </div>
         </div>
       )}
     </div>

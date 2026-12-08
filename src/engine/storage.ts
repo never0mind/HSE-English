@@ -64,13 +64,17 @@ export function recordMistake(
   exerciseId: string,
 ): TrainerState {
   const existing = state.mistakes[exerciseId];
+  const resolvedLessonId =
+    lessonId === '__mistakes__' && existing?.lessonId
+      ? existing.lessonId
+      : lessonId;
   return {
     ...state,
     mistakes: {
       ...state.mistakes,
       [exerciseId]: {
         exerciseId,
-        lessonId,
+        lessonId: resolvedLessonId,
         wrongCount: (existing?.wrongCount ?? 0) + 1,
         lastWrongAt: new Date().toISOString(),
       },
@@ -124,8 +128,10 @@ export function parseImportedState(jsonText: string): TrainerState | null {
       parsed.version !== 1 ||
       typeof parsed.lessons !== 'object' ||
       parsed.lessons === null ||
+      Array.isArray(parsed.lessons) ||
       typeof parsed.mistakes !== 'object' ||
-      parsed.mistakes === null
+      parsed.mistakes === null ||
+      Array.isArray(parsed.mistakes)
     ) {
       return null;
     }

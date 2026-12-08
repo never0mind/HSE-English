@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CURRICULUM_MODULES } from './data/module1_task1';
+import { ALL_MODULES } from './data';
 import type { Exercise, Lesson } from './types/curriculum';
 import {
   clearMistake,
@@ -26,7 +26,7 @@ export function App() {
 
   const exerciseById = useMemo(() => {
     const map = new Map<string, Exercise>();
-    for (const mod of CURRICULUM_MODULES) {
+    for (const mod of ALL_MODULES) {
       for (const lesson of mod.lessons) {
         for (const ex of lesson.exercises) {
           map.set(ex.id, ex);
@@ -36,12 +36,14 @@ export function App() {
     return map;
   }, []);
 
-  const handleStartMistakes = () => {
-    const mistakeExercises = Object.values(state.mistakes)
+  const validMistakeExercises = useMemo(() => {
+    return Object.values(state.mistakes)
       .map((m) => exerciseById.get(m.exerciseId))
       .filter((e): e is Exercise => Boolean(e));
+  }, [state.mistakes, exerciseById]);
 
-    if (mistakeExercises.length === 0) return;
+  const handleStartMistakes = () => {
+    if (validMistakeExercises.length === 0) return;
 
     const virtualLesson: Lesson = {
       id: '__mistakes__',
@@ -49,11 +51,14 @@ export function App() {
       order: 0,
       title: 'Банк ошибок',
       subtitle: 'Повторение заданий, в которых были промахи',
-      estimatedMinutes: Math.max(2, Math.ceil(mistakeExercises.length * 0.7)),
+      estimatedMinutes: Math.max(
+        2,
+        Math.ceil(validMistakeExercises.length * 0.7),
+      ),
       source: 'tutor_pdf',
       keyTakeaway:
         'Ошибочные задания автоматически удаляются из банка, как только ты решаешь их верно.',
-      exercises: mistakeExercises,
+      exercises: validMistakeExercises,
     };
 
     setIsMistakeMode(true);
@@ -63,6 +68,7 @@ export function App() {
   if (activeLesson) {
     return (
       <LessonRunner
+        key={activeLesson.id}
         lesson={activeLesson}
         isMistakeMode={isMistakeMode}
         onRecordMistake={(lessonId, exerciseId) => {
@@ -87,8 +93,9 @@ export function App() {
   return (
     <>
       <ModuleMap
-        modules={CURRICULUM_MODULES}
+        modules={ALL_MODULES}
         state={state}
+        validMistakeCount={validMistakeExercises.length}
         onStartLesson={(lesson) => {
           setIsMistakeMode(false);
           setActiveLesson(lesson);

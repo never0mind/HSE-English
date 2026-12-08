@@ -13,6 +13,7 @@ import type { TrainerState } from '../engine/storage';
 interface Props {
   modules: Module[];
   state: TrainerState;
+  validMistakeCount: number;
   onStartLesson: (lesson: Lesson) => void;
   onStartMistakes: () => void;
   onOpenBackup: () => void;
@@ -21,11 +22,12 @@ interface Props {
 export function ModuleMap({
   modules,
   state,
+  validMistakeCount,
   onStartLesson,
   onStartMistakes,
   onOpenBackup,
 }: Props) {
-  const mistakeCount = Object.keys(state.mistakes).length;
+  const mistakeCount = validMistakeCount;
   const totalLessons = modules.reduce((acc, m) => acc + m.lessons.length, 0);
   const completedLessons = modules.reduce(
     (acc, m) =>
@@ -197,9 +199,9 @@ export function ModuleMap({
             Дальше по плану (добавим через чат)
           </div>
           <p className="leading-relaxed">
-            Уроки 1.4–1.6 (тренды, предлоги, сравнения, полные эссе), затем 8 типов
-            графиков из курса Е. Сорокиной, Модуль 2 (Writing Task 2) и 16 сетов
-            Quizlet в формате контекстных заданий.
+            Модуль 1 полностью охватывает 26 страниц памятки репетитора. Дальше —
+            8 типов графиков из курса Е. Сорокиной, Модуль 2 (Writing Task 2) и
+            16 сетов Quizlet в формате контекстных заданий.
           </p>
         </section>
       </main>

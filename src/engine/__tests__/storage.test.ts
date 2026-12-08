@@ -17,6 +17,10 @@ describe('storage engine', () => {
     state = recordMistake(state, 'l1', 'e1');
     expect(state.mistakes['e1']?.wrongCount).toBe(2);
 
+    state = recordMistake(state, '__mistakes__', 'e1');
+    expect(state.mistakes['e1']?.wrongCount).toBe(3);
+    expect(state.mistakes['e1']?.lessonId).toBe('l1');
+
     state = clearMistake(state, 'e1');
     expect(state.mistakes['e1']).toBeUndefined();
   });
@@ -46,5 +50,8 @@ describe('storage engine', () => {
     expect(parsed?.lessons['l1']?.bestAccuracy).toBe(85);
     expect(parsed?.mistakes['e2']?.wrongCount).toBe(1);
     expect(parseImportedState('not json')).toBeNull();
+    expect(
+      parseImportedState(JSON.stringify({ version: 1, lessons: [], mistakes: [] })),
+    ).toBeNull();
   });
 });

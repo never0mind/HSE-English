@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, Copy, Download, RotateCcw, Upload, X } from 'lucide-react';
 import type { TrainerState } from '../engine/storage';
 import { exportStateJson, parseImportedState } from '../engine/storage';
@@ -14,6 +14,14 @@ export function BackupModal({ state, onImport, onReset, onClose }: Props) {
   const [importText, setImportText] = useState('');
   const [status, setStatus] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
 
   const handleCopyJson = async () => {
     try {
@@ -50,6 +58,9 @@ export function BackupModal({ state, onImport, onReset, onClose }: Props) {
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Прогресс и резервная копия"
       className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
       onClick={onClose}
     >
@@ -113,8 +124,8 @@ export function BackupModal({ state, onImport, onReset, onClose }: Props) {
             rows={3}
             value={importText}
             onChange={(e) => setImportText(e.target.value)}
-            placeholder='Вставь сюда скопированный JSON...'
-            className="w-full rounded-xl border border-slate-200 p-2.5 text-xs font-mono text-slate-800 focus:outline-none focus:border-blue-600"
+            placeholder="Вставь сюда скопированный JSON..."
+            className="w-full rounded-xl border border-slate-200 p-2.5 text-base font-mono text-slate-800 focus:outline-none focus:border-blue-600"
           />
           <button
             type="button"

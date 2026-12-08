@@ -14,6 +14,7 @@ describe('checker engine', () => {
     expect(normalizeAnswer('  Accounted   for. ')).toBe('accounted for');
     expect(normalizeAnswer('It’s  a  figure!')).toBe("it's a figure");
     expect(normalizeAnswer('Overall , both rose.')).toBe('overall, both rose');
+    expect(normalizeAnswer('respectively,')).toBe('respectively');
   });
 
   it('checks multiple choice accurately', () => {

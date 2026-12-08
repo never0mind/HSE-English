@@ -39,6 +39,12 @@ describe('curriculum integrity', () => {
           if (ex.type === 'gap_fill') {
             expect(ex.sentenceWithGap).toContain('___');
             expect(ex.acceptedAnswers.length).toBeGreaterThan(0);
+            if (ex.placeholder) {
+              const lowerPlaceholder = ex.placeholder.toLowerCase();
+              for (const ans of ex.acceptedAnswers) {
+                expect(lowerPlaceholder).not.toContain(ans.toLowerCase());
+              }
+            }
           }
           if (ex.type === 'matching') {
             expect(ex.pairs.length).toBeGreaterThanOrEqual(2);
