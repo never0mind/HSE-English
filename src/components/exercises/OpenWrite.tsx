@@ -8,6 +8,7 @@ interface Props {
   lessonTitle: string;
   text: string;
   revealed: boolean;
+  locked: boolean;
   checkedItems: boolean[];
   markedForRetry: boolean;
   onChangeText: (val: string) => void;
@@ -21,6 +22,7 @@ export function OpenWrite({
   lessonTitle,
   text,
   revealed,
+  locked,
   checkedItems,
   markedForRetry,
   onChangeText,
@@ -53,27 +55,25 @@ export function OpenWrite({
   };
 
   return (
-    <div className="space-y-4">
-      <div className="bg-blue-50/70 border border-blue-100 rounded-xl px-3.5 py-2.5 text-sm text-blue-950 leading-snug">
+    <div className="space-y-3.5">
+      <p className="text-sm text-slate-600 leading-relaxed">
         {exercise.taskInstruction}
-      </div>
+      </p>
 
       <div className="space-y-1.5">
         <textarea
           rows={4}
+          disabled={locked}
           value={text}
           onChange={(e) => onChangeText(e.target.value)}
           placeholder={
-            exercise.placeholder ??
-            'Напиши 1–2 предложения на английском, опираясь на данные...'
+            exercise.placeholder ?? 'Напиши 1–2 предложения на английском...'
           }
-          className="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-white text-base leading-relaxed text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+          className="w-full px-4 py-3 rounded-2xl border border-slate-300 bg-white text-base leading-relaxed text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50 disabled:text-slate-600"
         />
-        <div className="flex items-center justify-between text-xs text-slate-500 px-1">
+        <div className="flex items-center justify-between text-xs text-slate-400 px-1 tabular-nums">
           <span>Слов: {wordCount}</span>
-          {exercise.minWords && (
-            <span>Ориентир: от {exercise.minWords} слов</span>
-          )}
+          {exercise.minWords && <span>от {exercise.minWords} слов</span>}
         </div>
       </div>
 
@@ -82,38 +82,30 @@ export function OpenWrite({
           type="button"
           disabled={wordCount < 3}
           onClick={onReveal}
-          className="w-full py-3 px-4 rounded-xl border border-blue-200 bg-blue-50 text-blue-800 font-medium text-sm inline-flex items-center justify-center gap-2 hover:bg-blue-100 disabled:opacity-45 transition-colors"
+          className="tactile-btn w-full py-3 px-4 rounded-xl border border-blue-200 bg-blue-50 text-blue-800 font-medium text-sm inline-flex items-center justify-center gap-2 hover:bg-blue-100 disabled:opacity-45"
         >
           <Eye className="w-4 h-4" />
-          Сравнить с эталоном и чек-листом
+          Показать эталон и чек-лист
         </button>
       ) : (
-        <div className="space-y-3.5 animate-fadeIn">
+        <div className="space-y-3 animate-fadeIn">
           {/* Model Answer */}
           <div className="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-2">
-            <div className="text-xs font-semibold uppercase tracking-wide text-emerald-800">
-              Эталон из памятки
+            <div className="text-[11px] font-semibold uppercase tracking-wide text-emerald-800">
+              Эталон
             </div>
             <p className="text-sm text-slate-900 leading-relaxed font-medium">
               {exercise.modelAnswer}
             </p>
             {exercise.alternativeAnswer && (
-              <div className="pt-2 border-t border-emerald-200/70">
-                <div className="text-[11px] font-semibold uppercase tracking-wide text-emerald-700 mb-0.5">
-                  Альтернативная формулировка
-                </div>
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  {exercise.alternativeAnswer}
-                </p>
-              </div>
+              <p className="text-sm text-slate-600 leading-relaxed pt-2 border-t border-emerald-200/70">
+                {exercise.alternativeAnswer}
+              </p>
             )}
           </div>
 
-          {/* Interactive Self-Check Checklist */}
-          <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5">
-            <div className="text-xs font-semibold uppercase tracking-wide text-slate-600">
-              Проверь себя по чек-листу:
-            </div>
+          {/* Checklist */}
+          <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2 tactile-card">
             {exercise.checklist.map((item, idx) => {
               const checked = Boolean(checkedItems[idx]);
               return (
@@ -121,7 +113,7 @@ export function OpenWrite({
                   key={idx}
                   type="button"
                   onClick={() => onToggleChecklist(idx)}
-                  className="w-full text-left flex items-start gap-2.5 py-1 text-sm text-slate-800"
+                  className="w-full text-left flex items-start gap-2.5 py-1 text-sm"
                 >
                   <span
                     className={`mt-0.5 w-5 h-5 shrink-0 rounded-md border flex items-center justify-center transition-colors ${
@@ -141,38 +133,39 @@ export function OpenWrite({
           </div>
 
           {/* Actions */}
-          <div className="space-y-2">
+          <div className="grid grid-cols-1 gap-2">
             <button
               type="button"
               onClick={handleCopyForChat}
-              className="w-full py-3 px-4 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:text-blue-800 text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
+              className="tactile-btn w-full py-3 px-4 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:text-blue-800 text-sm font-medium inline-flex items-center justify-center gap-2"
             >
               {copied ? (
                 <>
                   <Check className="w-4 h-4 text-emerald-600" />
-                  Скопировано! Вставь мне в чат для разбора
+                  Скопировано — вставь в чат
                 </>
               ) : (
                 <>
                   <Copy className="w-4 h-4" />
-                  Скопировать ответ для проверки в чат
+                  Скопировать для проверки в чат
                 </>
               )}
             </button>
 
             <button
               type="button"
+              disabled={locked}
               onClick={onToggleRetry}
-              className={`w-full py-2.5 px-4 rounded-xl border text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors ${
+              className={`w-full py-2.5 px-4 rounded-xl border text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60 ${
                 markedForRetry
                   ? 'border-amber-300 bg-amber-50 text-amber-900'
-                  : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300'
+                  : 'border-transparent text-slate-500 hover:bg-slate-100'
               }`}
             >
               <BookmarkPlus className="w-4 h-4" />
               {markedForRetry
-                ? 'Отмечено: добавится в Банк ошибок для переписывания'
-                : 'Добавить в Банк ошибок, чтобы переписать позже'}
+                ? 'Добавится в Банк ошибок для переписывания'
+                : 'Переписать позже (в Банк ошибок)'}
             </button>
           </div>
         </div>

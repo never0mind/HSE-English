@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+:root {
+  --bg-paper: #faf9f6;
+  --surface: #ffffff;
+  --border-subtle: #e2e8f0;
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --accent: #1d4ed8;
+}
+
 @layer base {
   html,
   body {
@@ -7,8 +16,8 @@
       -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI",
       Roboto, sans-serif;
     -webkit-tap-highlight-color: transparent;
-    background-color: #faf9f6;
-    color: #0f172a;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
   }
 }
 
@@ -18,6 +27,20 @@
 
 .safe-top {
   padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.tactile-card {
+  box-shadow: 0 2px 0 0 rgba(15, 23, 42, 0.05);
+}
+
+.tactile-btn {
+  box-shadow: 0 2px 0 0 rgba(15, 23, 42, 0.08);
+  transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 0 rgba(15, 23, 42, 0.06);
 }
 
 @keyframes fadeIn {
@@ -32,5 +55,5 @@
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.2s ease-out both;
+  animation: fadeIn 0.18s ease-out both;
 }

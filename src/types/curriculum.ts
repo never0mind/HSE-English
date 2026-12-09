@@ -140,6 +140,13 @@ export type Exercise =
   | MatchingExercise
   | OpenWriteExercise;
 
+export interface LessonBrief {
+  /** 3–4 crisp formula → meaning bullets shown before practice & in 1-tap cheat sheet */
+  bullets: { formula: string; note: string }[];
+  /** Single most common exam trap to avoid */
+  watchOut: string;
+}
+
 export interface Lesson {
   id: string;
   moduleId: string;
@@ -149,6 +156,7 @@ export interface Lesson {
   estimatedMinutes: number;
   source: SourceTag;
   sourcePages?: string;
+  brief?: LessonBrief;
   keyTakeaway: string;
   exercises: Exercise[];
 }

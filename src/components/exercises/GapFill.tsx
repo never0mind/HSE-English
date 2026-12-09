@@ -24,7 +24,7 @@ export function GapFill({
 
   return (
     <div className="space-y-4">
-      <div className="bg-white border border-slate-200 rounded-2xl p-4 text-[16px] leading-relaxed text-slate-800">
+      <div className="bg-white border border-slate-200 rounded-2xl p-4 text-[16px] leading-relaxed text-slate-800 tactile-card">
         <span>{before}</span>
         <span
           className={`inline-block mx-1 px-2.5 py-0.5 rounded-lg border font-semibold min-w-20 text-center ${
@@ -50,7 +50,7 @@ export function GapFill({
               (a) => normalizeAnswer(a) === normalizeAnswer(opt),
             );
             let cls =
-              'bg-white border-slate-200 text-slate-800 hover:border-blue-400';
+              'bg-white border-slate-200 text-slate-800 hover:border-slate-300';
             if (locked) {
               if (isRightOpt) {
                 cls =
@@ -58,7 +58,7 @@ export function GapFill({
               } else if (isSelected && !isRightOpt) {
                 cls = 'bg-rose-50 border-rose-400 text-rose-900';
               } else {
-                cls = 'bg-white border-slate-200 text-slate-400';
+                cls = 'bg-white border-slate-200/70 text-slate-400';
               }
             } else if (isSelected) {
               cls =
@@ -71,7 +71,7 @@ export function GapFill({
                 type="button"
                 disabled={locked}
                 onClick={() => onChange(opt)}
-                className={`px-3.5 py-3 min-h-12 rounded-xl border text-sm transition-all active:scale-[0.98] ${cls}`}
+                className={`tactile-btn px-3.5 py-3 min-h-12 rounded-2xl border text-sm ${cls}`}
               >
                 {opt}
               </button>
@@ -79,34 +79,29 @@ export function GapFill({
           })}
         </div>
       ) : (
-        <div className="space-y-1.5">
-          <label className="block text-xs text-slate-500">
-            Введи слово/фразу (тренируем правописание):
-          </label>
-          <input
-            type="text"
-            disabled={locked}
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            onKeyDown={(e) => {
-              if (
-                e.key === 'Enter' &&
-                !locked &&
-                value.trim().length > 0 &&
-                onSubmit
-              ) {
-                e.preventDefault();
-                onSubmit();
-              }
-            }}
-            enterKeyHint="done"
-            placeholder={exercise.placeholder ?? 'Введи ответ на английском...'}
-            autoCapitalize="none"
-            autoCorrect="off"
-            spellCheck={false}
-            className="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
-          />
-        </div>
+        <input
+          type="text"
+          disabled={locked}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={(e) => {
+            if (
+              e.key === 'Enter' &&
+              !locked &&
+              value.trim().length > 0 &&
+              onSubmit
+            ) {
+              e.preventDefault();
+              onSubmit();
+            }
+          }}
+          enterKeyHint="done"
+          placeholder={exercise.placeholder ?? 'Ответ на английском...'}
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          className="w-full px-4 py-3.5 rounded-2xl border border-slate-300 bg-white text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
+        />
       )}
     </div>
   );

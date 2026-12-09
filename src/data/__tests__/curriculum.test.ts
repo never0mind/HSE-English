@@ -15,6 +15,9 @@ describe('curriculum integrity', () => {
         expect(lessonIds.has(lesson.id)).toBe(false);
         lessonIds.add(lesson.id);
         expect(lesson.exercises.length).toBeGreaterThan(0);
+        expect(lesson.brief).toBeDefined();
+        expect(lesson.brief?.bullets.length).toBeGreaterThanOrEqual(3);
+        expect(lesson.brief?.watchOut.trim().length).toBeGreaterThan(10);
 
         for (const ex of lesson.exercises) {
           expect(exerciseIds.has(ex.id)).toBe(false);

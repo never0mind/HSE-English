@@ -13,11 +13,32 @@ export const CURRICULUM_MODULES: Module[] = [
         moduleId: 'module-1-task1',
         order: 1,
         title: 'Алгоритм, время и Overview',
-        subtitle:
-          'Что писать в каждом абзаце, какое время выбрать и как не испортить Overview',
+        subtitle: '4 абзаца, выбор времени, главный обзор без цифр',
         estimatedMinutes: 5,
         source: 'tutor_pdf',
         sourcePages: 'стр. 1–4',
+        brief: {
+          bullets: [
+            {
+              formula: 'Intro → Overview → Body 1 → Body 2',
+              note: '4 абзаца, без отдельного Conclusion',
+            },
+            {
+              formula: 'The chart illustrates / compares…',
+              note: 'Вводный глагол всегда в Present Simple',
+            },
+            {
+              formula: 'Overall, it is clear that…',
+              note: 'Старт Overview: главные тренды и лидеры',
+            },
+            {
+              formula: 'Past Simple vs Present Simple',
+              note: 'Прошлые годы → Past; типичный день → Present',
+            },
+          ],
+          watchOut:
+            'В Overview не пиши точные цифры (42%) и личное мнение (in my opinion).',
+        },
         keyTakeaway:
           'В Overview выносим 2–3 главных тренда или лидера/аутсайдера БЕЗ точных цифр и без личного мнения. Время всегда привязано к датам на графике.',
         exercises: [
@@ -177,12 +198,33 @@ export const CURRICULUM_MODULES: Module[] = [
         id: 'm1-l2-figure-and-shares',
         moduleId: 'module-1-task1',
         order: 2,
-        title: 'Ловушка «figure» и доли/проценты',
-        subtitle:
-          'Как правильно использовать figure for, не путать percent/percentage и описывать доли',
+        title: 'Ловушка «figure» и доли',
+        subtitle: 'figure for vs of, percent/percentage, account for',
         estimatedMinutes: 6,
         source: 'tutor_pdf',
         sourcePages: 'стр. 5–9',
+        brief: {
+          bullets: [
+            {
+              formula: 'the figure FOR + категория · a figure OF + число',
+              note: 'FOR = категория (for Ozon), OF = число (of 35,000)',
+            },
+            {
+              formula: '40 percent / a large percentage',
+              note: 'percent только с числом; percentage / proportion — без',
+            },
+            {
+              formula: 'accounted for / made up / represented / constituted',
+              note: '4 равноценных глагола для долей и процентов',
+            },
+            {
+              formula: '25% = a quarter · 33% = a third · 48% = just under half',
+              note: 'Словесные дроби, чтобы не повторять сухие проценты',
+            },
+          ],
+          watchOut:
+            'Не пиши «the figure of Ozon» и не совмещай «the figure for the percentage of».',
+        },
         keyTakeaway:
           'Различай предлоги: the figure FOR + категория (the figure for Ozon), но a figure OF + число (a figure of 40,000). Число идёт с percent (35%), а существительное без числа — percentage / proportion. Для доли работают account for, make up, represent, constitute.',
         exercises: [
@@ -208,8 +250,7 @@ export const CURRICULUM_MODULES: Module[] = [
             type: 'multiple_choice',
             source: 'tutor_pdf',
             sourceRef: 'стр. 5–6',
-            prompt:
-              'В памятке есть два разных предлога со словом figure. Какая пара написана ПРАВИЛЬНО?',
+            prompt: 'Какая пара предлогов со словом figure написана правильно?',
             options: [
               {
                 id: 'a',
@@ -275,25 +316,21 @@ export const CURRICULUM_MODULES: Module[] = [
               'С прилагательными (a large / small / high ...) всегда используется существительное «percentage» (или «proportion»), а не «percent».',
           },
           {
-            id: 'm1-l2-e4',
-            type: 'gap_fill',
+            id: 'm1-l2-e6',
+            type: 'matching',
             source: 'tutor_pdf',
-            sourceRef: 'стр. 8–9',
-            prompt:
-              'Впиши глагол в Past Simple со значением «составлять долю» (тренируем правописание)',
-            hint: 'Подойдёт любой из 4 глаголов памятки (стр. 8–9): a... f..., m... u..., r..., c...',
-            sentenceWithGap:
-              'Online marketplaces ___ 45% of total retail spending in 2023.',
-            inputMode: 'type',
-            placeholder: 'Введи глагол в Past Simple...',
-            acceptedAnswers: [
-              'accounted for',
-              'made up',
-              'represented',
-              'constituted',
-            ],
+            sourceRef: 'стр. 9',
+            prompt: 'Соотнеси точный процент с естественным словесным эквивалентом',
             explanation:
-              'В памятке (стр. 8–9) даны 4 равноценных глагола для долей: accounted for, made up, represented, constituted. Чередуй их, чтобы избегать повторов.',
+              'Умение заменять «сухие» проценты дробями (a quarter, just under half, a third) заметно поднимает оценку за Lexical Resource.',
+            leftHeader: 'Процент',
+            rightHeader: 'Эквивалент',
+            pairs: [
+              { id: '25', left: '25%', right: 'a quarter' },
+              { id: '33', left: '33%', right: 'a third' },
+              { id: '48', left: '48%', right: 'just under half' },
+              { id: '52', left: '52%', right: 'just over half' },
+            ],
           },
           {
             id: 'm1-l2-e5',
@@ -329,28 +366,31 @@ export const CURRICULUM_MODULES: Module[] = [
               'Коротко, академично и без лишних слов: [Категория] + accounted for + [X%] + of [целое].',
           },
           {
-            id: 'm1-l2-e6',
-            type: 'matching',
+            id: 'm1-l2-e4',
+            type: 'gap_fill',
             source: 'tutor_pdf',
-            sourceRef: 'стр. 9',
-            prompt: 'Соотнеси точный процент с естественным словесным эквивалентом',
-            explanation:
-              'Умение заменять «сухие» проценты дробями (a quarter, just under half, a third) заметно поднимает оценку за Lexical Resource.',
-            leftHeader: 'Процент',
-            rightHeader: 'Эквивалент',
-            pairs: [
-              { id: '25', left: '25%', right: 'a quarter' },
-              { id: '33', left: '33%', right: 'a third' },
-              { id: '48', left: '48%', right: 'just under half' },
-              { id: '52', left: '52%', right: 'just over half' },
+            sourceRef: 'стр. 8–9',
+            prompt: 'Впиши глагол в Past Simple со значением «составлять долю»',
+            hint: 'Подойдёт любой из 4 глаголов памятки (стр. 8–9): a... f..., m... u..., r..., c...',
+            sentenceWithGap:
+              'Online marketplaces ___ 45% of total retail spending in 2023.',
+            inputMode: 'type',
+            placeholder: 'Введи глагол в Past Simple...',
+            acceptedAnswers: [
+              'accounted for',
+              'made up',
+              'represented',
+              'constituted',
             ],
+            explanation:
+              'В памятке (стр. 8–9) даны 4 равноценных глагола для долей: accounted for, made up, represented, constituted. Чередуй их, чтобы избегать повторов.',
           },
           {
             id: 'm1-l2-e7',
             type: 'open_write',
             source: 'tutor_pdf',
             sourceRef: 'стр. 8–9',
-            prompt: 'Опиши две самые крупные доли на диаграмме выше',
+            prompt: 'Опиши две самые крупные доли на этой диаграмме',
             taskInstruction:
               'Напиши 1–2 предложения про Writing (42%) и Reading (28%). Используй «accounted for» или «the figure for».',
             minWords: 15,
@@ -385,15 +425,53 @@ export const CURRICULUM_MODULES: Module[] = [
         id: 'm1-l3-numbers-ranking-verbs',
         moduleId: 'module-1-task1',
         order: 3,
-        title: 'Цифры, рейтинги и базовые глаголы',
-        subtitle:
-          'Как называть стартовые и итоговые значения, лидеров и обгон без повторов «was»',
+        title: 'Цифры, рейтинги и глаголы',
+        subtitle: 'stand at, rank first, followed by, fewest vs least',
         estimatedMinutes: 6,
         source: 'tutor_pdf',
         sourcePages: 'стр. 10–12',
+        brief: {
+          bullets: [
+            {
+              formula: 'stood at + число',
+              note: 'Точное значение в точке (вместо «was»)',
+            },
+            {
+              formula: 'ranked first, at X% · by far the largest',
+              note: 'Лидер рейтинга и заметный отрыв',
+            },
+            {
+              formula: '…, followed closely by Y',
+              note: 'Плавный переход ко 2-му месту',
+            },
+            {
+              formula: 'fewest + исчисл. / least + неисчисл.',
+              note: 'the fewest visitors vs spent the least',
+            },
+          ],
+          watchOut:
+            'После stand и rank ставим предлог AT (stood at 40%), а не «in» или «on».',
+        },
         keyTakeaway:
           'Вместо однообразного «was 40%» чередуй stand at, have a figure of, rank first/second/last, be followed by и тематические глаголы (attract visitors, spend money on) — и помни разницу fewest (исчисл.) vs least (неисчисл.).',
         exercises: [
+          {
+            id: 'm1-l3-e4',
+            type: 'matching',
+            source: 'tutor_pdf',
+            sourceRef: 'стр. 10–12',
+            prompt: 'Соедини английскую конструкцию с её функцией',
+            explanation:
+              'Эти 4 конструкции со стр. 10–12 закрывают большую часть описаний рейтингов, лидеров и тематических показателей.',
+            leftHeader: 'Конструкция',
+            rightHeader: 'Функция',
+            pairs: [
+              { id: 'rank', left: 'ranked first, at 38%', right: 'Назвать 1-е место в рейтинге с цифрой' },
+              { id: 'follow', left: 'was followed by', right: 'Показать порядок категорий (следующий за лидером)' },
+              { id: 'byfar', left: 'was by far the largest category', right: 'Подчеркнуть лидера с большим отрывом' },
+              { id: 'attract', left: 'attracted the most visitors', right: 'Сделать саму компанию подлежащим с тематическим глаголом' },
+            ],
+          },
           {
             id: 'm1-l3-e1',
             type: 'error_spotter',
@@ -412,22 +490,6 @@ export const CURRICULUM_MODULES: Module[] = [
               'Устойчивая связка для фиксации значения в конкретной точке — «stand AT + число» (stood at 6.5%).',
           },
           {
-            id: 'm1-l3-e2',
-            type: 'gap_fill',
-            source: 'tutor_pdf',
-            sourceRef: 'стр. 10',
-            prompt:
-              'Впиши 2 слова в Past Simple со значением «находиться на уровне» (правописание)',
-            hint: 'Неправильный глагол stand в прошедшем времени + предлог',
-            sentenceWithGap:
-              'In 2018, the number of applicants ___ 12,000.',
-            inputMode: 'type',
-            placeholder: 'Введи 2 слова на английском...',
-            acceptedAnswers: ['stood at'],
-            explanation:
-              '«stood at» — отличный способ назвать конкретную цифру без скучного «was».',
-          },
-          {
             id: 'm1-l3-e3',
             type: 'multiple_choice',
             source: 'tutor_pdf',
@@ -443,23 +505,6 @@ export const CURRICULUM_MODULES: Module[] = [
             correctOptionId: 'b',
             explanation:
               'Правило со стр. 12: «fewest» используем с исчисляемыми существительными (the fewest visitors), а «least» — с неисчисляемыми или как наречие (spent the least on food).',
-          },
-          {
-            id: 'm1-l3-e4',
-            type: 'matching',
-            source: 'tutor_pdf',
-            sourceRef: 'стр. 10–12',
-            prompt: 'Соедини английскую конструкцию из памятки с её функцией',
-            explanation:
-              'Эти 4 конструкции со стр. 10–12 закрывают большую часть описаний рейтингов, лидеров и тематических показателей.',
-            leftHeader: 'Конструкция',
-            rightHeader: 'Функция',
-            pairs: [
-              { id: 'rank', left: 'ranked first, at 38%', right: 'Назвать 1-е место в рейтинге с цифрой' },
-              { id: 'follow', left: 'was followed by', right: 'Показать порядок категорий (следующий за лидером)' },
-              { id: 'byfar', left: 'was by far the largest category', right: 'Подчеркнуть лидера с большим отрывом' },
-              { id: 'attract', left: 'attracted the most visitors', right: 'Сделать саму компанию подлежащим с тематическим глаголом' },
-            ],
           },
           {
             id: 'm1-l3-e5',
@@ -481,6 +526,21 @@ export const CURRICULUM_MODULES: Module[] = [
             ],
             explanation:
               'Причастный оборот «, followed closely by ...» позволяет соединить 1-е и 2-е место в одно плавное предложение.',
+          },
+          {
+            id: 'm1-l3-e2',
+            type: 'gap_fill',
+            source: 'tutor_pdf',
+            sourceRef: 'стр. 10',
+            prompt: 'Впиши 2 слова в Past Simple со значением «находиться на уровне»',
+            hint: 'Неправильный глагол stand в прошедшем времени + предлог',
+            sentenceWithGap:
+              'In 2018, the number of applicants ___ 12,000.',
+            inputMode: 'type',
+            placeholder: 'Введи 2 слова на английском...',
+            acceptedAnswers: ['stood at'],
+            explanation:
+              '«stood at» — отличный способ назвать конкретную цифру без скучного «was».',
           },
           {
             id: 'm1-l3-e6',
@@ -521,12 +581,33 @@ export const CURRICULUM_MODULES: Module[] = [
         id: 'm1-l4-trends-prepositions-time',
         moduleId: 'module-1-task1',
         order: 4,
-        title: 'Тренды, числа и предлоги времени',
-        subtitle:
-          '3 модели описания динамики, предлоги by/of/to/at, приближения и частые ловушки времени',
+        title: 'Тренды, числа и предлоги',
+        subtitle: 'by vs of, приближения, between/from, before + V-ing',
         estimatedMinutes: 7,
         source: 'tutor_pdf',
         sourcePages: 'стр. 13–18',
+        brief: {
+          bullets: [
+            {
+              formula: 'increased sharply / a sharp increase',
+              note: 'Чередуй «глагол + наречие» и «прил. + существительное»',
+            },
+            {
+              formula: 'глагол + BY · сущ. + OF · итог → TO',
+              note: 'increased BY 20k · an increase OF 20k · rose TO 40k',
+            },
+            {
+              formula: 'peaked at X · before + V-ing',
+              note: 'Пик и переход без Past Simple (before falling, не before fell)',
+            },
+            {
+              formula: 'just under / nearly · between X AND Y · FOR 3 hours',
+              note: 'Приближения и жёсткие пары предлогов времени',
+            },
+          ],
+          watchOut:
+            'Ошибки-магниты: «between 2010 to 2020» (нужно AND) и «during two years» (нужно FOR).',
+        },
         keyTakeaway:
           'Запомни пары предлогов: increased BY 20,000 (глагол) vs an increase OF 20,000 (существительное); between X AND Y, но from X TO Y; for three years (длительность), а не during three years.',
         exercises: [
@@ -626,22 +707,6 @@ export const CURRICULUM_MODULES: Module[] = [
               'Длительность (сколько времени держалось состояние) всегда передаётся предлогом FOR (for three hours / for three years), а не during.',
           },
           {
-            id: 'm1-l4-e6',
-            type: 'gap_fill',
-            source: 'tutor_pdf',
-            sourceRef: 'стр. 14',
-            prompt:
-              'Впиши 2 слова в Past Simple со значением «достичь максимума на уровне» (правописание)',
-            hint: 'Глагол peak в прошедшем времени + предлог',
-            sentenceWithGap:
-              'Visitor numbers ___ 70,000 at 20:00 before falling sharply.',
-            inputMode: 'type',
-            placeholder: 'Введи 2 слова на английском...',
-            acceptedAnswers: ['peaked at'],
-            explanation:
-              '«peaked at + число» — компактная замена для «reached a peak of + число».',
-          },
-          {
             id: 'm1-l4-e7',
             type: 'chip_builder',
             source: 'tutor_pdf',
@@ -661,6 +726,21 @@ export const CURRICULUM_MODULES: Module[] = [
             ],
             explanation:
               'После «before» при одном и том же подлежащем ставим герундий (before falling slightly), а вместо повторения года используем «the following year».',
+          },
+          {
+            id: 'm1-l4-e6',
+            type: 'gap_fill',
+            source: 'tutor_pdf',
+            sourceRef: 'стр. 14',
+            prompt: 'Впиши 2 слова в Past Simple со значением «достичь максимума на уровне»',
+            hint: 'Глагол peak в прошедшем времени + предлог',
+            sentenceWithGap:
+              'Visitor numbers ___ 70,000 at 20:00 before falling sharply.',
+            inputMode: 'type',
+            placeholder: 'Введи 2 слова на английском...',
+            acceptedAnswers: ['peaked at'],
+            explanation:
+              '«peaked at + число» — компактная замена для «reached a peak of + число».',
           },
           {
             id: 'm1-l4-e8',
@@ -700,15 +780,53 @@ export const CURRICULUM_MODULES: Module[] = [
         id: 'm1-l5-comparisons-pp-linkers',
         moduleId: 'module-1-task1',
         order: 5,
-        title: 'Сравнения, процентные пункты и связки',
-        subtitle:
-          'that/those, percentage points vs %, кратные сравнения, глаголы по теме и пунктуация связок',
+        title: 'Сравнения, p.p. и связки',
+        subtitle: 'that for, percentage points, compared with, however',
         estimatedMinutes: 7,
         source: 'tutor_pdf',
         sourcePages: 'стр. 19–23',
+        brief: {
+          bullets: [
+            {
+              formula: 'higher than THAT for B (мн. ч. — THOSE)',
+              note: 'Сравнивай показатель с показателем, не с названием компании',
+            },
+            {
+              formula: '38% − 27% = 11 percentage points',
+              note: 'Разница процентов — это p.p., а не «11%»',
+            },
+            {
+              formula: 'twice as MANY (исчисл.) / MUCH (неисчисл.) … as',
+              note: 'Кратные сравнения',
+            },
+            {
+              formula: 'Despite / In contrast to + сущ. · whereas + предложение',
+              note: 'После compared with и respectively соблюдай порядок цифр',
+            },
+          ],
+          watchOut:
+            'Не соединяй два предложения запятой с however — ставь точку (. However,) или точку с запятой (; however,).',
+        },
         keyTakeaway:
           'Сравнивай показатель с показателем (that for B, не просто B). Разница между 38% и 27% — это 11 percentage points, а не 11%. Не соединяй два предложения одной запятой с however.',
         exercises: [
+          {
+            id: 'm1-l5-e5',
+            type: 'matching',
+            source: 'tutor_pdf',
+            sourceRef: 'стр. 21–23',
+            prompt: 'Соедини связку с правильной грамматической конструкцией после неё',
+            explanation:
+              'Точное управление после связок (существительное vs полное предложение) отличает уверенный академический текст от дословного перевода.',
+            leftHeader: 'Связка',
+            rightHeader: 'Что ставим после неё',
+            pairs: [
+              { id: 'despite', left: 'Despite', right: 'Существительное или V-ing (Despite a slight decline...)' },
+              { id: 'whereas', left: 'whereas', right: 'Полное предложение (подлежащее + сказуемое)' },
+              { id: 'contrast', left: 'In contrast to', right: 'Именная группа (In contrast to the figure for A...)' },
+              { id: 'resp', left: 'respectively', right: 'В конце предложения, когда порядок цифр = порядку категорий' },
+            ],
+          },
           {
             id: 'm1-l5-e1',
             type: 'error_spotter',
@@ -788,39 +906,6 @@ export const CURRICULUM_MODULES: Module[] = [
               'Нельзя соединять два самостоятельных предложения одной запятой с however (comma splice). Ставь точку (. However, ...) или точку с запятой (; however, ...).',
           },
           {
-            id: 'm1-l5-e5',
-            type: 'matching',
-            source: 'tutor_pdf',
-            sourceRef: 'стр. 21–23',
-            prompt: 'Соедини связку с правильной грамматической конструкцией после неё',
-            explanation:
-              'Точное управление после связок (существительное vs полное предложение) отличает уверенный академический текст от дословного перевода.',
-            leftHeader: 'Связка',
-            rightHeader: 'Что ставим после неё',
-            pairs: [
-              { id: 'despite', left: 'Despite', right: 'Существительное или V-ing (Despite a slight decline...)' },
-              { id: 'whereas', left: 'whereas', right: 'Полное предложение (подлежащее + сказуемое)' },
-              { id: 'contrast', left: 'In contrast to', right: 'Именная группа (In contrast to the figure for A...)' },
-              { id: 'resp', left: 'respectively', right: 'В конце предложения, когда порядок цифр = порядку категорий' },
-            ],
-          },
-          {
-            id: 'm1-l5-e6',
-            type: 'gap_fill',
-            source: 'tutor_pdf',
-            sourceRef: 'стр. 20, 23',
-            prompt:
-              'Впиши 1 слово со значением «соответственно» в конце предложения (правописание)',
-            hint: 'Наречие на r..., стоит после запятой в конце фразы',
-            sentenceWithGap:
-              'Pets and food accounted for 27% and 21%, ___.',
-            inputMode: 'type',
-            placeholder: 'Введи 1 слово на английском...',
-            acceptedAnswers: ['respectively'],
-            explanation:
-              '«respectively» аккуратно распределяет две цифры по двум категориям в том же порядке. Перед ним обычно ставится запятая.',
-          },
-          {
             id: 'm1-l5-e7',
             type: 'chip_builder',
             source: 'tutor_pdf',
@@ -840,6 +925,21 @@ export const CURRICULUM_MODULES: Module[] = [
             ],
             explanation:
               '«compared with + цифра + for + категория» — один из самых лаконичных способов дать сразу две цифры и сравнение в одном предложении.',
+          },
+          {
+            id: 'm1-l5-e6',
+            type: 'gap_fill',
+            source: 'tutor_pdf',
+            sourceRef: 'стр. 20, 23',
+            prompt: 'Впиши 1 слово со значением «соответственно» в конце фразы',
+            hint: 'Наречие на r..., стоит после запятой в конце фразы',
+            sentenceWithGap:
+              'Pets and food accounted for 27% and 21%, ___.',
+            inputMode: 'type',
+            placeholder: 'Введи 1 слово на английском...',
+            acceptedAnswers: ['respectively'],
+            explanation:
+              '«respectively» аккуратно распределяет две цифры по двум категориям в том же порядке. Перед ним обычно ставится запятая.',
           },
           {
             id: 'm1-l5-e8',
@@ -880,12 +980,33 @@ export const CURRICULUM_MODULES: Module[] = [
         id: 'm1-l6-checklist-full-essays',
         moduleId: 'module-1-task1',
         order: 6,
-        title: 'Чек-лист и сборка полного ответа',
-        subtitle:
-          'Разбор двух готовых образцов из памятки (Online marketplaces и Mixed charts) и финальная проверка работы',
+        title: 'Чек-лист и полные образцы',
+        subtitle: 'Online marketplaces, Mixed charts и проверка работы',
         estimatedMinutes: 7,
         source: 'tutor_pdf',
         sourcePages: 'стр. 24–26',
+        brief: {
+          bullets: [
+            {
+              formula: 'Типичный день (без года) → Present Simple',
+              note: 'climbs, reaches a peak, falls sharply',
+            },
+            {
+              formula: 'Группировка в Body 1 и Body 2',
+              note: 'До перелома (Body 1) → пик и спад (Body 2), либо по графикам',
+            },
+            {
+              formula: 'The line graph illustrates…, WHILE the pie chart shows…',
+              note: 'Объединяем Mixed charts во вступлении',
+            },
+            {
+              formula: 'As for / Turning to the pie chart,…',
+              note: 'Чёткий переход ко второму графику в Body 2',
+            },
+          ],
+          watchOut:
+            'Не добавляй отдельный Conclusion в конце и не выдумывай причины, которых нет на графике.',
+        },
         keyTakeaway:
           'Перед сдачей проверь 5 критичных вещей: ≥150 слов, есть Overview без цифр, нет лишнего Conclusion, время совпадает с графиком (типичный день = Present Simple!), а данные сгруппированы в 2 логичных Body.',
         exercises: [
@@ -895,7 +1016,7 @@ export const CURRICULUM_MODULES: Module[] = [
             source: 'tutor_pdf',
             sourceRef: 'стр. 1, 25',
             prompt:
-              'Посмотри на график из Essay 1 (посетители маркетплейсов в течение обычного дня с 08:00 до 23:00, год не указан). Почему весь эталонный текст написан в Present Simple?',
+              'На графике — обычный день (08:00–23:00), год не указан. Почему эталонный текст написан в Present Simple?',
             chart: {
               kind: 'line',
               title: 'Online Marketplaces Visitors by Time of Day',
@@ -954,6 +1075,39 @@ export const CURRICULUM_MODULES: Module[] = [
               'Деление по двум фазам дня (до 17:00 и 17:00–23:00) позволяет в каждом абзаце естественно сравнивать все три площадки в ключевых точках.',
           },
           {
+            id: 'm1-l6-e4',
+            type: 'gap_fill',
+            source: 'tutor_pdf',
+            sourceRef: 'стр. 22, 26',
+            prompt:
+              'Выбери фразу-переход, с которой в Essay 2 начинается Body 2 (переход от линейного графика к круговой диаграмме)',
+            sentenceWithGap:
+              '___ the pie chart, fitness accounted for 38% of all posts.',
+            inputMode: 'choice',
+            options: ['As for', 'However,', 'Despite', 'Respectively'],
+            acceptedAnswers: ['As for'],
+            explanation:
+              '«As for the pie chart, ...» (или «Turning to the pie chart, ...» / «In terms of content categories, ...») чётко сигнализирует проверяющему о переходе ко второму графику.',
+          },
+          {
+            id: 'm1-l6-e5',
+            type: 'error_spotter',
+            source: 'tutor_pdf',
+            sourceRef: 'стр. 24',
+            prompt: 'Найди пункт, который нарушает чек-лист Writing Task 1',
+            segments: [
+              'Написал 175 слов,',
+              'добавил Overview без цифр,',
+              'сгруппировал данные в Body 1 и Body 2,',
+              'в конце дописал Conclusion с личным объяснением причин роста.',
+            ],
+            errorIndex: 3,
+            correctedSegment:
+              'обошёлся без отдельного Conclusion и без выдуманных причин.',
+            explanation:
+              'Чек-лист стр. 24: в Task 1 не нужен отдельный Conclusion, повторяющий Overview, и нельзя придумывать причины, которых нет на графике.',
+          },
+          {
             id: 'm1-l6-e3',
             type: 'chip_builder',
             source: 'tutor_pdf',
@@ -976,39 +1130,6 @@ export const CURRICULUM_MODULES: Module[] = [
               'В Mixed charts союз «while» идеально объединяет описание двух графиков в одно плавное вступительное предложение.',
           },
           {
-            id: 'm1-l6-e4',
-            type: 'gap_fill',
-            source: 'tutor_pdf',
-            sourceRef: 'стр. 22, 26',
-            prompt:
-              'Выбери фразу-переход, с которой в Essay 2 начинается Body 2 (переход от линейного графика к круговой диаграмме)',
-            sentenceWithGap:
-              '___ the pie chart, fitness accounted for 38% of all posts.',
-            inputMode: 'choice',
-            options: ['As for', 'However,', 'Despite', 'Respectively'],
-            acceptedAnswers: ['As for'],
-            explanation:
-              '«As for the pie chart, ...» (или «Turning to the pie chart, ...» / «In terms of content categories, ...») чётко сигнализирует проверяющему о переходе ко второму графику.',
-          },
-          {
-            id: 'm1-l6-e5',
-            type: 'error_spotter',
-            source: 'tutor_pdf',
-            sourceRef: 'стр. 24',
-            prompt: 'Найди пункт, который НАРУШАЕТ чек-лист Writing Task 1 (стр. 24)',
-            segments: [
-              'Написал 175 слов,',
-              'добавил Overview без цифр,',
-              'сгруппировал данные в Body 1 и Body 2,',
-              'в конце дописал Conclusion с личным объяснением причин роста.',
-            ],
-            errorIndex: 3,
-            correctedSegment:
-              'обошёлся без отдельного Conclusion и без выдуманных причин.',
-            explanation:
-              'Чек-лист стр. 24: в Task 1 не нужен отдельный Conclusion, повторяющий Overview, и нельзя придумывать причины, которых нет на графике.',
-          },
-          {
             id: 'm1-l6-e6',
             type: 'open_write',
             source: 'tutor_pdf',
@@ -1016,7 +1137,7 @@ export const CURRICULUM_MODULES: Module[] = [
             prompt:
               'Финальный перенос: напиши короткий Body 2 (17:00–23:00) по графику маркетплейсов',
             taskInstruction:
-              'Опиши пик в 20:00 (Wildberries ~72k, Ozon ~67k, Yandex ~49k) и спад к 23:00 (46k / 35k / 29k) в Present Simple. Используй минимум 2 конструкции из курса (reaches a peak of / followed closely by / falls sharply / respectively / the corresponding figure for).',
+              'Опиши пик в 20:00 (72k / 67k / 49k) и спад к 23:00 (46k / 35k / 29k) в Present Simple. Используй минимум 2 конструкции (reaches a peak of / followed closely by / falls sharply / respectively).',
             minWords: 30,
             chart: {
               kind: 'line',
@@ -1050,32 +1171,52 @@ export const CURRICULUM_MODULES: Module[] = [
         id: 'm1-l7-traps-forecasts-topic-verbs',
         moduleId: 'module-1-task1',
         order: 7,
-        title: 'Грамматические ловушки, прогнозы и глаголы по теме',
-        subtitle:
-          'Согласование the number of vs visitor numbers, прогнозы/процессы, at vs by, doubled/halved и выбор глаголов по теме',
+        title: 'Грамматика, прогнозы и темы',
+        subtitle: 'number vs amount, expected to, by vs at, doubled/halved',
         estimatedMinutes: 6,
         source: 'tutor_pdf',
         sourcePages: 'стр. 1, 6, 15–16, 20–21',
+        brief: {
+          bullets: [
+            {
+              formula: 'the number (ед. ч.) → WAS · numbers (мн. ч.) → WERE',
+              note: 'the number of visitors was vs visitor numbers were',
+            },
+            {
+              formula: 'number of (исчисл.) / amount of (неисчисл.)',
+              note: 'number of visitors vs amount of money',
+            },
+            {
+              formula: 'is expected to reach … · BY = к точке · AT = в точке',
+              note: 'Прогнозы; by the end (результат к) vs at the end (в конце)',
+            },
+            {
+              formula: 'doubled / tripled / halved · opt for / commute / dine out',
+              note: 'Кратность изменений и точные тематические глаголы',
+            },
+          ],
+          watchOut:
+            'Используй «prefer» только если данные измеряют предпочтения; не пиши «in a five-year time» (правильно: in five years’ time).',
+        },
         keyTakeaway:
           'The number of + WAS (ед. ч.), но visitor numbers + WERE (мн. ч.). Исчисляемое — number of, неисчисляемое — amount of. Используй prefer только если график реально измеряет предпочтения, а для прогнозов — is expected to reach.',
         exercises: [
           {
-            id: 'm1-l7-e1',
-            type: 'error_spotter',
+            id: 'm1-l7-e6',
+            type: 'matching',
             source: 'tutor_pdf',
-            sourceRef: 'стр. 6',
-            prompt: 'Найди ошибку в согласовании подлежащего и сказуемого',
-            hint: 'Подлежащее здесь — «the number» (единственное число), а не «visitors».',
-            segments: [
-              'In 2023,',
-              'the number of visitors',
-              'were',
-              'higher than in 2022.',
-            ],
-            errorIndex: 2,
-            correctedSegment: 'was',
+            sourceRef: 'стр. 21',
+            prompt: 'Подбери точный глагол к теме графика',
             explanation:
-              'Запомни пару со стр. 6: «the number of visitors WAS» (главное слово number — ед. ч.), но «visitor numbers WERE» (главное слово numbers — мн. ч.).',
+              'Точные глаголы по теме делают текст естественным. Важная оговорка со стр. 21: используй «prefer» только если график реально показывает предпочтения, а не просто факт действия.',
+            leftHeader: 'Тема графика',
+            rightHeader: 'Глаголы из памятки',
+            pairs: [
+              { id: 'choice', left: 'Выбор / опрос', right: 'opt for, select, choose' },
+              { id: 'transport', left: 'Транспорт', right: 'commute, travel by, drive' },
+              { id: 'edu', left: 'Образование', right: 'enrol in, graduate from, study' },
+              { id: 'rest', left: 'Рестораны', right: 'dine out, eat out' },
+            ],
           },
           {
             id: 'm1-l7-e2',
@@ -1095,24 +1236,22 @@ export const CURRICULUM_MODULES: Module[] = [
               'Посетителей можно посчитать поштучно → «the number of visitors». Деньги и воду не считаем поштучно → «the amount of money / water».',
           },
           {
-            id: 'm1-l7-e3',
-            type: 'chip_builder',
+            id: 'm1-l7-e1',
+            type: 'error_spotter',
             source: 'tutor_pdf',
-            sourceRef: 'стр. 1, 15',
-            prompt: 'Собери фразу для прогноза на будущее (стр. 1 и 15)',
-            cue: '«Ожидается, что показатель достигнет 50,000 к 2030 году.»',
-            chips: [
-              'The figure',
-              'is expected to reach',
-              '50,000',
-              'by 2030.',
-              'in a five-year time.',
+            sourceRef: 'стр. 6',
+            prompt: 'Найди ошибку в согласовании подлежащего и сказуемого',
+            hint: 'Подлежащее здесь — «the number» (единственное число), а не «visitors».',
+            segments: [
+              'In 2023,',
+              'the number of visitors',
+              'were',
+              'higher than in 2022.',
             ],
-            acceptedSentences: [
-              'The figure is expected to reach 50,000 by 2030.',
-            ],
+            errorIndex: 2,
+            correctedSegment: 'was',
             explanation:
-              'Для прогнозов используем «is expected to reach ... by 2030». И помни ловушку со стр. 15: нельзя писать «in a five-year time» — правильно «in five years’ time» или «over a five-year period».',
+              'Запомни пару со стр. 6: «the number of visitors WAS» (главное слово number — ед. ч.), но «visitor numbers WERE» (главное слово numbers — мн. ч.).',
           },
           {
             id: 'm1-l7-e4',
@@ -1130,12 +1269,31 @@ export const CURRICULUM_MODULES: Module[] = [
               '«By the end of the period» = «к концу периода» (результат к точке). «At the end of the period» = «в конце периода» (состояние: stood at). «In the end of» и «to the end of» — ошибки.',
           },
           {
+            id: 'm1-l7-e3',
+            type: 'chip_builder',
+            source: 'tutor_pdf',
+            sourceRef: 'стр. 1, 15',
+            prompt: 'Собери фразу для прогноза на будущее',
+            cue: '«Ожидается, что показатель достигнет 50,000 к 2030 году.»',
+            chips: [
+              'The figure',
+              'is expected to reach',
+              '50,000',
+              'by 2030.',
+              'in a five-year time.',
+            ],
+            acceptedSentences: [
+              'The figure is expected to reach 50,000 by 2030.',
+            ],
+            explanation:
+              'Для прогнозов используем «is expected to reach ... by 2030». И помни ловушку со стр. 15: нельзя писать «in a five-year time» — правильно «in five years’ time» или «over a five-year period».',
+          },
+          {
             id: 'm1-l7-e5',
             type: 'gap_fill',
             source: 'tutor_pdf',
             sourceRef: 'стр. 20',
-            prompt:
-              'Впиши 1 глагол в Past Simple со значением «сократились вдвое» (правописание)',
+            prompt: 'Впиши 1 глагол в Past Simple со значением «сократились вдвое»',
             hint: 'От слова half (начинается на h..., заканчивается на -ed)',
             sentenceWithGap:
               'Car sales ___ in 2024, dropping from 40,000 to 20,000.',
@@ -1144,23 +1302,6 @@ export const CURRICULUM_MODULES: Module[] = [
             acceptedAnswers: ['halved'],
             explanation:
               'Компактная тройка глаголов со стр. 20: «doubled» (удвоилось), «tripled» (утроилось), «halved» (сократилось вдвое).',
-          },
-          {
-            id: 'm1-l7-e6',
-            type: 'matching',
-            source: 'tutor_pdf',
-            sourceRef: 'стр. 21',
-            prompt: 'Подбери точный тематический глагол к типу графика (Раздел 10)',
-            explanation:
-              'Точные глаголы по теме делают текст естественным. Важная оговорка со стр. 21: используй «prefer» только если график реально показывает предпочтения, а не просто факт действия.',
-            leftHeader: 'Тема графика',
-            rightHeader: 'Глаголы из памятки',
-            pairs: [
-              { id: 'choice', left: 'Выбор / опрос', right: 'opt for, select, choose' },
-              { id: 'transport', left: 'Транспорт', right: 'commute, travel by, drive' },
-              { id: 'edu', left: 'Образование', right: 'enrol in, graduate from, study' },
-              { id: 'rest', left: 'Рестораны', right: 'dine out, eat out' },
-            ],
           },
         ],
       },

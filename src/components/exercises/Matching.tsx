@@ -34,7 +34,6 @@ export function Matching({
     };
   }, []);
 
-  // Deterministic non-identity shuffle for the right column
   const shuffledRight = useMemo(() => {
     const arr = [...exercise.pairs];
     if (arr.length <= 1) return arr;
@@ -65,13 +64,13 @@ export function Matching({
       setWrongFlash(null);
     } else {
       onWrongAttempt();
+      setSelectedLeft(null);
+      setSelectedRight(null);
       setWrongFlash({ left: leftId, right: rightId });
       timerRef.current = window.setTimeout(() => {
         setWrongFlash(null);
-        setSelectedLeft(null);
-        setSelectedRight(null);
         timerRef.current = null;
-      }, 500);
+      }, 450);
     }
   };
 
@@ -94,17 +93,12 @@ export function Matching({
   };
 
   return (
-    <div className="space-y-3">
-      <div className="text-xs text-slate-500">
-        Выбери карточку в одной колонке и нажми на её пару в другой:
-      </div>
-
-      <div className="grid grid-cols-2 gap-3 text-xs font-semibold text-slate-500 px-1">
+    <div className="space-y-2.5">
+      <div className="grid grid-cols-2 gap-2.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400 px-1">
         <div>{exercise.leftHeader}</div>
         <div>{exercise.rightHeader}</div>
       </div>
-
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-2.5">
         {/* Left column */}
         <div className="space-y-2.5">
           {exercise.pairs.map((p) => {
@@ -113,10 +107,10 @@ export function Matching({
             const isWrong = wrongFlash?.left === p.id;
 
             let cls =
-              'bg-white border-slate-200 text-slate-800 hover:border-blue-400';
+              'bg-white border-slate-200 text-slate-800 hover:border-slate-300';
             if (matched) {
               cls =
-                'bg-emerald-50 border-emerald-300 text-emerald-800 opacity-75';
+                'bg-emerald-50/80 border-emerald-300 text-emerald-800 opacity-65';
             } else if (isWrong) {
               cls = 'bg-rose-50 border-rose-400 text-rose-900';
             } else if (selected) {
@@ -130,7 +124,7 @@ export function Matching({
                 type="button"
                 disabled={locked || matched}
                 onClick={() => handleLeftTap(p.id)}
-                className={`w-full text-left px-3 py-3 min-h-14 rounded-xl border text-xs sm:text-sm leading-snug transition-all ${cls}`}
+                className={`tactile-btn w-full text-left px-3 py-3 min-h-14 rounded-2xl border text-xs sm:text-sm leading-snug ${cls}`}
               >
                 {p.left}
               </button>
@@ -146,10 +140,10 @@ export function Matching({
             const isWrong = wrongFlash?.right === p.id;
 
             let cls =
-              'bg-white border-slate-200 text-slate-800 hover:border-blue-400';
+              'bg-white border-slate-200 text-slate-800 hover:border-slate-300';
             if (matched) {
               cls =
-                'bg-emerald-50 border-emerald-300 text-emerald-800 opacity-75';
+                'bg-emerald-50/80 border-emerald-300 text-emerald-800 opacity-65';
             } else if (isWrong) {
               cls = 'bg-rose-50 border-rose-400 text-rose-900';
             } else if (selected) {
@@ -163,7 +157,7 @@ export function Matching({
                 type="button"
                 disabled={locked || matched}
                 onClick={() => handleRightTap(p.id)}
-                className={`w-full text-left px-3 py-3 min-h-14 rounded-xl border text-xs sm:text-sm leading-snug transition-all ${cls}`}
+                className={`tactile-btn w-full text-left px-3 py-3 min-h-14 rounded-2xl border text-xs sm:text-sm leading-snug ${cls}`}
               >
                 {p.right}
               </button>
@@ -172,9 +166,9 @@ export function Matching({
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-xs text-slate-500 px-1">
+      <div className="flex items-center justify-between text-xs text-slate-400 px-1 tabular-nums">
         <span>
-          Соединено пар: {matchedIds.length} из {exercise.pairs.length}
+          {matchedIds.length}/{exercise.pairs.length}
         </span>
         {mistakeCount > 0 && (
           <span className="text-rose-600 font-medium">

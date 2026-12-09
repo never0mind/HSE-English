@@ -24,23 +24,33 @@ export function App() {
     saveState(state);
   }, [state]);
 
+  const allLessons = useMemo(
+    () => ALL_MODULES.flatMap((m) => m.lessons),
+    [],
+  );
+
   const exerciseById = useMemo(() => {
     const map = new Map<string, Exercise>();
-    for (const mod of ALL_MODULES) {
-      for (const lesson of mod.lessons) {
-        for (const ex of lesson.exercises) {
-          map.set(ex.id, ex);
-        }
+    for (const lesson of allLessons) {
+      for (const ex of lesson.exercises) {
+        map.set(ex.id, ex);
       }
     }
     return map;
-  }, []);
+  }, [allLessons]);
 
   const validMistakeExercises = useMemo(() => {
     return Object.values(state.mistakes)
       .map((m) => exerciseById.get(m.exerciseId))
       .filter((e): e is Exercise => Boolean(e));
   }, [state.mistakes, exerciseById]);
+
+  const nextLessonAfterActive = useMemo(() => {
+    if (!activeLesson || isMistakeMode) return null;
+    const idx = allLessons.findIndex((l) => l.id === activeLesson.id);
+    if (idx < 0 || idx + 1 >= allLessons.length) return null;
+    return allLessons[idx + 1];
+  }, [activeLesson, isMistakeMode, allLessons]);
 
   const handleStartMistakes = () => {
     if (validMistakeExercises.length === 0) return;
@@ -50,19 +60,20 @@ export function App() {
       moduleId: 'mistakes',
       order: 0,
       title: 'Банк ошибок',
-      subtitle: 'Повторение заданий, в которых были промахи',
+      subtitle: 'Повторение сложных заданий',
       estimatedMinutes: Math.max(
         2,
         Math.ceil(validMistakeExercises.length * 0.7),
       ),
       source: 'tutor_pdf',
       keyTakeaway:
-        'Ошибочные задания автоматически удаляются из банка, как только ты решаешь их верно.',
+        'Задание исчезает из Банка ошибок сразу после верного ответа с первого раза.',
       exercises: validMistakeExercises,
     };
 
     setIsMistakeMode(true);
     setActiveLesson(virtualLesson);
+    window.scrollTo({ top: 0 });
   };
 
   if (activeLesson) {
@@ -71,6 +82,7 @@ export function App() {
         key={activeLesson.id}
         lesson={activeLesson}
         isMistakeMode={isMistakeMode}
+        hasNextLesson={Boolean(nextLessonAfterActive)}
         onRecordMistake={(lessonId, exerciseId) => {
           setState((prev) => recordMistake(prev, lessonId, exerciseId));
         }}
@@ -82,6 +94,15 @@ export function App() {
             setState((prev) => completeLesson(prev, activeLesson.id, accuracy));
           }
         }}
+        onNextLesson={
+          nextLessonAfterActive
+            ? () => {
+                setIsMistakeMode(false);
+                setActiveLesson(nextLessonAfterActive);
+                window.scrollTo({ top: 0 });
+              }
+            : undefined
+        }
         onExit={() => {
           setActiveLesson(null);
           setIsMistakeMode(false);
@@ -99,6 +120,7 @@ export function App() {
         onStartLesson={(lesson) => {
           setIsMistakeMode(false);
           setActiveLesson(lesson);
+          window.scrollTo({ top: 0 });
         }}
         onStartMistakes={handleStartMistakes}
         onOpenBackup={() => setBackupOpen(true)}
