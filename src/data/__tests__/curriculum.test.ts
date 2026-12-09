@@ -14,10 +14,15 @@ describe('curriculum integrity', () => {
       for (const lesson of mod.lessons) {
         expect(lessonIds.has(lesson.id)).toBe(false);
         lessonIds.add(lesson.id);
-        expect(lesson.exercises.length).toBeGreaterThan(0);
+        expect(lesson.exercises.length).toBeGreaterThanOrEqual(12);
         expect(lesson.brief).toBeDefined();
         expect(lesson.brief?.bullets.length).toBeGreaterThanOrEqual(3);
         expect(lesson.brief?.watchOut.trim().length).toBeGreaterThan(10);
+
+        const stages = new Set(lesson.exercises.map((e) => e.stage));
+        expect(stages.has(1)).toBe(true);
+        expect(stages.has(2)).toBe(true);
+        expect(stages.has(3)).toBe(true);
 
         for (const ex of lesson.exercises) {
           expect(exerciseIds.has(ex.id)).toBe(false);

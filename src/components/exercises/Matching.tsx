@@ -94,12 +94,7 @@ export function Matching({
 
   return (
     <div className="space-y-2.5">
-      <div className="grid grid-cols-2 gap-2.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400 px-1">
-        <div>{exercise.leftHeader}</div>
-        <div>{exercise.rightHeader}</div>
-      </div>
       <div className="grid grid-cols-2 gap-2.5">
-        {/* Left column */}
         <div className="space-y-2.5">
           {exercise.pairs.map((p) => {
             const matched = matchedIds.includes(p.id);
@@ -107,15 +102,15 @@ export function Matching({
             const isWrong = wrongFlash?.left === p.id;
 
             let cls =
-              'bg-white border-slate-200 text-slate-800 hover:border-slate-300';
+              'bg-white border-slate-200 text-slate-900 hover:border-slate-300';
             if (matched) {
               cls =
-                'bg-emerald-50/80 border-emerald-300 text-emerald-800 opacity-65';
+                'bg-emerald-50/70 border-emerald-300 text-emerald-800 opacity-55';
             } else if (isWrong) {
               cls = 'bg-rose-50 border-rose-400 text-rose-900';
             } else if (selected) {
               cls =
-                'bg-blue-50 border-blue-600 text-blue-950 ring-1 ring-blue-600 font-medium';
+                'bg-blue-50 border-blue-600 text-blue-950 ring-1 ring-blue-600 font-semibold';
             }
 
             return (
@@ -124,7 +119,7 @@ export function Matching({
                 type="button"
                 disabled={locked || matched}
                 onClick={() => handleLeftTap(p.id)}
-                className={`tactile-btn w-full text-left px-3 py-3 min-h-14 rounded-2xl border text-xs sm:text-sm leading-snug ${cls}`}
+                className={`tactile-btn w-full text-left px-3 py-3 min-h-14 rounded-2xl border text-[13px] sm:text-sm leading-snug ${cls}`}
               >
                 {p.left}
               </button>
@@ -132,7 +127,6 @@ export function Matching({
           })}
         </div>
 
-        {/* Right column */}
         <div className="space-y-2.5">
           {shuffledRight.map((p) => {
             const matched = matchedIds.includes(p.id);
@@ -140,15 +134,15 @@ export function Matching({
             const isWrong = wrongFlash?.right === p.id;
 
             let cls =
-              'bg-white border-slate-200 text-slate-800 hover:border-slate-300';
+              'bg-white border-slate-200 text-slate-900 hover:border-slate-300';
             if (matched) {
               cls =
-                'bg-emerald-50/80 border-emerald-300 text-emerald-800 opacity-65';
+                'bg-emerald-50/70 border-emerald-300 text-emerald-800 opacity-55';
             } else if (isWrong) {
               cls = 'bg-rose-50 border-rose-400 text-rose-900';
             } else if (selected) {
               cls =
-                'bg-blue-50 border-blue-600 text-blue-950 ring-1 ring-blue-600 font-medium';
+                'bg-blue-50 border-blue-600 text-blue-950 ring-1 ring-blue-600 font-semibold';
             }
 
             return (
@@ -157,7 +151,7 @@ export function Matching({
                 type="button"
                 disabled={locked || matched}
                 onClick={() => handleRightTap(p.id)}
-                className={`tactile-btn w-full text-left px-3 py-3 min-h-14 rounded-2xl border text-xs sm:text-sm leading-snug ${cls}`}
+                className={`tactile-btn w-full text-left px-3 py-3 min-h-14 rounded-2xl border text-[13px] sm:text-sm leading-snug ${cls}`}
               >
                 {p.right}
               </button>
@@ -166,16 +160,11 @@ export function Matching({
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-xs text-slate-400 px-1 tabular-nums">
-        <span>
-          {matchedIds.length}/{exercise.pairs.length}
-        </span>
-        {mistakeCount > 0 && (
-          <span className="text-rose-600 font-medium">
-            Промахов: {mistakeCount}
-          </span>
-        )}
-      </div>
+      {mistakeCount > 0 && (
+        <div className="text-right text-xs text-rose-600 font-medium px-1">
+          Промахов: {mistakeCount}
+        </div>
+      )}
     </div>
   );
 }

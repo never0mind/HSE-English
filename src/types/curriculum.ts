@@ -68,6 +68,7 @@ export type ChartSpec =
 
 interface BaseExercise {
   id: string;
+  stage?: 1 | 2 | 3;
   source: SourceTag;
   sourceRef?: string;
   prompt: string;
@@ -117,8 +118,6 @@ export interface GapFillExercise extends BaseExercise {
 
 export interface MatchingExercise extends BaseExercise {
   type: 'matching';
-  leftHeader: string;
-  rightHeader: string;
   pairs: { id: string; left: string; right: string }[];
 }
 

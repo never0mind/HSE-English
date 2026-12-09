@@ -400,18 +400,11 @@ export function ChartCard({ chart }: { chart: ChartSpec }) {
         aria-label={`Увеличить график: ${chart.title}`}
       >
         <div className="flex items-start justify-between gap-2 mb-2">
-          <div>
-            <div className="text-xs font-semibold text-slate-800 leading-snug">
-              {chart.title}
-            </div>
-            {chart.subtitle && (
-              <div className="text-[11px] text-slate-500 mt-0.5">
-                {chart.subtitle}
-              </div>
-            )}
+          <div className="text-xs font-semibold text-slate-800 leading-snug">
+            {chart.title}
           </div>
-          <span className="shrink-0 p-1.5 rounded-lg text-slate-400 bg-slate-50">
-            <Maximize2 className="w-4 h-4" />
+          <span className="shrink-0 p-1.5 rounded-lg text-slate-500 bg-slate-100">
+            <Maximize2 className="w-3.5 h-3.5" />
           </span>
         </div>
         <ChartBody chart={chart} />
