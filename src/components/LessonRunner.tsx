@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react';
 import {
-  AlertTriangle,
-  ArrowRight,
   BookOpen,
   CheckCircle2,
   ClipboardCheck,
   HelpCircle,
+  Play,
   RotateCcw,
   Sparkles,
   X,
   XCircle,
 } from 'lucide-react';
-import type { Exercise, Lesson, LessonBrief } from '../types/curriculum';
+import type { Exercise, Lesson } from '../types/curriculum';
 import {
   checkChipBuilder,
   checkErrorSpotter,
@@ -21,6 +20,7 @@ import {
 } from '../engine/checker';
 import type { CheckResult } from '../engine/checker';
 import { ChartCard } from './ChartCard';
+import { TheoryView } from './TheoryView';
 import { MultipleChoice } from './exercises/MultipleChoice';
 import { ErrorSpotter } from './exercises/ErrorSpotter';
 import { ChipBuilder } from './exercises/ChipBuilder';
@@ -35,6 +35,7 @@ interface QueueItem {
 
 interface Props {
   lesson: Lesson;
+  initialPhase?: 'theory' | 'practice';
   isMistakeMode?: boolean;
   hasNextLesson?: boolean;
   onRecordMistake: (lessonId: string, exerciseId: string) => void;
@@ -42,32 +43,6 @@ interface Props {
   onComplete: (accuracy: number) => void;
   onNextLesson?: () => void;
   onExit: () => void;
-}
-
-function BriefContent({ brief }: { brief: LessonBrief }) {
-  return (
-    <div className="space-y-3">
-      <div className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100 tactile-card overflow-hidden">
-        {brief.bullets.map((b, idx) => (
-          <div key={idx} className="px-4 py-3.5 space-y-1">
-            <div className="text-[15px] font-semibold text-slate-900 leading-snug">
-              {b.formula}
-            </div>
-            <div className="text-[13px] text-slate-600 leading-snug">
-              {b.note}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="bg-amber-50 border border-amber-200/80 rounded-2xl px-4 py-3.5 flex items-start gap-2.5">
-        <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-        <p className="text-[13px] text-amber-950 leading-snug font-medium">
-          {brief.watchOut}
-        </p>
-      </div>
-    </div>
-  );
 }
 
 function StageProgressBar({
@@ -166,6 +141,7 @@ function StageProgressBar({
 
 export function LessonRunner({
   lesson,
+  initialPhase = 'theory',
   isMistakeMode = false,
   hasNextLesson = false,
   onRecordMistake,
@@ -174,8 +150,10 @@ export function LessonRunner({
   onNextLesson,
   onExit,
 }: Props) {
-  const [phase, setPhase] = useState<'brief' | 'practice' | 'done'>(() =>
-    lesson.brief && !isMistakeMode ? 'brief' : 'practice',
+  const [phase, setPhase] = useState<'theory' | 'practice' | 'done'>(() =>
+    initialPhase === 'theory' && lesson.theory && !isMistakeMode
+      ? 'theory'
+      : 'practice',
   );
   const [queue, setQueue] = useState<QueueItem[]>(() =>
     lesson.exercises.map((exercise) => ({ exercise, isRetry: false })),
@@ -183,7 +161,7 @@ export function LessonRunner({
   const [stepIndex, setStepIndex] = useState(0);
   const [gradedFirstPass, setGradedFirstPass] = useState(0);
   const [correctFirstPass, setCorrectFirstPass] = useState(0);
-  const [cheatSheetOpen, setCheatSheetOpen] = useState(false);
+  const [theorySheetOpen, setTheorySheetOpen] = useState(false);
 
   // Per-step state
   const [showHint, setShowHint] = useState(false);
@@ -201,13 +179,13 @@ export function LessonRunner({
   const [openMarkedForRetry, setOpenMarkedForRetry] = useState(false);
 
   useEffect(() => {
-    if (!cheatSheetOpen) return;
+    if (!theorySheetOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setCheatSheetOpen(false);
+      if (e.key === 'Escape') setTheorySheetOpen(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [cheatSheetOpen]);
+  }, [theorySheetOpen]);
 
   const currentItem: QueueItem | undefined = queue[stepIndex];
   const exercise = currentItem?.exercise;
@@ -342,28 +320,31 @@ export function LessonRunner({
     onExit();
   };
 
-  // Phase 0: Clean Brief Card — zero gray fluff
-  if (phase === 'brief' && lesson.brief) {
+  // Phase 0: Rich Colorful Theory View
+  if (phase === 'theory' && lesson.theory) {
     return (
       <div className="min-h-dvh max-w-lg mx-auto flex flex-col">
-        <header className="px-4 pt-3 pb-1 safe-top flex items-center justify-between">
+        <header className="sticky top-0 z-20 bg-[#FAF9F6]/95 backdrop-blur-xs px-4 pt-3 pb-2 safe-top flex items-center justify-between">
           <button
             type="button"
             onClick={onExit}
-            className="min-w-11 min-h-11 -ml-2 rounded-xl text-slate-600 hover:bg-slate-200/60 flex items-center justify-center"
+            className="min-w-11 min-h-11 -ml-2 rounded-xl text-slate-700 hover:bg-slate-200/60 flex items-center justify-center"
             aria-label="Назад"
           >
             <X className="w-5 h-5" />
           </button>
+          <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full">
+            Теория урока {lesson.order}
+          </span>
           <div className="w-11" />
         </header>
 
-        <main className="flex-1 px-4 pt-1 pb-28 space-y-4 animate-fadeIn">
+        <main className="flex-1 px-4 pt-2 pb-28 space-y-4 animate-fadeIn">
           <h1 className="text-xl font-bold text-slate-900 tracking-tight">
-            {lesson.order}. {lesson.title}
+            {lesson.title}
           </h1>
 
-          <BriefContent brief={lesson.brief} />
+          <TheoryView theory={lesson.theory} />
         </main>
 
         <footer className="fixed bottom-0 inset-x-0 z-30 bg-[#FAF9F6]/95 backdrop-blur-xs border-t border-slate-200">
@@ -376,8 +357,8 @@ export function LessonRunner({
               }}
               className="tactile-btn w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-[15px] inline-flex items-center justify-center gap-2"
             >
-              К практике
-              <ArrowRight className="w-4 h-4" />
+              <Play className="w-4 h-4 fill-current" />
+              Перейти к практике
             </button>
           </div>
         </footer>
@@ -404,19 +385,19 @@ export function LessonRunner({
 
           {gradedFirstPass > 0 && (
             <div className="grid grid-cols-2 gap-3">
-              <div className="bg-slate-50 rounded-2xl p-3.5">
+              <div className="bg-blue-50/70 rounded-2xl p-3.5">
                 <div className="text-2xl font-bold text-blue-700 tabular-nums">
                   {accuracy}%
                 </div>
-                <div className="text-xs font-medium text-slate-600 mt-0.5">
+                <div className="text-xs font-semibold text-blue-900 mt-0.5">
                   С первого раза
                 </div>
               </div>
-              <div className="bg-slate-50 rounded-2xl p-3.5">
-                <div className="text-2xl font-bold text-slate-900 tabular-nums">
+              <div className="bg-emerald-50/70 rounded-2xl p-3.5">
+                <div className="text-2xl font-bold text-emerald-800 tabular-nums">
                   {correctFirstPass}/{gradedFirstPass}
                 </div>
-                <div className="text-xs font-medium text-slate-600 mt-0.5">
+                <div className="text-xs font-semibold text-emerald-900 mt-0.5">
                   Без ошибок
                 </div>
               </div>
@@ -424,7 +405,7 @@ export function LessonRunner({
           )}
 
           {lesson.keyTakeaway && (
-            <p className="text-left text-[13px] text-slate-700 bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 leading-relaxed">
+            <p className="text-left text-[13px] text-slate-800 bg-blue-50/50 border border-blue-100 rounded-2xl p-3.5 leading-relaxed">
               {lesson.keyTakeaway}
             </p>
           )}
@@ -437,7 +418,6 @@ export function LessonRunner({
                 className="tactile-btn w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm inline-flex items-center justify-center gap-2"
               >
                 Следующий урок
-                <ArrowRight className="w-4 h-4" />
               </button>
             )}
             <button
@@ -461,13 +441,12 @@ export function LessonRunner({
 
   return (
     <div className="min-h-dvh max-w-lg mx-auto flex flex-col">
-      {/* Clean 3-Stage Top Bar — no numeric clutter */}
       <header className="sticky top-0 z-20 bg-[#FAF9F6]/95 backdrop-blur-xs px-4 pt-3 pb-2.5 safe-top">
         <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={handleExitRequest}
-            className="min-w-11 min-h-11 -ml-2 rounded-xl text-slate-600 hover:bg-slate-200/60 flex items-center justify-center"
+            className="min-w-11 min-h-11 -ml-2 rounded-xl text-slate-700 hover:bg-slate-200/60 flex items-center justify-center"
             aria-label="Выйти из урока"
           >
             <X className="w-5 h-5" />
@@ -480,23 +459,22 @@ export function LessonRunner({
             isMistakeMode={isMistakeMode}
           />
 
-          {lesson.brief ? (
+          {lesson.theory ? (
             <button
               type="button"
-              onClick={() => setCheatSheetOpen(true)}
-              className="min-w-11 min-h-11 -mr-2 rounded-xl text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition-colors flex items-center justify-center"
-              aria-label="Шпаргалка урока"
-              title="Шпаргалка"
+              onClick={() => setTheorySheetOpen(true)}
+              className="min-w-11 min-h-11 -mr-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors flex items-center justify-center"
+              aria-label="Открыть теорию урока"
+              title="Теория"
             >
               <BookOpen className="w-4 h-4" />
             </button>
           ) : (
-            <div className="w-4" />
+            <div className="w-11 -mr-2" />
           )}
         </div>
       </header>
 
-      {/* Main Content */}
       <main
         key={`${exercise.id}-${isRetryStep ? 'retry' : 'first'}`}
         className={`flex-1 px-4 pt-3 space-y-4 animate-fadeIn ${
@@ -521,7 +499,7 @@ export function LessonRunner({
               className={`shrink-0 min-w-11 min-h-11 -mr-2 -mt-2 rounded-xl transition-colors flex items-center justify-center ${
                 showHint
                   ? 'text-amber-700 bg-amber-50'
-                  : 'text-slate-400 hover:text-blue-700'
+                  : 'text-blue-600 hover:bg-blue-50'
               }`}
               aria-label="Подсказка"
             >
@@ -618,7 +596,6 @@ export function LessonRunner({
         )}
       </main>
 
-      {/* Bottom Action & Feedback Sheet */}
       <footer
         className={`fixed bottom-0 inset-x-0 z-30 border-t transition-colors ${
           checkResult
@@ -708,34 +685,32 @@ export function LessonRunner({
         </div>
       </footer>
 
-      {/* 1-Tap Cheat Sheet Modal */}
-      {cheatSheetOpen && lesson.brief && (
+      {theorySheetOpen && lesson.theory && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Шпаргалка урока"
+          aria-label="Теория урока"
           className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
-          onClick={() => setCheatSheetOpen(false)}
+          onClick={() => setTheorySheetOpen(false)}
         >
           <div
-            className="bg-[#FAF9F6] rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-4 shadow-xl safe-bottom max-h-[82dvh] overflow-y-auto"
+            className="bg-[#FAF9F6] rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-4 shadow-xl safe-bottom max-h-[85dvh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-base font-bold text-slate-900">
                 {lesson.title}
-                {lesson.sourcePages ? ` (${lesson.sourcePages})` : ''}
               </h3>
               <button
                 type="button"
-                onClick={() => setCheatSheetOpen(false)}
-                className="min-w-10 min-h-10 rounded-xl bg-slate-200/70 text-slate-700 flex items-center justify-center"
+                onClick={() => setTheorySheetOpen(false)}
+                className="min-w-11 min-h-11 rounded-xl bg-slate-200/70 text-slate-700 flex items-center justify-center"
                 aria-label="Закрыть"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <BriefContent brief={lesson.brief} />
+            <TheoryView theory={lesson.theory} />
           </div>
         </div>
       )}

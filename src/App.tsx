@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Play, X } from 'lucide-react';
 import { ALL_MODULES } from './data';
 import type { Exercise, Lesson } from './types/curriculum';
 import {
@@ -13,10 +14,15 @@ import type { TrainerState } from './engine/storage';
 import { ModuleMap } from './components/ModuleMap';
 import { LessonRunner } from './components/LessonRunner';
 import { BackupModal } from './components/BackupModal';
+import { TheoryView } from './components/TheoryView';
 
 export function App() {
   const [state, setState] = useState<TrainerState>(() => loadState());
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
+  const [initialLessonPhase, setInitialLessonPhase] = useState<
+    'theory' | 'practice'
+  >('theory');
+  const [theoryOnlyLesson, setTheoryOnlyLesson] = useState<Lesson | null>(null);
   const [isMistakeMode, setIsMistakeMode] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
 
@@ -79,8 +85,9 @@ export function App() {
   if (activeLesson) {
     return (
       <LessonRunner
-        key={activeLesson.id}
+        key={`${activeLesson.id}-${initialLessonPhase}`}
         lesson={activeLesson}
+        initialPhase={initialLessonPhase}
         isMistakeMode={isMistakeMode}
         hasNextLesson={Boolean(nextLessonAfterActive)}
         onRecordMistake={(lessonId, exerciseId) => {
@@ -98,6 +105,7 @@ export function App() {
           nextLessonAfterActive
             ? () => {
                 setIsMistakeMode(false);
+                setInitialLessonPhase('theory');
                 setActiveLesson(nextLessonAfterActive);
                 window.scrollTo({ top: 0 });
               }
@@ -111,6 +119,55 @@ export function App() {
     );
   }
 
+  // Standalone Theory Reader opened from the home screen
+  if (theoryOnlyLesson && theoryOnlyLesson.theory) {
+    return (
+      <div className="min-h-dvh max-w-lg mx-auto flex flex-col">
+        <header className="sticky top-0 z-20 bg-[#FAF9F6]/95 backdrop-blur-xs px-4 pt-3 pb-2 safe-top flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => setTheoryOnlyLesson(null)}
+            className="min-w-11 min-h-11 -ml-2 rounded-xl text-slate-700 hover:bg-slate-200/60 flex items-center justify-center"
+            aria-label="Назад"
+          >
+            <X className="w-5 h-5" />
+          </button>
+          <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full">
+            Теория урока {theoryOnlyLesson.order}
+          </span>
+          <div className="w-11" />
+        </header>
+
+        <main className="flex-1 px-4 pt-2 pb-28 space-y-4 animate-fadeIn">
+          <h1 className="text-xl font-bold text-slate-900 tracking-tight">
+            {theoryOnlyLesson.title}
+          </h1>
+          <TheoryView theory={theoryOnlyLesson.theory} />
+        </main>
+
+        <footer className="fixed bottom-0 inset-x-0 z-30 bg-[#FAF9F6]/95 backdrop-blur-xs border-t border-slate-200">
+          <div className="max-w-lg mx-auto px-4 pt-3 safe-bottom">
+            <button
+              type="button"
+              onClick={() => {
+                const target = theoryOnlyLesson;
+                setTheoryOnlyLesson(null);
+                setIsMistakeMode(false);
+                setInitialLessonPhase('practice');
+                setActiveLesson(target);
+                window.scrollTo({ top: 0 });
+              }}
+              className="tactile-btn w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-[15px] inline-flex items-center justify-center gap-2"
+            >
+              <Play className="w-4 h-4 fill-current" />
+              Перейти к практике
+            </button>
+          </div>
+        </footer>
+      </div>
+    );
+  }
+
   return (
     <>
       <ModuleMap
@@ -119,7 +176,12 @@ export function App() {
         validMistakeCount={validMistakeExercises.length}
         onStartLesson={(lesson) => {
           setIsMistakeMode(false);
+          setInitialLessonPhase('theory');
           setActiveLesson(lesson);
+          window.scrollTo({ top: 0 });
+        }}
+        onOpenTheory={(lesson) => {
+          setTheoryOnlyLesson(lesson);
           window.scrollTo({ top: 0 });
         }}
         onStartMistakes={handleStartMistakes}

@@ -9,31 +9,77 @@ export const M1_PART4_LESSONS: Lesson[] = [
     subtitle: 'p.p., кратность, 12 тем глаголов и связки контраста',
     estimatedMinutes: 12,
     source: 'tutor_pdf',
-    sourcePages: 'стр. 19–23',
+    sourcePages: 'стр. 19-23',
+    theory: {
+      summary:
+        'Представь, что ты не переписываешь список цифр, а кладёшь категории на весы: в условии Task 1 прямо сказано «make comparisons where relevant». В этом уроке собраны главные инструменты для сильных сопоставлений: точные формулы разницы (percentage points, кратные сравнения, similar to / the same as), живые глаголы под 12 экзаменационных тем и связки контраста с правильной пунктуацией.',
+      items: [
+        {
+          phrase: 'percentage points higher than / twice as many (much) ... as / similar to vs the same as',
+          meaning: 'Если доля A равна 38%, а B - 27%, разница составляет 11 процентных пунктов (percentage points), а не 11%. С исчисляемыми берём many, с неисчисляемыми much. Для сходства запоминай предлоги: similar TO, но the same AS.',
+          exampleEn: 'The share of cycling was 11 percentage points higher than that of walking, while tram use was similar to bus use.',
+          exampleRu: 'Доля поездок на велосипеде была на 11 процентных пунктов выше, чем пешком, а доля трамваев была близка к автобусам.',
+        },
+        {
+          phrase: 'doubled / tripled / halved / compared with / respectively',
+          meaning: 'Глаголы doubled, tripled и halved экономят целые фразы. Связка compared with сразу даёт вторую цифру, а respectively аккуратно распределяет два числа по двум категориям в том же порядке.',
+          exampleEn: 'Online courses accounted for 45% of enrolments, compared with 15% for evening classes. Full-time and part-time study made up 25% and 15%, respectively.',
+          exampleRu: 'Онлайн-курсы составляли 45% зачислений по сравнению с 15% у вечерних занятий. Очное и заочное обучение занимали 25% и 15% соответственно.',
+        },
+        {
+          phrase: 'Глаголы по темам (opt for, commute, earn, dine out, participate in, spend time doing)',
+          meaning: 'Вместо вездесущего «use» бери точный глагол: для выбора opt for, для дохода earn, для поездок commute, для ресторанов dine out, для участия participate in, а для траты времени spend time + V-ing.',
+          exampleEn: '40% of respondents opted for public transport to commute to work.',
+          exampleRu: '40% респондентов выбрали общественный транспорт, чтобы добираться до работы.',
+        },
+        {
+          phrase: 'while / whereas (+ полное предложение) vs Despite / In contrast to (+ сущ.)',
+          meaning: 'После while и whereas обязательно стоят подлежащее и сказуемое. После despite и in contrast to идёт только существительное или именная группа.',
+          exampleEn: 'In contrast to the figure for A, which rose steadily, the figure for B declined.',
+          exampleRu: 'В отличие от показателя A, который равномерно рос, показатель B снизился.',
+        },
+      ],
+      compare: {
+        title: 'Когда можно писать «prefer»?',
+        left: {
+          label: 'Факт действия (не опрос симпатий)',
+          example: '40% of commuters travelled by bus (просто факт: ездили на автобусе).',
+        },
+        right: {
+          label: 'Данные о предпочтениях',
+          example: '40% of respondents preferred online shopping (график именно про предпочтения).',
+        },
+      },
+      trap: {
+        wrong: 'The number of posts fell in 2023, however, it recovered in 2024.',
+        right: 'The number of posts fell in 2023. However, it recovered in 2024.',
+        why: 'В английском нельзя склеивать два самостоятельных предложения одной запятой со словом however. Перед however нужна точка или точка с запятой, а после него запятая.',
+      },
+    },
     brief: {
       bullets: [
         {
-          formula: 'higher than THAT for B · slightly / considerably higher · 11 percentage points',
-          note: 'Разница процентов (38% − 27%) — это percentage points, не %',
+          formula: 'higher than THAT for B, slightly / considerably higher, 11 percentage points',
+          note: 'Разница процентов (38% − 27%) - это percentage points, не %',
         },
         {
-          formula: 'twice as high / MANY / MUCH as · one and a half times · doubled / tripled / halved',
+          formula: 'twice as high / MANY / MUCH as, one and a half times, doubled / tripled / halved',
           note: 'Кратные сравнения и изменение в разы',
         },
         {
-          formula: 'opt for / favour · attend · dine out · purchase · earn · commute · enrol in · consume',
-          note: 'Точные глаголы по 12 темам (prefer — только для предпочтений!)',
+          formula: 'opt for / favour, attend, dine out, purchase, earn, commute, enrol in, consume',
+          note: 'Точные глаголы по 12 темам (prefer - только для предпочтений!)',
         },
         {
-          formula: 'while / whereas (+ предл.) · Despite / In contrast to (+ сущ.) · compared with · respectively',
+          formula: 'while / whereas (+ предл.), Despite / In contrast to (+ сущ.), compared with, respectively',
           note: 'Связки сравнения; «Turning to / As for / In terms of» для переходов',
         },
       ],
       watchOut:
-        'Не соединяй два предложения запятой с however — ставь точку (. However,) или точку с запятой (; however,).',
+        'Не соединяй два предложения запятой с however - ставь точку (. However,) или точку с запятой (; however,).',
     },
     keyTakeaway:
-      '1–2 сильных сравнения в каждом Body (percentage points, twice as…, compared with, respectively) + точный тематический глагол + правильная пунктуация связок = уверенный высокий балл.',
+      '1-2 сильных сравнения в каждом Body (percentage points, twice as…, compared with, respectively) + точный тематический глагол + правильная пунктуация связок = уверенный высокий балл.',
     exercises: [
       // Stage 1
       {
@@ -73,7 +119,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
         stage: 1,
         type: 'matching',
         source: 'tutor_pdf',
-        sourceRef: 'стр. 22–23',
+        sourceRef: 'стр. 22-23',
         prompt: 'Соедини связку с тем, что ставится после неё',
         explanation:
           'Различай связки, после которых идёт полное предложение (whereas / while), и те, после которых идёт именная группа (despite / in contrast to / compared with).',
@@ -90,7 +136,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
         type: 'multiple_choice',
         source: 'tutor_pdf',
         sourceRef: 'стр. 20',
-        prompt: 'Доля фитнеса — 38%, доля животных — 27%. Как верно назвать разницу (38% − 27% = 11)?',
+        prompt: 'Доля фитнеса - 38%, доля животных - 27%. Как верно назвать разницу (38% − 27% = 11)?',
         options: [
           { id: 'a', text: 'Fitness was 11% higher than pet-related posts.' },
           { id: 'b', text: 'The proportion of fitness posts was 11 percentage points higher than that of pet-related posts.' },
@@ -106,7 +152,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
         stage: 1,
         type: 'error_spotter',
         source: 'tutor_pdf',
-        sourceRef: 'стр. 22–23',
+        sourceRef: 'стр. 22-23',
         prompt: 'Найди пунктуационную ошибку со связкой however',
         segments: [
           'The number of posts fell in 2023',
@@ -117,7 +163,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
         errorIndex: 1,
         correctedSegment: '. However, (или ; however,)',
         explanation:
-          'Не соединяй два самостоятельных предложения одной запятой с however — нужна точка или точка с запятой.',
+          'Не соединяй два самостоятельных предложения одной запятой с however - нужна точка или точка с запятой.',
       },
       {
         id: 'm1-l9-e6',
@@ -149,7 +195,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
         options: ['as many', 'as much', 'more', 'as high'],
         acceptedAnswers: ['as many'],
         explanation:
-          'Исчисляемое → «twice as many … as». Неисчисляемое (water, money) → «twice as much … as».',
+          'Исчисляемое: «twice as many … as». Неисчисляемое (water, money): «twice as much … as».',
       },
       {
         id: 'm1-l9-e8',
@@ -163,7 +209,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
         options: ['as much', 'as many', 'fewer', 'as high'],
         acceptedAnswers: ['as much'],
         explanation:
-          'Вода неисчисляема → «twice as much water as».',
+          'Вода неисчисляема: «twice as much water as».',
       },
       {
         id: 'm1-l9-e9',
@@ -191,7 +237,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
         options: ['In terms of', 'By contrast,', 'However,', 'Respectively,'],
         acceptedAnswers: ['In terms of'],
         explanation:
-          '«In terms of…», «Turning to…» и «As for…» — идеальные переходы к новому аспекту или графику.',
+          '«In terms of…», «Turning to…» и «As for…» - идеальные переходы к новому аспекту или графику.',
       },
       {
         id: 'm1-l9-e11',
@@ -213,7 +259,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
           'Fitness accounted for 38% of all posts, compared with 14% for other content.',
         ],
         explanation:
-          'После «compared with» (или «in comparison with») сразу ставим цифру и категорию — без второго полного предложения.',
+          'После «compared with» (или «in comparison with») сразу ставим цифру и категорию - без второго полного предложения.',
       },
       {
         id: 'm1-l9-e12',
@@ -233,7 +279,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
         ],
         acceptedSentences: ['The figure for A was one and a half times as high as that for B.'],
         explanation:
-          '«one and a half / twice / three times as high as that for B» — мощная конструкция для точных пропорций.',
+          '«one and a half / twice / three times as high as that for B» - мощная конструкция для точных пропорций.',
       },
       {
         id: 'm1-l9-e13',
@@ -271,7 +317,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
         stage: 3,
         type: 'open_write',
         source: 'tutor_pdf',
-        sourceRef: 'стр. 19–23',
+        sourceRef: 'стр. 19-23',
         prompt: 'Сравни категории контента на круговой диаграмме',
         taskInstruction:
           'Напиши 2 предложения: сравни Fitness (38%) с Other (14%) через «more than twice» или «compared with», а Pets (27%) и Food (21%) объедини через «respectively».',
@@ -308,23 +354,69 @@ export const M1_PART4_LESSONS: Lesson[] = [
     subtitle: 'Проверка работы и оба полных образца (Essay 1 и Essay 2)',
     estimatedMinutes: 12,
     source: 'tutor_pdf',
-    sourcePages: 'стр. 24–26',
+    sourcePages: 'стр. 24-26',
+    theory: {
+      summary:
+        'В финальном уроке мы собираем все детали конструктора в два полноценных экзаменационных текста из памятки: график посещений маркетплейсов за типичный день и смешанное задание с линейным графиком и круговой диаграммой. Главный секрет спокойного письма под таймером прост: 3 минуты на анализ и план, 15 минут на текст и 2 минуты на проверку по короткому чек-листу.',
+      items: [
+        {
+          phrase: 'Четыре вопроса для плана за 3 минуты',
+          meaning: 'Introduction: что показывает график? Overview: что самое важное я вижу? Body 1: какую первую группу описать и сравнить? Body 2: какие оставшиеся данные описать и сравнить?',
+          exampleEn: 'First analyse, then group, then describe and compare.',
+          exampleRu: 'Сначала проанализируй, затем сгруппируй, потом описывай и сравнивай.',
+        },
+        {
+          phrase: 'Essay 1: Online marketplaces (типичный день)',
+          meaning: 'Год не указан, показаны часы с 08:00 до 23:00, поэтому весь текст идёт в Present Simple. Данные делятся на две фазы дня: 08:00-17:00 в Body 1 и вечерний пик 17:00-23:00 в Body 2.',
+          exampleEn: 'Wildberries reaches a peak of just over 70,000 visitors, followed closely by Ozon at nearly 70,000.',
+          exampleRu: 'Wildberries достигает пика чуть выше 70 тысяч посетителей, сразу за ним идёт Ozon, у которого почти 70 тысяч.',
+        },
+        {
+          phrase: 'Essay 2: Mixed charts (линейный график + круговая диаграмма)',
+          meaning: 'Во вступлении объединяем оба графика через while. В Overview даём по одному главному наблюдению на каждый график. В Body 1 описываем динамику по годам, а Body 2 открываем связкой «As for the pie chart,».',
+          exampleEn: 'As for the pie chart, travel accounted for 42% of bookings, which was more than twice the share of business trips, at 18%.',
+          exampleRu: 'Что касается круговой диаграммы, путешествия составляли 42% бронирований, что более чем вдвое превышало долю деловых поездок (18%).',
+        },
+        {
+          phrase: 'By the end of the period, the figure had more than doubled.',
+          meaning: 'Сильный финальный штрих для Body 1: вместо того чтобы снова повторять начальную и конечную цифры, ты одной фразой показываешь масштаб роста.',
+          exampleEn: 'By the end of the period, the figure had more than doubled.',
+          exampleRu: 'К концу периода показатель более чем удвоился.',
+        },
+      ],
+      compare: {
+        title: 'Сравнение двух полных образцов',
+        left: {
+          label: 'Essay 1 (Online marketplaces)',
+          example: 'Present Simple (типичный день). Группировка по времени: утро/день в Body 1, вечерний пик и спад в Body 2.',
+        },
+        right: {
+          label: 'Essay 2 (Birthday posts + Pie)',
+          example: 'Past Simple (2021-2025). Группировка по графикам: линейный график в Body 1, круговая диаграмма в Body 2.',
+        },
+      },
+      trap: {
+        wrong: 'В конце я дописал вывод, почему Wildberries популярнее, и забыл проверить единицы измерения.',
+        right: 'Проверил 150+ слов, Overview без цифр, точные годы, предлоги, разницу между % и percentage points и отсутствие лишнего Conclusion.',
+        why: 'Две минуты финальной проверки по чек-листу почти всегда спасают от глупых потерь баллов на предлогах, временах и искажённых цифрах.',
+      },
+    },
     brief: {
       bullets: [
         {
-          formula: '3 мин план · 15 мин письмо · 2 мин проверка (≥150 слов)',
+          formula: '3 мин план, 15 мин письмо, 2 мин проверка (≥150 слов)',
           note: 'Ориентир тайминга на экзамене',
         },
         {
-          formula: 'Essay 1 (Online marketplaces): типичный день → Present Simple',
-          note: 'Body 1: до перелома (08:00–17:00) · Body 2: пик 20:00 и спад к 23:00',
+          formula: 'Essay 1 (Online marketplaces) - типичный день (Present Simple)',
+          note: 'Body 1: до перелома (08:00-17:00), Body 2: пик 20:00 и спад к 23:00',
         },
         {
           formula: 'Essay 2 (Mixed charts): line graph …, while pie chart …',
-          note: 'Body 1: динамика постов (Past Simple) · Body 2: As for the pie chart,…',
+          note: 'Body 1: динамика постов (Past Simple), Body 2: As for the pie chart,…',
         },
         {
-          formula: 'Финальный чек-лист: цифры · годы · времена · предлоги · p.p.',
+          formula: 'Финальный чек-лист: цифры, годы, времена, предлоги, p.p.',
           note: 'Без личного мнения и без лишнего Conclusion',
         },
       ],
@@ -332,7 +424,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
         'Перед сдачей проверь 4 главных источника штрафов: искажение цифр, неверное время, предлоги (from/to/by/at/in/of) и путаницу % с percentage points.',
     },
     keyTakeaway:
-      'Ты прошёл все 26 страниц памятки: от алгоритма и формул до сборки обоих полных эссе. Теперь главное — перенос этих связок на новые графики под таймером.',
+      'Ты прошёл все 26 страниц памятки: от алгоритма и формул до сборки обоих полных эссе. Теперь главное - перенос этих связок на новые графики под таймером.',
     exercises: [
       // Stage 1
       {
@@ -357,7 +449,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
         type: 'multiple_choice',
         source: 'tutor_pdf',
         sourceRef: 'стр. 25',
-        prompt: 'На графике — обычный день (08:00–23:00), год не указан. Почему Essay 1 написан в Present Simple?',
+        prompt: 'На графике - обычный день (08:00-23:00), год не указан. Почему Essay 1 написан в Present Simple?',
         chart: {
           kind: 'line',
           title: 'Online Marketplaces Visitors (thousands)',
@@ -377,7 +469,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
         ],
         correctOptionId: 'b',
         explanation:
-          'Типичный день без года → Present Simple (has, climbs, reaches, stands at, fall).',
+          'Типичный день без года описывается в Present Simple (has, climbs, reaches, stands at, fall).',
       },
       {
         id: 'm1-l10-e3',
@@ -399,7 +491,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
         },
         options: [
           { id: 'a', text: 'Body 1: только Wildberries. Body 2: Ozon и Yandex.' },
-          { id: 'b', text: 'Body 1: 08:00–17:00 (старт и плавный рост). Body 2: 17:00–23:00 (пик в 20:00 и спад).' },
+          { id: 'b', text: 'Body 1: 08:00-17:00 (старт и плавный рост). Body 2: 17:00-23:00 (пик в 20:00 и спад).' },
           { id: 'c', text: 'Body 1: чётные часы. Body 2: нечётные часы.' },
           { id: 'd', text: 'Body 1: цифры. Body 2: объяснение причин популярности.' },
         ],
@@ -467,7 +559,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
         options: ['more than doubled', 'halved', 'remained stable', 'levelled off'],
         acceptedAnswers: ['more than doubled'],
         explanation:
-          '22k × 2 = 44k, а к 2025 году стало ~48k → «had more than doubled» (более чем удвоилось).',
+          '22k × 2 = 44k, а к 2025 году стало ~48k: «had more than doubled» (более чем удвоилось).',
       },
       {
         id: 'm1-l10-e8',
@@ -489,7 +581,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
           'Overall, all three marketplaces follow a similar pattern, with visitor numbers increasing until 20:00 before declining.',
         ],
         explanation:
-          'Эталонный Overview в Present Simple — сразу охватывает все три линии без цифр.',
+          'Эталонный Overview в Present Simple - сразу охватывает все три линии без цифр.',
       },
       {
         id: 'm1-l10-e9',
@@ -526,7 +618,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
         placeholder: '4 слова с артиклем The...',
         acceptedAnswers: ['the corresponding figure for'],
         explanation:
-          '«The corresponding figure for Ozon is about 35,000» — финальная фраза Body 2 в Essay 1.',
+          '«The corresponding figure for Ozon is about 35,000» - финальная фраза Body 2 в Essay 1.',
       },
       // Stage 3
       {
@@ -535,13 +627,13 @@ export const M1_PART4_LESSONS: Lesson[] = [
         type: 'open_write',
         source: 'tutor_pdf',
         sourceRef: 'стр. 25',
-        prompt: 'Собери Body 2 (17:00–23:00) для Essay 1 (Online marketplaces)',
+        prompt: 'Собери Body 2 (17:00-23:00) для Essay 1 (Online marketplaces)',
         taskInstruction:
           'Опиши пик в 20:00 (Wildberries ~72k, Ozon ~67k, Yandex ~49k) и спад к 23:00 (46k / 35k / 29k) в Present Simple. Используй минимум 2 конструкции (reaches a peak of / followed closely by / falls sharply / respectively / corresponding figure).',
         minWords: 28,
         chart: {
           kind: 'line',
-          title: 'Evening Peak & Decline (17:00–23:00, thousands)',
+          title: 'Evening Peak & Decline (17:00-23:00, thousands)',
           unit: 'k',
           xLabels: ['17:00', '20:00', '23:00'],
           series: [
@@ -561,7 +653,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
           'Есть сравнение (followed closely by / one and a half times / while)',
         ],
         explanation:
-          'Отличная тренировка реального экзаменационного абзаца — можешь скопировать свой вариант в чат на разбор.',
+          'Отличная тренировка реального экзаменационного абзаца - можешь скопировать свой вариант в чат на разбор.',
       },
       {
         id: 'm1-l10-e12',

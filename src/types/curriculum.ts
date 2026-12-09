@@ -139,10 +139,36 @@ export type Exercise =
   | MatchingExercise
   | OpenWriteExercise;
 
+export interface TheoryItem {
+  phrase: string;
+  meaning: string;
+  exampleEn: string;
+  exampleRu: string;
+}
+
+export interface TheoryCompare {
+  title: string;
+  left: { label: string; example: string };
+  right: { label: string; example: string };
+}
+
+export interface LessonTheory {
+  /** Human explanation of WHY and HOW this works, with a clear analogy */
+  summary: string;
+  /** Core phrases with Russian meaning and full EN+RU worked examples */
+  items: TheoryItem[];
+  /** Optional side-by-side contrast of two easily confused patterns */
+  compare?: TheoryCompare;
+  /** Clear wrong vs right exam trap */
+  trap: {
+    wrong: string;
+    right: string;
+    why: string;
+  };
+}
+
 export interface LessonBrief {
-  /** 3–4 crisp formula → meaning bullets shown before practice & in 1-tap cheat sheet */
   bullets: { formula: string; note: string }[];
-  /** Single most common exam trap to avoid */
   watchOut: string;
 }
 
@@ -155,6 +181,7 @@ export interface Lesson {
   estimatedMinutes: number;
   source: SourceTag;
   sourcePages?: string;
+  theory?: LessonTheory;
   brief?: LessonBrief;
   keyTakeaway: string;
   exercises: Exercise[];

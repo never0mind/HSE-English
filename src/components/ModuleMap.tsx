@@ -1,8 +1,8 @@
 import {
   AlertCircle,
-  ArrowRight,
+  BookOpen,
   Check,
-  ChevronRight,
+  Play,
   SlidersHorizontal,
 } from 'lucide-react';
 import type { Lesson, Module } from '../types/curriculum';
@@ -13,6 +13,7 @@ interface Props {
   state: TrainerState;
   validMistakeCount: number;
   onStartLesson: (lesson: Lesson) => void;
+  onOpenTheory: (lesson: Lesson) => void;
   onStartMistakes: () => void;
   onOpenBackup: () => void;
 }
@@ -22,6 +23,7 @@ export function ModuleMap({
   state,
   validMistakeCount,
   onStartLesson,
+  onOpenTheory,
   onStartMistakes,
   onOpenBackup,
 }: Props) {
@@ -37,7 +39,6 @@ export function ModuleMap({
 
   return (
     <div className="min-h-dvh flex flex-col max-w-lg mx-auto px-4 safe-top safe-bottom">
-      {/* Ultra-clean Header */}
       <header className="pt-2 pb-3">
         <div className="flex items-center justify-between">
           <h1 className="text-xl font-bold text-slate-900 tracking-tight">
@@ -46,7 +47,7 @@ export function ModuleMap({
           <button
             type="button"
             onClick={onOpenBackup}
-            className="min-w-11 min-h-11 -mr-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-200/60 transition-colors flex items-center justify-center"
+            className="min-w-11 min-h-11 -mr-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 transition-colors flex items-center justify-center"
             aria-label="Резервная копия и сброс"
           >
             <SlidersHorizontal className="w-5 h-5" />
@@ -61,7 +62,6 @@ export function ModuleMap({
         </div>
       </header>
 
-      {/* Primary Action: Continue */}
       {nextLesson && (
         <button
           type="button"
@@ -71,22 +71,21 @@ export function ModuleMap({
           <div className="min-w-0">
             <div className="text-xs font-semibold text-blue-100">
               {completedLessons === 0
-                ? 'Начать'
+                ? 'Начать первый урок'
                 : completedLessons === totalLessons
-                  ? 'Повторить'
-                  : 'Продолжить'}
+                  ? 'Повторить курс'
+                  : 'Продолжить обучение'}
             </div>
             <div className="text-[17px] font-bold leading-snug mt-0.5 truncate">
               {nextLesson.order}. {nextLesson.title}
             </div>
           </div>
           <span className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-            <ArrowRight className="w-5 h-5" />
+            <Play className="w-4 h-4 fill-current" />
           </span>
         </button>
       )}
 
-      {/* Mistake Bank */}
       {validMistakeCount > 0 && (
         <button
           type="button"
@@ -105,7 +104,6 @@ export function ModuleMap({
         </button>
       )}
 
-      {/* Clean Lesson List — zero gray subtitles */}
       <main className="space-y-2.5 pb-8 flex-1">
         {allLessons.map((lesson) => {
           const prog = state.lessons[lesson.id];
@@ -113,40 +111,56 @@ export function ModuleMap({
           const isNext = nextLesson?.id === lesson.id && !isDone;
 
           return (
-            <button
+            <div
               key={lesson.id}
-              type="button"
-              onClick={() => onStartLesson(lesson)}
-              className={`tactile-card w-full text-left bg-white rounded-2xl px-4 py-3.5 border flex items-center gap-3.5 transition-colors active:translate-y-[1px] ${
-                isNext
-                  ? 'border-blue-300'
-                  : 'border-slate-200 hover:border-slate-300'
+              className={`tactile-card bg-white rounded-2xl border flex items-center gap-2 p-2 transition-colors ${
+                isNext ? 'border-blue-300' : 'border-slate-200'
               }`}
             >
-              <span
-                className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
-                  isDone
-                    ? 'bg-emerald-500 text-white'
-                    : isNext
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-slate-100 text-slate-700'
-                }`}
+              <button
+                type="button"
+                onClick={() => onStartLesson(lesson)}
+                className="flex-1 min-w-0 text-left flex items-center gap-3 px-2 py-1.5 rounded-xl hover:bg-slate-50 transition-colors"
               >
-                {isDone ? <Check className="w-4 h-4 stroke-[2.5]" /> : lesson.order}
-              </span>
-
-              <div className="min-w-0 flex-1 text-[15px] font-semibold text-slate-900 leading-snug">
-                {lesson.title}
-              </div>
-
-              {isDone && prog ? (
-                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg tabular-nums shrink-0">
-                  {prog.bestAccuracy}%
+                <span
+                  className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                    isDone
+                      ? 'bg-emerald-500 text-white'
+                      : isNext
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-blue-50 text-blue-700'
+                  }`}
+                >
+                  {isDone ? (
+                    <Check className="w-4 h-4 stroke-[2.5]" />
+                  ) : (
+                    lesson.order
+                  )}
                 </span>
-              ) : (
-                <ChevronRight className="w-4 h-4 text-slate-300 shrink-0" />
+
+                <span className="min-w-0 flex-1 text-[15px] font-semibold text-slate-900 leading-snug">
+                  {lesson.title}
+                </span>
+
+                {isDone && prog && (
+                  <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-lg tabular-nums shrink-0">
+                    {prog.bestAccuracy}%
+                  </span>
+                )}
+              </button>
+
+              {lesson.theory && (
+                <button
+                  type="button"
+                  onClick={() => onOpenTheory(lesson)}
+                  className="min-w-11 min-h-11 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors flex items-center justify-center shrink-0"
+                  aria-label={`Теория: ${lesson.title}`}
+                  title="Открыть теорию"
+                >
+                  <BookOpen className="w-4 h-4" />
+                </button>
               )}
-            </button>
+            </div>
           );
         })}
       </main>

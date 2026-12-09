@@ -29,7 +29,7 @@ export function BackupModal({ state, onImport, onReset, onClose }: Props) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      setStatus('Не удалось скопировать — используй кнопку «Скачать JSON».');
+      setStatus('Не удалось скопировать. Используй кнопку «Скачать JSON».');
     }
   };
 

@@ -9,31 +9,83 @@ export const M1_PART1_LESSONS: Lesson[] = [
     subtitle: '7 типов, 4 абзаца, выбор времени',
     estimatedMinutes: 10,
     source: 'tutor_pdf',
-    sourcePages: 'стр. 1–2',
+    sourcePages: 'стр. 1-2',
+    theory: {
+      summary:
+        'Представь, что ты не школьник на диктанте, а аналитик, который за 20 секунд объясняет руководителю суть графика. Руководителю не нужен список всех 30 точек подряд. Ему нужна понятная структура из 4 абзацев: сначала коротко о чём график (Introduction), потом главный вывод без цифр (Overview), и только затем две логические группы деталей с цифрами (Body 1 и Body 2). Отдельный вывод в конце писать не нужно, его роль уже выполнил Overview.',
+      items: [
+        {
+          phrase: '7 типов заданий (Line, Bar, Pie, Table, Mixed, Process, Maps)',
+          meaning: 'Тип визуализации сразу задаёт логику и словарь: Line показывает динамику во времени, Pie - доли от целого, Process - этапы производства или цикла, а Maps - изменения на территории.',
+          exampleEn: 'The maps illustrate how the town centre changed between 2000 and 2020.',
+          exampleRu: 'Карты показывают, как изменился центр города с 2000 по 2020 год.',
+        },
+        {
+          phrase: 'Past Simple (прошлые годы)',
+          meaning: 'Если даты на графике уже закончились (например, 2015-2023), все факты и изменения пишем в прошедшем времени.',
+          exampleEn: 'Online sales rose steadily in 2022.',
+          exampleRu: 'Онлайн-продажи равномерно росли в 2022 году.',
+        },
+        {
+          phrase: 'Present Simple (типичный день)',
+          meaning: 'Если год не указан и показана обычная повторяющаяся картина (например, часы дня с 08:00 до 23:00), используем настоящее время.',
+          exampleEn: 'Traffic levels rise sharply after 17:00.',
+          exampleRu: 'Уровень трафика резко растёт после 17:00.',
+        },
+        {
+          phrase: 'is expected to + глагол (прогноз)',
+          meaning: 'Для будущих дат (например, 2035 год) вместо простого «will» в академическом письме звучит аккуратнее «ожидается, что...».',
+          exampleEn: 'Solar power output is expected to reach 60% by 2035.',
+          exampleRu: 'Ожидается, что выработка солнечной энергии достигнет 60% к 2035 году.',
+        },
+        {
+          phrase: 'Present Simple Passive (процесс)',
+          meaning: 'Когда описываешь этапы производства, важно не кто делает, а что происходит с материалом.',
+          exampleEn: 'The glass bottles are washed and sorted before recycling.',
+          exampleRu: 'Стеклянные бутылки моют и сортируют перед переработкой.',
+        },
+      ],
+      compare: {
+        title: 'Что брать в Overview, а что в Body',
+        left: {
+          label: 'Overview (как трейлер фильма)',
+          example: 'Только главная тенденция, лидер и аутсайдер. Без конкретных цифр и без личного мнения.',
+        },
+        right: {
+          label: 'Body 1 и Body 2 (разбор деталей)',
+          example: 'Начальные значения, заметные переломы, пики и итоговые цифры. Не перечисляй каждую мелкую точку.',
+        },
+      },
+      trap: {
+        wrong: 'В конце работы я добавил отдельный абзац Conclusion.',
+        right: 'Закончил работу на Body 2, а главный итог дал во втором абзаце Overview.',
+        why: 'В Task 1 отдельный Conclusion просто дублирует Overview и тратит драгоценные минуты. Рекомендуемый объём спокойно закрывается 4 абзацами.',
+      },
+    },
     brief: {
       bullets: [
         {
-          formula: 'Intro → Overview → Body 1 → Body 2',
-          note: '4 абзаца, 170–190 слов (минимум 150), без Conclusion',
+          formula: 'Intro - Overview - Body 1 - Body 2',
+          note: '4 абзаца, 170-190 слов (минимум 150), без Conclusion',
         },
         {
-          formula: 'Line · Bar · Pie · Table · Mixed · Process · Maps',
-          note: '7 типов заданий — у каждого своя цель описания',
+          formula: 'Line, Bar, Pie, Table, Mixed, Process, Maps',
+          note: '7 типов заданий - у каждого своя цель описания',
         },
         {
-          formula: 'Past Simple · Present Simple · is expected to · Passive',
-          note: 'Прошлые годы · типичный день · прогноз · процесс',
+          formula: 'Past Simple, Present Simple, is expected to, Passive',
+          note: 'Прошлые годы, типичный день, прогноз, процесс',
         },
         {
           formula: 'Отбор данных для Body',
-          note: 'Начало, заметные изменения, пики и конец — не каждая точка',
+          note: 'Начало, заметные изменения, пики и конец - не каждая точка',
         },
       ],
       watchOut:
         'Не пиши отдельный Conclusion и не перечисляй подряд каждую цифру с оси.',
     },
     keyTakeaway:
-      'Сначала определи тип графика и время, затем распредели данные по 4 абзацам: в Overview только главные тренды, в Body — старт, переломы, пики и итог.',
+      'Сначала определи тип графика и время, затем распредели данные по 4 абзацам: в Overview только главные тренды, в Body - старт, переломы, пики и итог.',
     exercises: [
       // Stage 1: Recognition & Matching
       {
@@ -44,7 +96,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         sourceRef: 'стр. 1',
         prompt: 'Соедини абзац с его задачей',
         explanation:
-          '4 абзаца задают ясную структуру: перефраз → обзор без цифр → две логические группы деталей.',
+          '4 абзаца задают ясную структуру: перефраз, обзор без цифр и две логические группы деталей.',
         pairs: [
           { id: 'intro', left: 'Introduction', right: 'Что показывает график (перефраз)' },
           { id: 'overview', left: 'Overview', right: 'Самое заметное без точных цифр' },
@@ -60,7 +112,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         sourceRef: 'стр. 1',
         prompt: 'Соедини тип задания с тем, что он показывает',
         explanation:
-          'Тип визуализации сразу подсказывает словарь: для Line — динамика, для Pie — доли, для Process — этапы, для Maps — изменения территории.',
+          'Тип визуализации сразу подсказывает словарь: для Line - динамика, для Pie - доли, для Process - этапы, для Maps - изменения территории.',
         pairs: [
           { id: 'line', left: 'Line graph', right: 'Изменения показателей во времени' },
           { id: 'pie', left: 'Pie chart', right: 'Доли от общего количества' },
@@ -76,9 +128,9 @@ export const M1_PART1_LESSONS: Lesson[] = [
         sourceRef: 'стр. 1',
         prompt: 'Подбери грамматическое время к типу данных',
         explanation:
-          'Время зависит только от дат на графике: прошлое → Past, обычный день → Present, прогноз → is expected to, процесс → Passive.',
+          'Время зависит только от дат на графике: для прошлого нужен Past, для обычного дня - Present, для прогноза - is expected to, для процесса - Passive.',
         pairs: [
-          { id: 'past', left: 'Годы в прошлом (2015–2023)', right: 'The figure increased in 2023.' },
+          { id: 'past', left: 'Годы в прошлом (2015-2023)', right: 'The figure increased in 2023.' },
           { id: 'day', left: 'Типичный день без года', right: 'The number of visitors increases in the morning.' },
           { id: 'forecast', left: 'Прогноз на 2030 год', right: 'The figure is expected to reach 50,000.' },
           { id: 'proc', left: 'Производственный процесс', right: 'The materials are transported to the factory.' },
@@ -92,21 +144,21 @@ export const M1_PART1_LESSONS: Lesson[] = [
         sourceRef: 'стр. 1',
         prompt: 'Какой объём текста считается оптимальным ориентиром для Task 1?',
         options: [
-          { id: 'a', text: '100–120 слов' },
-          { id: 'b', text: '170–190 слов (минимум 150)' },
-          { id: 'c', text: '280–320 слов' },
+          { id: 'a', text: '100-120 слов' },
+          { id: 'b', text: '170-190 слов (минимум 150)' },
+          { id: 'c', text: '280-320 слов' },
           { id: 'd', text: 'Ровно 150 слов, не больше' },
         ],
         correctOptionId: 'b',
         explanation:
-          'Минимум — 150 слов, а комфортный ориентир — 170–190 слов, чтобы хватило на 4 полных абзаца без воды.',
+          'Минимум - 150 слов, а комфортный ориентир - 170-190 слов, чтобы хватило на 4 полных абзаца без воды.',
       },
       {
         id: 'm1-l1-e5',
         stage: 1,
         type: 'error_spotter',
         source: 'tutor_pdf',
-        sourceRef: 'стр. 1–2',
+        sourceRef: 'стр. 1-2',
         prompt: 'Найди ошибку в плане ответа на Task 1',
         segments: [
           'Introduction с перефразом,',
@@ -117,7 +169,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         errorIndex: 3,
         correctedSegment: 'без отдельного Conclusion.',
         explanation:
-          'В Writing Task 1 отдельный Conclusion не нужен — его роль выполняет Overview.',
+          'В Writing Task 1 отдельный Conclusion не нужен - его роль выполняет Overview.',
       },
       // Stage 2: Consolidation (choice, chips, spelling)
       {
@@ -129,7 +181,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         prompt: 'На графике показаны продажи с 2015 по 2022 год. Какое время выбрать для Body?',
         chart: {
           kind: 'line',
-          title: 'Online Retail Sales (2015–2022, $B)',
+          title: 'Online Retail Sales (2015-2022, $B)',
           unit: 'B',
           xLabels: ['2015', '2017', '2019', '2022'],
           series: [
@@ -145,7 +197,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         ],
         correctOptionId: 'b',
         explanation:
-          '2015–2022 — завершённый период в прошлом, поэтому в описании данных используем Past Simple.',
+          '2015-2022 - завершённый период в прошлом, поэтому в описании данных используем Past Simple.',
       },
       {
         id: 'm1-l1-e7',
@@ -168,7 +220,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         source: 'tutor_pdf',
         sourceRef: 'стр. 1',
         prompt: 'Собери предложение-прогноз на 2030 год',
-        cue: '«Ожидается, что показатель достигнет 50,000 к 2030 году.»',
+        cue: '«Ожидается, что показатель достигнет 50 000 к 2030 году.»',
         chips: [
           'The figure',
           'is expected to reach',
@@ -178,7 +230,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         ],
         acceptedSentences: ['The figure is expected to reach 50,000 by 2030.'],
         explanation:
-          '«is expected to + инфинитив» — базовая академическая конструкция для прогнозов.',
+          '«is expected to + инфинитив» - базовая академическая конструкция для прогнозов.',
       },
       {
         id: 'm1-l1-e9',
@@ -217,7 +269,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
           'is estimated to',
         ],
         explanation:
-          '«is expected to» (или is projected to / is predicted to) — точная формула для прогнозов.',
+          '«is expected to» (или is projected to / is predicted to) - точная формула для прогнозов.',
       },
       // Stage 3: Application on data
       {
@@ -242,10 +294,10 @@ export const M1_PART1_LESSONS: Lesson[] = [
         stage: 3,
         type: 'open_write',
         source: 'tutor_pdf',
-        sourceRef: 'стр. 1–2',
-        prompt: 'Напиши 2 предложения: в одном опиши факт из прошлого (2020), во втором — прогноз (2030)',
+        sourceRef: 'стр. 1-2',
+        prompt: 'Напиши 2 предложения: в одном опиши факт из прошлого (2020), во втором - прогноз (2030)',
         taskInstruction:
-          'По графику: в 2020 — 20 млн электромобилей, к 2030 ожидается 80 млн. Используй Past Simple и «is expected to».',
+          'По графику: в 2020 - 20 млн электромобилей, к 2030 ожидается 80 млн. Используй Past Simple и «is expected to».',
         minWords: 14,
         chart: {
           kind: 'bar',
@@ -267,7 +319,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
           'Цифры и единицы измерения (million) не искажены',
         ],
         explanation:
-          'Уверенное переключение между Past Simple и конструкцией прогноза — частая проверка на экзамене.',
+          'Уверенное переключение между Past Simple и конструкцией прогноза - частая проверка на экзамене.',
       },
     ],
   },
@@ -280,22 +332,68 @@ export const M1_PART1_LESSONS: Lesson[] = [
     estimatedMinutes: 10,
     source: 'tutor_pdf',
     sourcePages: 'стр. 3',
+    theory: {
+      summary:
+        'Вступление (Introduction) работает как вывеска на входе: экзаменатор должен сразу понять, о чём идёт речь, в каких единицах всё измеряется и за какой период. Главная задача здесь не изобретать новый смысл, а пересказать условие задания своими словами в одном аккуратном предложении. Вводный глагол всегда стоит в Present Simple, даже если сам график про прошлый век.',
+      items: [
+        {
+          phrase: 'illustrates / compares / shows the proportion of / provides information about',
+          meaning: 'Академические глаголы для старта: illustrates для линий и процессов, compares для столбцов, shows the proportion of для круговых диаграмм, provides information about для таблиц.',
+          exampleEn: 'The line graph illustrates changes in the number of birthday posts between 2021 and 2025.',
+          exampleRu: 'Линейный график показывает изменения числа публикаций о днях рождения с 2021 по 2025 год.',
+        },
+        {
+          phrase: 'the process by which... / the changes that took place in...',
+          meaning: 'Готовые связки для нестандартных заданий: первая описывает процесс, вторая подходит для карт территории.',
+          exampleEn: 'The maps illustrate the changes that took place in the town centre between 2005 and 2020.',
+          exampleRu: 'Карты показывают изменения, которые произошли в центре города между 2005 и 2020 годами.',
+        },
+        {
+          phrase: 'measured in thousands / expressed as percentages',
+          meaning: 'Короткие причастные обороты, чтобы изящно указать единицы измерения, не начиная отдельное скучное предложение.',
+          exampleEn: 'The chart compares car sales, measured in thousands, from 2018 to 2024.',
+          exampleRu: 'Диаграмма сравнивает продажи автомобилей, измеренные в тысячах, с 2018 по 2024 год.',
+        },
+        {
+          phrase: 'spending on + категория',
+          meaning: 'Универсальный перефраз для «how much money people spent on...». После spending всегда идёт предлог on.',
+          exampleEn: 'The bar chart compares household spending on food in four countries.',
+          exampleRu: 'Столбчатая диаграмма сравнивает расходы домохозяйств на еду в четырёх странах.',
+        },
+      ],
+      compare: {
+        title: 'Один график против двух (Mixed charts)',
+        left: {
+          label: 'Один график',
+          example: 'The table provides information about student choices, expressed as percentages.',
+        },
+        right: {
+          label: 'Два графика (соединяем через while)',
+          example: 'The line graph illustrates changes in posts, while the pie chart shows the distribution by category.',
+        },
+      },
+      trap: {
+        wrong: 'The bar chart tells us about how much money families spent on food.',
+        right: 'The bar chart compares household spending on food.',
+        why: 'Глаголы tell, say и speak about звучат разговорно и для графиков не подходят. А дословное копирование условия снижает балл за словарный запас.',
+      },
+    },
     brief: {
       bullets: [
         {
-          formula: 'illustrates · compares · shows the proportion of · provides information about',
-          note: 'Line graph · Bar chart · Pie chart · Table',
+          formula: 'illustrates, compares, shows the proportion of, provides information about',
+          note: 'Line graph, Bar chart, Pie chart, Table',
         },
         {
-          formula: 'process by which… · changes that took place in… · …, while the pie chart shows…',
-          note: 'Process · Maps · Mixed charts',
+          formula: 'process by which…, changes that took place in…, …, while the pie chart shows…',
+          note: 'Process, Maps, Mixed charts',
         },
         {
-          formula: 'the number of people · the amount of money · spending on food',
-          note: 'Исчисляемое · неисчисляемое · расходы',
+          formula: 'the number of people, the amount of money, spending on food',
+          note: 'Исчисляемое, неисчисляемое, расходы',
         },
         {
-          formula: 'measured in thousands · expressed as percentages · between 2021 and 2025',
+          formula: 'measured in thousands, expressed as percentages, between 2021 and 2025',
           note: 'Единицы измерения и период во вступлении',
         },
       ],
@@ -330,7 +428,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         sourceRef: 'стр. 3',
         prompt: 'Подбери начало для Process, Maps и Mixed charts',
         explanation:
-          'Для процесса важна связка «by which», для карт — «changes that took place in», для двух графиков — союз «while».',
+          'Для процесса важна связка «by which», для карт - «changes that took place in», для двух графиков - союз «while».',
         pairs: [
           { id: 'proc', left: 'Process', right: 'The diagram illustrates the process by which…' },
           { id: 'maps', left: 'Maps', right: 'The maps illustrate the changes that took place in…' },
@@ -385,7 +483,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         options: ['measured in', 'counted by', 'written as', 'numbered in'],
         acceptedAnswers: ['measured in'],
         explanation:
-          '«measured in thousands / millions / tonnes» — стандартный способ аккуратно вставить единицы измерения.',
+          '«measured in thousands / millions / tonnes» - стандартный способ аккуратно вставить единицы измерения.',
       },
       {
         id: 'm1-l2-e6',
@@ -458,7 +556,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
           'The maps illustrate the changes that took place in the park between 2005 and 2020.',
         ],
         explanation:
-          '«the changes that took place in…» — готовый академический шаблон для любого задания с картами.',
+          '«the changes that took place in…» - готовый академический шаблон для любого задания с картами.',
       },
       {
         id: 'm1-l2-e10',
@@ -556,26 +654,72 @@ export const M1_PART1_LESSONS: Lesson[] = [
     estimatedMinutes: 10,
     source: 'tutor_pdf',
     sourcePages: 'стр. 4',
+    theory: {
+      summary:
+        'Представь, что ты отошёл от графика на три метра и прищурился: мелкие цифры уже не видны, зато сразу бросаются в глаза общие линии. Кто выше всех, кто ниже всех, линии идут в одну сторону или в разные? Именно это и есть Overview. Начинай его со слова Overall, уложись в 2 предложения и не объясняй причины событий, которых нет в условии.',
+      items: [
+        {
+          phrase: 'showed an upward trend / declined / fluctuated / remained relatively stable',
+          meaning: 'Четыре базовых сценария движения линии: росла, падала, колебалась вверх-вниз или держалась почти ровно.',
+          exampleEn: 'Overall, oil prices fluctuated throughout the period, while gas prices remained relatively stable.',
+          exampleRu: 'В целом цены на нефть колебались на протяжении всего периода, тогда как цены на газ оставались относительно стабильными.',
+        },
+        {
+          phrase: 'followed a similar pattern / followed opposite patterns',
+          meaning: 'Очень удобная фраза, когда на графике несколько линий: если они ведут себя похоже, пишем similar, если расходятся в разные стороны, пишем opposite.',
+          exampleEn: 'Overall, the two categories followed opposite patterns between 2010 and 2020.',
+          exampleRu: 'В целом две категории демонстрировали противоположные тенденции с 2010 по 2020 год.',
+        },
+        {
+          phrase: 'increased considerably despite a slight decline',
+          meaning: 'Позволяет описать общий рост, честно упомянув кратковременную «ямку» в одном из годов.',
+          exampleEn: 'Overall, the number of birthday posts increased considerably despite a slight decline in 2023.',
+          exampleRu: 'В целом число постов о днях рождения значительно выросло, несмотря на небольшое снижение в 2023 году.',
+        },
+        {
+          phrase: 'by far the largest / together accounted for the majority of',
+          meaning: 'Для круговых и столбчатых диаграмм: выделяем явного лидера с большим отрывом или объединяем две крупные доли в «большинство».',
+          exampleEn: 'Fitness was by far the largest category, while pets and food together accounted for nearly half of all posts.',
+          exampleRu: 'Фитнес был с заметным отрывом крупнейшей категорией, тогда как животные и еда вместе составляли почти половину всех постов.',
+        },
+      ],
+      compare: {
+        title: 'Overview для процессов и карт',
+        left: {
+          label: 'Процесс или цикл',
+          example: 'Overall, the process begins with... and ends with... (или: Overall, it is a cyclical process.)',
+        },
+        right: {
+          label: 'Карты территории',
+          example: 'Overall, the area underwent considerable changes (территория претерпела значительные изменения).',
+        },
+      },
+      trap: {
+        wrong: 'Overall, online sales rose to 68 billion because people became busier.',
+        right: 'Overall, online sales showed a clear upward trend throughout the period.',
+        why: 'Здесь сразу две классические ошибки: точная цифра (68 billion) в Overview и выдуманная причина (because people became busier), которой нет на графике.',
+      },
+    },
     brief: {
       bullets: [
         {
-          formula: 'showed an upward trend · declined · fluctuated · remained relatively stable',
-          note: 'Рост · падение · колебания · стабильность',
+          formula: 'showed an upward trend, declined, fluctuated, remained relatively stable',
+          note: 'Рост, падение, колебания, стабильность',
         },
         {
-          formula: 'increased despite a slight decline · reached its highest point',
-          note: 'Рост с кратким спадом · максимум',
+          formula: 'increased despite a slight decline, reached its highest point',
+          note: 'Рост с кратким спадом, максимум',
         },
         {
-          formula: 'followed a similar / opposite pattern · had similar figures',
+          formula: 'followed a similar / opposite pattern, had similar figures',
           note: 'Сходство или противоположность линий',
         },
         {
-          formula: 'by far the largest · together accounted for the majority of',
+          formula: 'by far the largest, together accounted for the majority of',
           note: 'Явный лидер и суммарное большинство',
         },
         {
-          formula: 'begins with… ends with… · cyclical process · underwent considerable changes',
+          formula: 'begins with… ends with…, cyclical process, underwent considerable changes',
           note: 'Overview для процессов, циклов и карт',
         },
       ],
@@ -583,7 +727,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         'Начинай с Overall. Никаких подробных цифр (42%) и никаких объяснений причин, которых нет на графике.',
     },
     keyTakeaway:
-      'Overview — самый важный абзац Task 1: 2 предложения, которые показывают общую картину, лидера и главный тренд без цифр.',
+      'Overview - самый важный абзац Task 1: 2 предложения, которые показывают общую картину, лидера и главный тренд без цифр.',
     exercises: [
       // Stage 1
       {
@@ -610,7 +754,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         sourceRef: 'стр. 4',
         prompt: 'Соедини тип задания с шаблоном Overview',
         explanation:
-          'Для процессов и карт нельзя писать «upward trend» — у них свои точные формулы.',
+          'Для процессов и карт нельзя писать «upward trend» - у них свои точные формулы.',
         pairs: [
           { id: 'proc', left: 'Линейный процесс', right: 'Overall, the process begins with… and ends with…' },
           { id: 'cycle', left: 'Природный цикл', right: 'Overall, it is a cyclical process.' },
@@ -633,7 +777,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         ],
         correctOptionId: 'b',
         explanation:
-          'Разнонаправленное движение — «followed opposite patterns», однонаправленное — «followed a similar pattern».',
+          'Разнонаправленное движение - «followed opposite patterns», однонаправленное - «followed a similar pattern».',
       },
       {
         id: 'm1-l3-e4',
@@ -651,7 +795,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         errorIndex: 3,
         correctedSegment: 'with marketplaces consistently leading the market.',
         explanation:
-          'Точные цифры (68 billion) переносятся в Body — в Overview даём только обобщение.',
+          'Точные цифры (68 billion) переносятся в Body - в Overview даём только обобщение.',
       },
       {
         id: 'm1-l3-e5',
@@ -697,7 +841,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         options: ['majority', 'biggest', 'highest', 'most'],
         acceptedAnswers: ['majority'],
         explanation:
-          '«X and Y together accounted for the majority of…» — сильная формула для группировки двух крупных долей в Overview.',
+          '«X and Y together accounted for the majority of…» - сильная формула для группировки двух крупных долей в Overview.',
       },
       {
         id: 'm1-l3-e8',
@@ -711,7 +855,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         options: ['underwent', 'made', 'took', 'did'],
         acceptedAnswers: ['underwent'],
         explanation:
-          '«undergo — underwent — undergone considerable changes» — ключевое клише для Maps.',
+          '«undergo - underwent - undergone considerable changes» - ключевое клише для Maps.',
       },
       {
         id: 'm1-l3-e9',
@@ -755,7 +899,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
           'Fitness accounted for the largest proportion, while other content represented the smallest share.',
         ],
         explanation:
-          'Заметь, как чередуются «accounted for the largest proportion» и «represented the smallest share» — без повторов и без цифр.',
+          'Заметь, как чередуются «accounted for the largest proportion» и «represented the smallest share» - без повторов и без цифр.',
       },
       {
         id: 'm1-l3-e11',
@@ -770,7 +914,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         placeholder: '1 слово в Past Simple...',
         acceptedAnswers: ['fluctuated'],
         explanation:
-          '«fluctuated throughout the period» — точное слово, когда линия регулярно ходит вверх-вниз.',
+          '«fluctuated throughout the period» - точное слово, когда линия регулярно ходит вверх-вниз.',
       },
       // Stage 3
       {
@@ -782,7 +926,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         prompt: 'Посмотри на график потребления кофе. Какое утверждение верно для Overview?',
         chart: {
           kind: 'line',
-          title: 'Daily Coffee Consumption (2010–2020, cups)',
+          title: 'Daily Coffee Consumption (2010-2020, cups)',
           unit: 'cups',
           xLabels: ['2010', '2015', '2020'],
           series: [
@@ -798,7 +942,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         ],
         correctOptionId: 'b',
         explanation:
-          'Takeaway стабильно растёт, а Home-brewed падает — это противоположные тренды (opposite patterns).',
+          'Takeaway стабильно растёт, а Home-brewed падает - это противоположные тренды (opposite patterns).',
       },
       {
         id: 'm1-l3-e13',
@@ -806,13 +950,13 @@ export const M1_PART1_LESSONS: Lesson[] = [
         type: 'open_write',
         source: 'tutor_pdf',
         sourceRef: 'стр. 4',
-        prompt: 'Напиши Overview (1–2 предложения) по графику потребления кофе',
+        prompt: 'Напиши Overview (1-2 предложения) по графику потребления кофе',
         taskInstruction:
           'Начни с Overall, отрази противоположные тренды (takeaway вверх, home-brewed вниз) без конкретных цифр.',
         minWords: 14,
         chart: {
           kind: 'line',
-          title: 'Daily Coffee Consumption (2010–2020, cups)',
+          title: 'Daily Coffee Consumption (2010-2020, cups)',
           unit: 'cups',
           xLabels: ['2010', '2015', '2020'],
           series: [
@@ -827,7 +971,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
         checklist: [
           'Начинается с Overall',
           'Нет конкретных цифр (1.2, 3.0 и т.д.)',
-          'Выдержан Past Simple (2010–2020)',
+          'Выдержан Past Simple (2010-2020)',
           'Отражены оба тренда (рост и падение)',
         ],
         explanation:

@@ -135,7 +135,7 @@ export function OpenWrite({
               {copied ? (
                 <>
                   <Check className="w-4 h-4 text-emerald-600" />
-                  Скопировано — вставь в чат
+                  Скопировано, вставь в чат
                 </>
               ) : (
                 <>

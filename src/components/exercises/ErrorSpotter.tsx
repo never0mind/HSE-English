@@ -52,10 +52,10 @@ export function ErrorSpotter({
 
       {locked && (
         <div className="text-sm bg-emerald-50/80 border border-emerald-200 rounded-xl px-3.5 py-2.5 text-emerald-950 animate-fadeIn">
-          <span className="line-through text-rose-700 mr-1.5">
+          <span className="line-through text-rose-700 mr-2">
             {exercise.segments[exercise.errorIndex]}
           </span>
-          → <span className="font-semibold">{exercise.correctedSegment}</span>
+          <span className="font-semibold">{exercise.correctedSegment}</span>
         </div>
       )}
     </div>

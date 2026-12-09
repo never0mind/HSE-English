@@ -15,9 +15,50 @@ describe('curriculum integrity', () => {
         expect(lessonIds.has(lesson.id)).toBe(false);
         lessonIds.add(lesson.id);
         expect(lesson.exercises.length).toBeGreaterThanOrEqual(12);
-        expect(lesson.brief).toBeDefined();
-        expect(lesson.brief?.bullets.length).toBeGreaterThanOrEqual(3);
-        expect(lesson.brief?.watchOut.trim().length).toBeGreaterThan(10);
+        expect(lesson.theory).toBeDefined();
+        expect(lesson.theory?.summary.trim().length).toBeGreaterThan(50);
+        expect(lesson.theory?.items.length).toBeGreaterThanOrEqual(4);
+        expect(lesson.theory?.trap.wrong.trim().length).toBeGreaterThan(5);
+        expect(lesson.theory?.trap.right.trim().length).toBeGreaterThan(5);
+        expect(lesson.theory?.summary).not.toContain('—');
+        expect(lesson.theory?.summary).not.toContain('–');
+        expect(lesson.theory?.summary).not.toContain('→');
+        expect(lesson.theory?.summary).not.toContain('·');
+
+        const lessonTexts: string[] = [
+          lesson.title,
+          lesson.subtitle,
+          lesson.keyTakeaway,
+          lesson.theory?.summary ?? '',
+          lesson.theory?.trap.wrong ?? '',
+          lesson.theory?.trap.right ?? '',
+          lesson.theory?.trap.why ?? '',
+          ...(lesson.theory?.items.flatMap((it) => [
+            it.phrase,
+            it.meaning,
+            it.exampleEn,
+            it.exampleRu,
+          ]) ?? []),
+          ...(lesson.theory?.compare
+            ? [
+                lesson.theory.compare.title,
+                lesson.theory.compare.left.label,
+                lesson.theory.compare.left.example,
+                lesson.theory.compare.right.label,
+                lesson.theory.compare.right.example,
+              ]
+            : []),
+          ...(lesson.brief
+            ? [
+                lesson.brief.watchOut,
+                ...lesson.brief.bullets.flatMap((b) => [b.formula, b.note]),
+              ]
+            : []),
+        ];
+
+        for (const text of lessonTexts) {
+          expect(text).not.toMatch(/[—–→·]/);
+        }
 
         const stages = new Set(lesson.exercises.map((e) => e.stage));
         expect(stages.has(1)).toBe(true);
@@ -31,6 +72,8 @@ describe('curriculum integrity', () => {
             ex.source,
           );
           expect(ex.explanation.trim().length).toBeGreaterThan(10);
+          expect(ex.prompt).not.toMatch(/[—–→·]/);
+          expect(ex.explanation).not.toMatch(/[—–→·]/);
 
           if (ex.type === 'multiple_choice') {
             expect(

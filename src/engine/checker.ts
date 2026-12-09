@@ -51,7 +51,7 @@ export function checkErrorSpotter(
   const wrongSegment = exercise.segments[exercise.errorIndex] ?? '';
   return {
     isCorrect: selectedIndex === exercise.errorIndex,
-    correctDisplay: `«${wrongSegment}» → «${exercise.correctedSegment}»`,
+    correctDisplay: `«${wrongSegment}» заменяем на «${exercise.correctedSegment}»`,
   };
 }
 
@@ -100,9 +100,9 @@ export function checkMatching(
     isCorrect: allMatched && !hadMistake,
     correctDisplay: hadMistake
       ? ''
-      : exercise.pairs.map((p) => `${p.left} — ${p.right}`).join('; '),
+      : exercise.pairs.map((p) => `${p.left} - ${p.right}`).join('; '),
     feedback: hadMistake
-      ? 'Все пары найдены, но по ходу были промахи — добавили задание в Банк ошибок для закрепления.'
+      ? 'Все пары найдены, но по ходу были промахи. Добавили задание в Банк ошибок для закрепления.'
       : undefined,
   };
 }
