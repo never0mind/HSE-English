@@ -139,32 +139,117 @@ export type Exercise =
   | MatchingExercise
   | OpenWriteExercise;
 
-export interface TheoryItem {
-  phrase: string;
-  meaning: string;
-  exampleEn: string;
-  exampleRu: string;
+export type TheoryVisualKind =
+  | 'essay_skeleton'
+  | 'tense_decision'
+  | 'intro_formula'
+  | 'overview_filter'
+  | 'figure_anatomy'
+  | 'shares_pie_scale'
+  | 'static_ranking'
+  | 'trend_curve'
+  | 'preposition_scale'
+  | 'intensity_scale'
+  | 'timeline_map'
+  | 'comparison_bridge'
+  | 'checklist_pillars';
+
+export interface TheoryRoadmapBlock {
+  type: 'roadmap';
+  stageLabel: string;
+  whereInEssay: string;
+  prevLink?: string;
+  currentGoal: string;
+  nextLink?: string;
 }
 
-export interface TheoryCompare {
+export interface TheoryDecisionBlock {
+  type: 'decision';
   title: string;
-  left: { label: string; example: string };
-  right: { label: string; example: string };
+  intro?: string;
+  cases: {
+    condition: string;
+    choice: string;
+    why: string;
+    exampleEn: string;
+    exampleRu: string;
+  }[];
 }
 
-export interface LessonTheory {
-  /** Human explanation of WHY and HOW this works, with a clear analogy */
-  summary: string;
-  /** Core phrases with Russian meaning and full EN+RU worked examples */
-  items: TheoryItem[];
-  /** Optional side-by-side contrast of two easily confused patterns */
-  compare?: TheoryCompare;
-  /** Clear wrong vs right exam trap */
-  trap: {
+export interface TheoryVisualBlock {
+  type: 'visual';
+  kind: TheoryVisualKind;
+  title: string;
+  caption: string;
+}
+
+export interface TheoryTableBlock {
+  type: 'table';
+  title: string;
+  intro?: string;
+  headers: string[];
+  rows: string[][];
+  footnote?: string;
+}
+
+export interface TheoryCompareGridBlock {
+  type: 'compare_grid';
+  title: string;
+  intro?: string;
+  pairs: {
+    heading: string;
+    leftLabel: string;
+    leftRule: string;
+    leftExampleEn: string;
+    leftExampleRu: string;
+    rightLabel: string;
+    rightRule: string;
+    rightExampleEn: string;
+    rightExampleRu: string;
+    takeaway: string;
+  }[];
+}
+
+export interface TheoryAnnotatedExampleBlock {
+  type: 'annotated_example';
+  title: string;
+  intro?: string;
+  chart?: ChartSpec;
+  segments: {
+    en: string;
+    tag: string;
+    note: string;
+    color: 'blue' | 'emerald' | 'indigo' | 'amber' | 'rose';
+  }[];
+  fullRu: string;
+}
+
+export interface TheoryTrapsBlock {
+  type: 'traps';
+  title: string;
+  intro?: string;
+  items: {
     wrong: string;
     right: string;
     why: string;
-  };
+    checkTip?: string;
+  }[];
+}
+
+export type TheoryBlock =
+  | TheoryRoadmapBlock
+  | TheoryDecisionBlock
+  | TheoryVisualBlock
+  | TheoryTableBlock
+  | TheoryCompareGridBlock
+  | TheoryAnnotatedExampleBlock
+  | TheoryTrapsBlock;
+
+export interface LessonTheory {
+  /** Human introduction explaining why this lesson matters */
+  summary: string;
+  /** Structured textbook blocks in logical learning order */
+  blocks: TheoryBlock[];
 }
 
 export interface LessonBrief {
@@ -172,10 +257,17 @@ export interface LessonBrief {
   watchOut: string;
 }
 
+export interface LessonStageGroup {
+  number: 1 | 2 | 3 | 4;
+  title: string;
+  description: string;
+}
+
 export interface Lesson {
   id: string;
   moduleId: string;
   order: number;
+  stageGroup?: LessonStageGroup;
   title: string;
   subtitle: string;
   estimatedMinutes: number;

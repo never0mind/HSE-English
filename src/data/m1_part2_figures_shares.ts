@@ -5,81 +5,229 @@ export const M1_PART2_LESSONS: Lesson[] = [
     id: 'm1-l4-figure-substitutes',
     moduleId: 'module-1-task1',
     order: 4,
+    stageGroup: {
+      number: 2,
+      title: 'Цифры, доли и статичные рейтинги',
+      description:
+        'Учимся называть показатели без ошибок, описывать проценты дробями и строить рейтинги без повтора глагола was.',
+    },
     title: '«Figure» и названия показателей',
-    subtitle: '7 конструкций figure, 10 ошибок и 10 замен',
+    subtitle: 'Как называть числа без ошибок и не писать «Ozon вырос»',
     estimatedMinutes: 11,
     source: 'tutor_pdf',
     sourcePages: 'стр. 5-7',
     theory: {
       summary:
-        'Думай о слове figure как о «цифре на табло». Компания Ozon не может сама «вырасти до 40 тысяч», растёт именно число на табло для Ozon (the figure for Ozon). Сначала в абзаце назови, что именно измеряется (посетители, продажи, литры воды), а дальше смело используй figure, this figure и the corresponding figure for, чтобы не повторять одно и то же длинное название.',
-      items: [
+        'Главная ошибка в Body 1 и Body 2 у русскоязычных студентов: они пишут «Ozon вырос до 40 тысяч» или «молоко упало на 15%». В английском академическом письме компания или продукт сами по себе не становятся цифрами. Растёт и падает только показатель на табло: the figure for Ozon, the share of, the amount of. В этом уроке ты освоишь все 7 конструкций с figure и 10 точных замен.',
+      blocks: [
         {
-          phrase: 'the figure for + категория / период',
-          meaning: '«Показатель для кого-то или за какой-то год». С категорией всегда идёт предлог for.',
-          exampleEn: 'The figure for Ozon stood at around 15,000 at 08:00.',
-          exampleRu: 'Показатель Ozon в 08:00 составлял около 15 тысяч.',
+          type: 'roadmap',
+          stageLabel: 'Этап 2 из 4: Цифры и показатели',
+          whereInEssay:
+            'Мы переходим к Body Paragraph 1 и Body Paragraph 2. Здесь в каждом предложении ты будешь называть конкретные числа, и слово figure станет твоим главным спасательным кругом от повторов.',
+          prevLink:
+            'В Уроках 1-3 ты собрал каркас: Introduction и Overview без цифр. Теперь пора опуститься внутрь графика и описать сами значения.',
+          currentGoal:
+            'Научиться отделять объект (Ozon, Spain, milk) от его числового показателя (the figure for Ozon), безошибочно ставить предлоги for/of и заменять figure точными словами по теме.',
+          nextLink:
+            'В Уроке 5 ты научишься красиво подавать проценты и дроби, а в Уроке 6 - выстраивать рейтинги категорий.',
         },
         {
-          phrase: 'a figure of + число',
-          meaning: '«Значение, равное такому-то числу». Перед самой цифрой предлог меняется на of.',
-          exampleEn: 'The city ended the year with a figure of around 42,000 tourists.',
-          exampleRu: 'Город завершил год с показателем около 42 тысяч туристов.',
+          type: 'visual',
+          kind: 'figure_anatomy',
+          title: 'Почему нельзя писать «Ozon increased to 40,000»',
+          caption:
+            'Всегда проверяй подлежащее предложения: если на его место можно поставить «цифра на табло», значит фраза построена правильно.',
         },
         {
-          phrase: 'the corresponding figure for',
-          meaning: '«Соответствующий показатель для другой категории» в ту же самую минуту или год. Отлично связывает соседние предложения.',
-          exampleEn: 'In 2020, Spain recorded nearly 25,000 applications. The corresponding figure for Italy was around 18,000.',
-          exampleRu: 'В 2020 году в Испании зафиксировали почти 25 тысяч заявок. Соответствующий показатель Италии составлял около 18 тысяч.',
+          type: 'decision',
+          title: 'Когда брать figure, а когда точную замену по смыслу',
+          intro:
+            'Слово figure универсально, но его нельзя ставить в самом первом предложении абзаца, пока читатель не знает, что именно мы измеряем (людей, литры или рубли).',
+          cases: [
+            {
+              condition: 'Первое упоминание в абзаце (вводим единицу измерения)',
+              choice: 'Назови точный показатель: the number of visitors / milk consumption / household spending',
+              why: 'Если начать абзац с «The figure for Ozon was 15,000», непонятно, 15 тысяч чего: заказов, рублей или посетителей.',
+              exampleEn: 'At 08:00, the number of visitors to Ozon stood at around 15,000.',
+              exampleRu: 'В 08:00 число посетителей Ozon составляло около 15 тысяч.',
+            },
+            {
+              condition: 'Второе и третье упоминание (нужно сравнить с другой категорией)',
+              choice: 'Бери the figure for / the corresponding figure for / that for',
+              why: 'Читатель уже знает, что речь о посетителях. Теперь figure убирает громоздкий повтор.',
+              exampleEn: 'The corresponding figure for Wildberries was slightly higher, at 18,000.',
+              exampleRu: 'Соответствующий показатель Wildberries был немного выше и составлял 18 тысяч.',
+            },
+            {
+              condition: 'Нужно назвать само число после предлога',
+              choice: 'Бери a figure of + число',
+              why: 'После «с показателем...» (with a figure of) или «достиг показателя...» (reached a figure of) предлог меняется с for на of.',
+              exampleEn: 'Yandex Market ended the day with a figure of around 12,000.',
+              exampleRu: 'Яндекс Маркет завершил день с показателем около 12 тысяч.',
+            },
+            {
+              condition: 'Говоришь сразу про две или три категории',
+              choice: 'Бери both figures / all three figures + глагол во множественном числе',
+              why: 'Удобный способ обобщить несколько линий одной фразой.',
+              exampleEn: 'By 21:00, all three figures had reached their highest levels of the day.',
+              exampleRu: 'К 21:00 все три показателя достигли своих дневных максимумов.',
+            },
+          ],
         },
         {
-          phrase: 'Точные замены по смыслу (level, rate, consumption, spending)',
-          meaning: 'Не тяни везде одно слово figure. Для загрязнения берём level, для безработицы rate, для электричества consumption, для расходов spending или expenditure.',
-          exampleEn: 'Electricity consumption rose steadily, while the unemployment rate declined.',
-          exampleRu: 'Потребление электроэнергии равномерно росло, тогда как уровень безработицы снижался.',
+          type: 'table',
+          title: '10 точных замен слова figure (чтобы не повторяться)',
+          intro:
+            'Подбирай слово под тему графика - так твой Lexical Resource сразу поднимется выше базового уровня.',
+          headers: ['Слово-замена', 'Перевод', 'Для каких графиков подходит', 'Пример'],
+          rows: [
+            ['the number of + мн. ч.', 'число (штук/людей)', 'Туристы, посты, студенты, машины', 'the number of birthday posts'],
+            ['the amount of + ед. ч.', 'объём / количество', 'Вода, деньги, энергия, молоко', 'the amount of water used'],
+            ['the proportion / share of', 'доля', 'Проценты, круговые диаграммы', 'the share of adult fiction'],
+            ['the rate of / ... rate', 'уровень / ставка / коэффициент', 'Безработица, рождаемость, занятость', 'the unemployment rate'],
+            ['the level of / ... levels', 'уровень', 'Загрязнение, трафик, шум, доход', 'air pollution levels'],
+            ['spending / expenditure on', 'расходы на', 'Бюджеты семей и государств', 'spending on education'],
+            ['consumption of', 'потребление', 'Еда, молоко, мясо, электричество', 'electricity consumption'],
+            ['sales of', 'продажи', 'Книги, авто, онлайн-товары', 'book sales in 2012'],
+            ['output / production of', 'выпуск / производство', 'Промышленность, энергия, сталь', 'manufacturing output'],
+            ['attendance / visitor numbers', 'посещаемость / число гостей', 'Кино, музеи, сайты, парки', 'cinema attendance'],
+          ],
+        },
+        {
+          type: 'compare_grid',
+          title: 'Три пары, где чаще всего теряют баллы по грамматике',
+          pairs: [
+            {
+              heading: 'the figure FOR vs a figure OF',
+              leftLabel: 'the figure FOR + категория или год',
+              leftRule: 'Показывает, чей это показатель (для страны, компании или года).',
+              leftExampleEn: 'The figure for Spain was 55 million in 2009.',
+              leftExampleRu: 'Показатель Испании составлял 55 миллионов в 2009 году.',
+              rightLabel: 'a figure OF + само число',
+              rightRule: 'Ставится непосредственно перед конкретной цифрой.',
+              rightExampleEn: 'France recorded a figure of 76 million visitors.',
+              rightExampleRu: 'Франция зафиксировала показатель в 76 миллионов посетителей.',
+              takeaway: 'Категория или год - FOR. Сама цифра - OF.',
+            },
+            {
+              heading: 'the number of visitors WAS vs visitor numbers WERE',
+              leftLabel: 'the number of visitors WAS (ед. ч.)',
+              leftRule: 'Главное слово здесь number (оно одно!), поэтому глагол стоит в единственном числе.',
+              leftExampleEn: 'The number of visitors was highest in the evening.',
+              leftExampleRu: 'Число посетителей было самым высоким вечером.',
+              rightLabel: 'visitor numbers WERE (мн. ч.)',
+              rightRule: 'Главное слово numbers стоит во множественном числе, поэтому и глагол во множественном.',
+              rightExampleEn: 'Visitor numbers were highest in the evening.',
+              rightExampleRu: 'Показатели посещаемости были самыми высокими вечером.',
+              takeaway: 'Смотри на главное слово до предлога of: если number (ед. ч.), ставь was; если numbers (мн. ч.), ставь were.',
+            },
+            {
+              heading: 'higher than THAT for B vs higher than B',
+              leftLabel: 'higher than THAT for B (правильно)',
+              leftRule: 'Местоимение that заменяет слово figure (а those заменяет figures). Сравниваем число с числом.',
+              leftExampleEn: 'The figure for Ozon was higher than that for Yandex Market.',
+              leftExampleRu: 'Показатель Ozon был выше показателя Яндекс Маркета.',
+              rightLabel: 'higher than B (логическая ошибка)',
+              rightRule: 'Получается, что ты сравниваешь число на табло с самой компанией.',
+              rightExampleEn: 'Неверно: The figure for Ozon was higher than Yandex Market.',
+              rightExampleRu: 'Буквально: «число Ozon было выше, чем сам Яндекс Маркет».',
+              takeaway: 'Вместо повтора «the figure for» во второй части сравнения всегда ставь «that for».',
+            },
+          ],
+        },
+        {
+          type: 'annotated_example',
+          title: 'Разбор живого фрагмента Body 1 (онлайн-маркетплейсы)',
+          chart: {
+            kind: 'line',
+            title: 'Visitors to three online marketplaces (typical day)',
+            subtitle: 'Measured in thousands of users',
+            unit: 'k',
+            xLabels: ['08:00', '12:00', '16:00', '21:00', '23:00'],
+            series: [
+              { name: 'Wildberries', color: '#7c3aed', values: [18, 32, 38, 62, 41] },
+              { name: 'Ozon', color: '#2563eb', values: [15, 28, 34, 54, 36] },
+              { name: 'Yandex Market', color: '#d97706', values: [9, 17, 21, 31, 18] },
+            ],
+          },
+          segments: [
+            {
+              en: 'At 08:00, the number of visitors to Wildberries stands at 18,000,',
+              tag: 'Точный показатель на старте (Present Simple)',
+              note: 'Годов на графике нет (типичный день), поэтому используем Present Simple и вводим единицу измерения (the number of visitors).',
+              color: 'blue',
+            },
+            {
+              en: 'while the figure for Ozon is slightly lower, at 15,000.',
+              tag: 'Замена на figure for',
+              note: 'Вместо повтора «the number of visitors to Ozon» аккуратно подставили «the figure for Ozon».',
+              color: 'emerald',
+            },
+            {
+              en: 'The corresponding figure for Yandex Market is only half that of Wildberries, at 9,000.',
+              tag: 'Corresponding figure + that of',
+              note: 'Связка «соответствующий показатель» и местоимение «that» (вместо повтора figure) показывают уровень C1.',
+              color: 'indigo',
+            },
+            {
+              en: 'At 21:00, all three figures reach their highest levels of the day, with Wildberries recording a figure of 62,000.',
+              tag: 'Обобщение + a figure of',
+              note: 'Сначала обобщили все три линии (all three figures), а перед конкретным числом 62,000 использовали предлог of.',
+              color: 'amber',
+            },
+          ],
+          fullRu:
+            'В 08:00 число посетителей Wildberries составляет 18 тысяч, тогда как показатель Ozon немного ниже - 15 тысяч. Соответствующий показатель Яндекс Маркета вдвое меньше, чем у Wildberries, и равняется 9 тысячам. В 21:00 все три показателя достигают дневного максимума, причём Wildberries фиксирует значение в 62 тысячи.',
+        },
+        {
+          type: 'traps',
+          title: '6 частых ошибок со словом figure',
+          intro:
+            'Все эти ошибки взяты напрямую из памятки репетитора (стр. 5-6) - они встречаются в 8 из 10 студенческих работ.',
+          items: [
+            {
+              wrong: 'Ozon increased sharply between 08:00 and 21:00.',
+              right: 'The figure for Ozon (или: Visitor numbers on Ozon) increased sharply between 08:00 and 21:00.',
+              why: 'Сама компания Ozon не растёт по оси Y - растёт число её посетителей или продаж.',
+              checkTip: 'Если подлежащее - название страны, бренда или товара, добавь перед ним the figure for или точный показатель.',
+            },
+            {
+              wrong: 'The figure of Wildberries was higher than the figure of Ozon.',
+              right: 'The figure for Wildberries was higher than that for Ozon.',
+              why: 'С названием категории всегда идёт предлог FOR, а не OF. Плюс второй повтор figure лучше заменить на that.',
+              checkTip: 'figure FOR + название, figure OF + число.',
+            },
+            {
+              wrong: 'The figure for the percentage of students was 40%.',
+              right: 'The percentage of students stood at 40%.',
+              why: 'Слова figure и percentage дублируют друг друга (получается «показатель процента»). Выбирай что-то одно.',
+              checkTip: 'Никогда не ставь рядом figure for + percentage / proportion / number.',
+            },
+            {
+              wrong: 'The number of tourists were 55 million in 2009.',
+              right: 'The number of tourists was 55 million in 2009.',
+              why: 'Подлежащее здесь number (единственное число), а не tourists.',
+              checkTip: 'Мысленно закрой «of tourists»: останется «The number WAS».',
+            },
+            {
+              wrong: 'The figures for Germany was much lower than for France.',
+              right: 'The figure for Germany was much lower than that for France.',
+              why: 'Если речь об одном значении одной страны, используй единственное число figure. Если выбрал figures (мн. ч.), нужен глагол were.',
+              checkTip: 'Проверяй связку: the figure WAS / the figures WERE.',
+            },
+            {
+              wrong: 'Figure for milk fell to 120 litres.',
+              right: 'The figure for milk fell to 120 litres.',
+              why: 'Перед конкретным показателем с графика всегда нужен определённый артикль THE (речь идёт о конкретной цифре с картинки).',
+              checkTip: 'Слово figure почти никогда не ходит без артикля: либо THE figure for, либо A figure of.',
+            },
+          ],
         },
       ],
-      compare: {
-        title: 'Согласование числа и исчисляемость',
-        left: {
-          label: 'Единственное число и исчисляемые',
-          example: 'the number of visitors WAS (главное слово number); the number of + люди/машины.',
-        },
-        right: {
-          label: 'Множественное число и неисчисляемые',
-          example: 'visitor numbers WERE (главное слово numbers); the amount of + деньги/вода.',
-        },
-      },
-      trap: {
-        wrong: 'The figure of Ozon was higher than Yandex Market.',
-        right: 'The figure for Ozon was higher than that for Yandex Market.',
-        why: 'Во-первых, с категорией нужен предлог for, а не of. Во-вторых, нельзя сравнивать число на табло с самой компанией: местоимение that заменяет слово figure.',
-      },
-    },
-    brief: {
-      bullets: [
-        {
-          formula: 'the figure FOR + категория/период, a figure OF + число',
-          note: 'the figure for Ozon, the figure for 2025, a figure of 35,000',
-        },
-        {
-          formula: 'this figure, the corresponding figure for, both / all three figures',
-          note: 'Ссылка на уже названный показатель без повторов',
-        },
-        {
-          formula: 'the figure WAS, the figures WERE, higher than THAT for B',
-          note: 'Согласование числа; that заменяет figure, those - figures',
-        },
-        {
-          formula: 'number of (исчисл.), amount of (неисчисл.), level / rate / spending / consumption',
-          note: 'Выбирай название показателя по единицам измерения',
-        },
-      ],
-      watchOut:
-        'Не пиши «Ozon increased» вместо «the figure for Ozon increased», и не путай «the number of visitors WAS» с «visitor numbers WERE».',
     },
     keyTakeaway:
-      'Figure - это числовой показатель, а не компания. Сначала назови, что измеряется, потом чередуй figure for, corresponding figure и точные замены по теме.',
+      'Figure - это число на табло, а не сама компания. Сначала назови единицу измерения, затем чередуй the figure for, the corresponding figure for, that for и точные замены по теме.',
     exercises: [
       // Stage 1
       {
@@ -325,81 +473,210 @@ export const M1_PART2_LESSONS: Lesson[] = [
     id: 'm1-l5-shares-percentages',
     moduleId: 'module-1-task1',
     order: 5,
-    title: 'Доли и проценты',
-    subtitle: 'account for, make up, represent, constitute и дроби',
+    stageGroup: {
+      number: 2,
+      title: 'Цифры, доли и статичные рейтинги',
+      description:
+        'Учимся называть показатели без ошибок, описывать проценты дробями и строить рейтинги без повтора глагола was.',
+    },
+    title: 'Доли, проценты и дроби',
+    subtitle: '5 глаголов доли, словесные дроби и маркеры точности',
     estimatedMinutes: 10,
     source: 'tutor_pdf',
     sourcePages: 'стр. 8-9',
     theory: {
       summary:
-        'Представь круговую диаграмму как разрезанный пирог: если про каждый кусок писать одно и то же «was 38%, was 27%, was 21%», текст быстро утомляет. В памятке есть четыре равноценных глагола со значением «составлять долю»: account for, make up, represent и constitute. Если чередовать их и иногда заменять сухие проценты дробями (четверть, треть, почти половина), описание сразу звучит на высокий балл.',
-      items: [
+        'На круговых диаграммах и в процентных таблицах главный враг - однообразное «was 38%, was 27%, was 21%». Если чередовать 5 академических глаголов доли (account for, make up, represent, constitute, comprise), разбавлять сухие числа дробями (a quarter, a third, just under half) и добавлять точные маркеры приближения (nearly, just over, roughly), текст сразу читается как сильная работа.',
+      blocks: [
         {
-          phrase: 'account for (accounted for)',
-          meaning: 'Самый популярный академический глагол для долей и процентов. Единственный из четвёрки, которому нужен предлог for.',
-          exampleEn: 'Fitness posts accounted for 38% of all posts.',
-          exampleRu: 'Публикации о фитнесе составляли 38% всех публикаций.',
+          type: 'roadmap',
+          stageLabel: 'Этап 2 из 4: Цифры и показатели',
+          whereInEssay:
+            'Используется в Body 1 и Body 2 для любых графиков с процентами (Pie charts, Bar charts и таблицы в %).',
+          prevLink:
+            'В Уроке 4 ты научился правильно называть само подлежащее (the figure for / the share of). Теперь дадим ему сильные глаголы и живые дроби.',
+          currentGoal:
+            'Освоить 5 глаголов со значением «составлять долю», всю шкалу дробей от 2% до 90% и маркеры точности (just under / well over / exactly).',
+          nextLink:
+            'В Уроке 6 ты объединишь эти доли с рейтингами (ranked first, followed by) и научишься описывать не только проценты, но и абсолютные числа.',
         },
         {
-          phrase: 'make up (made up)',
-          meaning: 'Естественный фразовый глагол «составлять». Работает и с точным процентом, и со словами the largest / smallest share.',
-          exampleEn: 'Fitness posts made up the largest share of all posts.',
-          exampleRu: 'Публикации о фитнесе составляли наибольшую долю всех публикаций.',
+          type: 'visual',
+          kind: 'shares_pie_scale',
+          title: 'Шкала перевода процентов в живые английские дроби',
+          caption:
+            'Не нужно переводить в дробь каждое число. Достаточно заменить 2-3 наглядных процента за работу (например, 25% на a quarter, 48% на just under half, 10% на one in ten).',
         },
         {
-          phrase: 'represent / constitute',
-          meaning: 'Два строгих академических синонима. После них сразу идёт процент или доля, без предлога for.',
-          exampleEn: 'Food-related posts represented 21% of the total, while other content constituted 14%.',
-          exampleRu: 'Посты о еде составляли 21% от общего числа, тогда как на другой контент приходилось 14%.',
+          type: 'table',
+          title: '5 академических глаголов со значением «составлять долю»',
+          intro:
+            'Все пять глаголов взаимозаменяемы, но будь внимателен к предлогам: предлог FOR нужен только первому!',
+          headers: ['Глагол (Present / Past)', 'Нужен предлог?', 'Живой пример', 'Перевод'],
+          rows: [
+            [
+              'account for / accounted for',
+              'Да: только FOR',
+              'Adult fiction accounted for 45% of sales in 2012.',
+              'На взрослую художественную литературу приходилось 45% продаж в 2012 году.',
+            ],
+            [
+              'make up / made up',
+              'Нет',
+              'Fitness posts made up the largest share of all content.',
+              'Посты о фитнесе составляли наибольшую долю всего контента.',
+            ],
+            [
+              'represent / represented',
+              'Нет',
+              'Food posts represented just over a fifth of the total.',
+              'Посты о еде составляли чуть больше пятой части от общего числа.',
+            ],
+            [
+              'constitute / constituted',
+              'Нет',
+              'Travel books constituted only one in ten sales.',
+              'Книги о путешествиях составляли лишь одну десятую продаж.',
+            ],
+            [
+              'comprise / comprised',
+              'Нет (без of!)',
+              'In 1960, Europe and the rest of the world comprised equal proportions.',
+              'В 1960 году на Европу и остальной мир приходились равные доли.',
+            ],
+          ],
+          footnote:
+            'Лайфхак: запомни, что в этом списке предлог стоит только у account FOR. После make up, represent, constitute и comprise сразу идёт число или доля.',
         },
         {
-          phrase: 'a quarter (25%) / a third (33%) / just under half (48%)',
-          meaning: 'Словесные дроби. Используй их для наглядных долей, чтобы экзаменатор видел богатство лексики.',
-          exampleEn: 'Together, pets and food represented almost half of all posts.',
-          exampleRu: 'Вместе животные и еда составляли почти половину всех постов.',
+          type: 'table',
+          title: 'Маркеры точности и приближения (из Lesson 2 Vocabulary)',
+          intro:
+            'На линейных и столбчатых графиках цифра часто лежит не точно на линии сетки. Эти слова помогают назвать её честно и академично.',
+          headers: ['Смысл', 'Английские варианты', 'Пример'],
+          rows: [
+            ['Точно (=)', 'exactly, precisely', 'exactly 30% / precisely one in ten'],
+            ['Примерно (~)', 'approximately, about, around, roughly, in the region of', 'roughly 55% / in the region of 40%'],
+            ['Чуть меньше (<)', 'just under, slightly under, nearly, almost, close to', 'just under a quarter (24%), nearly half (48%)'],
+            ['Заметно меньше (<<)', 'well under, considerably less than', 'well under 40% (например, 31%)'],
+            ['Чуть больше (>)', 'just over, slightly over, marginally above', 'just over a third (35%), marginally above 60%'],
+            ['Заметно больше (>>)', 'well over, considerably more than', 'well over three-quarters (79%)'],
+          ],
+        },
+        {
+          type: 'compare_grid',
+          title: 'Две ловушки с процентами и долями',
+          pairs: [
+            {
+              heading: 'percent vs percentage',
+              leftLabel: 'percent (только рядом с числом)',
+              leftRule: 'Всегда стоит сразу после цифры (40 percent = 40%). Без числа не употребляется.',
+              leftExampleEn: 'Around 40 percent of respondents preferred online shopping.',
+              leftExampleRu: 'Около 40 процентов респондентов предпочли онлайн-покупки.',
+              rightLabel: 'percentage / proportion (без числа)',
+              rightRule: 'Используется с прилагательными (a high/small percentage) и в обороте the percentage of.',
+              rightExampleEn: 'A large percentage of respondents preferred online shopping.',
+              rightExampleRu: 'Большой процент респондентов предпочёл онлайн-покупки.',
+              takeaway: 'Есть число - пиши percent (или %). Нет числа - пиши percentage или proportion.',
+            },
+            {
+              heading: 'percentage (%) vs percentage points (п. п.)',
+              leftLabel: 'percent (относительный рост)',
+              leftRule: 'Если доля выросла с 20% до 40%, она удвоилась (increased by 100%, или doubled).',
+              leftExampleEn: 'Adult fiction sales more than doubled, from 20% to 45%.',
+              leftExampleRu: 'Доля взрослой прозы выросла более чем вдвое, с 20% до 45%.',
+              rightLabel: 'percentage points (разница между двумя %)',
+              rightRule: 'Когда вычитаешь один процент из другого (45% - 20% = 25), корректнее сказать 25 percentage points.',
+              rightExampleEn: 'Between 1972 and 1992, adult fiction rose by 5 percentage points, from 20% to 25%.',
+              rightExampleRu: 'С 1972 по 1992 год доля взрослой прозы выросла на 5 процентных пунктов, с 20% до 25%.',
+              takeaway: 'Фраза «rose by 5 percentage points» звучит исключительно грамотно и точно (прямо из разборов Graphs.pdf).',
+            },
+          ],
+        },
+        {
+          type: 'annotated_example',
+          title: 'Разбор живого абзаца по круговой диаграмме (книжный магазин 1972-2012 из Graphs.pdf)',
+          chart: {
+            kind: 'pie',
+            title: 'Book sales by genre (2012)',
+            subtitle: 'Percentage of total sales',
+            items: [
+              { label: 'Adult fiction', value: 45, color: '#2563eb' },
+              { label: 'Children\'s fiction', value: 25, color: '#f97316' },
+              { label: 'Others', value: 12, color: '#0284c7' },
+              { label: 'Travel', value: 10, color: '#eab308' },
+              { label: 'Biography', value: 8, color: '#64748b' },
+            ],
+          },
+          segments: [
+            {
+              en: 'In 2012, adult fiction accounted for 45% of all sales,',
+              tag: 'Лидер через account for',
+              note: 'Начинаем с самого крупного сектора и используем главный академический глагол для долей.',
+              color: 'blue',
+            },
+            {
+              en: 'making up just under half of the market.',
+              tag: 'Перефраз процента в дробь',
+              note: '45% красиво расшифровано как «чуть меньше половины» через причастный оборот making up.',
+              color: 'emerald',
+            },
+            {
+              en: 'Children\'s fiction represented exactly a quarter (25%),',
+              tag: 'Смена глагола + точная дробь',
+              note: 'Заменили account for на represent и подали 25% через «ровно четверть».',
+              color: 'indigo',
+            },
+            {
+              en: 'whereas travel books constituted one in ten sales and biography made up a small fraction, at 8%.',
+              tag: 'Контраст + мелкие секторы',
+              note: 'Два маленьких сектора объединили в одно предложение через whereas, показав дроби one in ten и a small fraction.',
+              color: 'amber',
+            },
+          ],
+          fullRu:
+            'В 2012 году на взрослую художественную литературу приходилось 45% всех продаж, что составляло чуть меньше половины рынка. Детская литература занимала ровно четверть (25%), тогда как книги о путешествиях составляли одну десятую продаж, а биографии - небольшую долю в 8%.',
+        },
+        {
+          type: 'traps',
+          title: '5 частых ошибок с процентами и долями',
+          items: [
+            {
+              wrong: 'Food posts represented for 21% of the total.',
+              right: 'Food posts represented 21% of the total. (или: accounted for 21%.)',
+              why: 'Студенты переносят предлог for из account for на остальные глаголы (make up, represent, constitute, comprise).',
+              checkTip: 'Только account FOR. У остальных четырёх предлога нет.',
+            },
+            {
+              wrong: 'The percent of people using smartphones grew sharply.',
+              right: 'The percentage of people using smartphones grew sharply.',
+              why: 'Без конкретного числа перед ним слово percent ставить нельзя.',
+              checkTip: 'Видишь «the ___ of» - всегда пиши percentage или proportion.',
+            },
+            {
+              wrong: 'About 48% is half of the respondents.',
+              right: 'About 48% is just under half of the respondents.',
+              why: 'Называть 48% просто «half» неточно, а «just under half» или «almost half» показывает аккуратность с данными.',
+              checkTip: 'Для 46-49% бери just under / nearly half, для 51-54% бери just over half.',
+            },
+            {
+              wrong: 'The vast majority of people (55%) chose drama.',
+              right: 'Over half of respondents (55%) chose drama.',
+              why: 'Выражение «the vast majority» (подавляющее большинство) подходит для 80-95%, но никак не для 55%.',
+              checkTip: 'Для 55-65% говори «over half» или «a slight majority», а «the vast majority» береги для 80%+.',
+            },
+            {
+              wrong: 'Others comprised of 12% of total sales.',
+              right: 'Others comprised 12% of total sales.',
+              why: 'Глагол comprise в активном залоге уже включает смысл «включать в себя / составлять» и не требует предлога of.',
+              checkTip: 'Запомни: consist OF, но comprise БЕЗ of.',
+            },
+          ],
         },
       ],
-      compare: {
-        title: 'Percent или Percentage?',
-        left: {
-          label: 'percent (только рядом с числом)',
-          example: '40 percent of students (40% студентов). Без числа слово percent не используется.',
-        },
-        right: {
-          label: 'percentage / proportion (без числа)',
-          example: 'A large percentage of students (большой процент студентов). С прилагательными только так.',
-        },
-      },
-      trap: {
-        wrong: 'The figure for the percentage of students represented for 40%.',
-        right: 'The percentage of students stood at 40%. (или: Students represented 40%.)',
-        why: 'Нельзя лепить «figure for» и «percentage of» вместе (это масло масляное), и нельзя ставить предлог «for» после глаголов represent, constitute и make up.',
-      },
-    },
-    brief: {
-      bullets: [
-        {
-          formula: 'account for, make up, represent, constitute',
-          note: '4 равноценных глагола для долей и процентов',
-        },
-        {
-          formula: 'the largest / smallest proportion, share',
-          note: 'Для Overview без цифр; в Body добавляем точный %',
-        },
-        {
-          formula: '38 percent (с числом), a large percentage (без числа)',
-          note: 'Не пиши «the percent of» и «the figure for the percentage of»',
-        },
-        {
-          formula: '25% = a quarter, 33% = a third, 48% = just under half, 52% = just over half',
-          note: 'Словесные дроби для разнообразия лексики',
-        },
-      ],
-      watchOut:
-        'Глаголы make up, represent и constitute не требуют предлога «for» - предлог нужен только после account (account FOR).',
     },
     keyTakeaway:
-      'Чередуй 4 глагола доли (account for / make up / represent / constitute) и разбавляй сухие проценты дробями (a quarter, a third, almost half).',
+      'Чередуй 5 глаголов доли (account for, make up, represent, constitute, comprise), переводи наглядные проценты в дроби (a quarter, a third, just under half) и не путай percent с percentage.',
     exercises: [
       // Stage 1
       {
@@ -616,87 +893,219 @@ export const M1_PART2_LESSONS: Lesson[] = [
         explanation:
           'Свободное чередование 4 глаголов доли делает Body-абзац естественным и академичным.',
       },
+      {
+        id: 'm1-l5-e13',
+        stage: 2,
+        type: 'error_spotter',
+        source: 'sorokina_course',
+        sourceRef: 'Lesson 2, стр. 9 и Graphs.pdf',
+        prompt: 'Найди лишнее слово в предложении с глаголом comprise',
+        segments: [
+          'In 2012,',
+          'travel books',
+          'comprised of',
+          'exactly one in ten',
+          'sales.',
+        ],
+        errorIndex: 2,
+        correctedSegment: 'comprised',
+        explanation:
+          'Глагол comprise в активном залоге употребляется без предлога of (в отличие от consist of). Правильно: «comprised exactly one in ten sales».',
+      },
     ],
   },
   {
     id: 'm1-l6-numbers-ranking',
     moduleId: 'module-1-task1',
     order: 6,
-    title: 'Числа, рейтинги и показатели',
-    subtitle: 'stand at, have a figure of, rank, followed by, attract/spend',
+    stageGroup: {
+      number: 2,
+      title: 'Цифры, доли и статичные рейтинги',
+      description:
+        'Учимся называть показатели без ошибок, описывать проценты дробями и строить рейтинги без повтора глагола was.',
+    },
+    title: 'Числа, рейтинги и статичные показатели',
+    subtitle: 'Как описать таблицу или столбцы без повтора «was»',
     estimatedMinutes: 10,
     source: 'tutor_pdf',
     sourcePages: 'стр. 10-12',
     theory: {
       summary:
-        'Представь, что ты снимаешь таблицу камерой с трёх разных точек, чтобы не повторять в каждой строчке скучный глагол «was». Первая точка - назвать саму отметку на шкале (stood at, had a figure of). Вторая - показать место в рейтинге (ranked first, followed by). Третья - сделать саму компанию или людей подлежащим и взять живой тематический глагол (Wildberries attracted visitors, households spent money).',
-      items: [
+        'Не все графики двигаются во времени: часто попадаются таблицы за один год или столбчатые диаграммы без лет. Здесь нельзя использовать слова «рос» и «падал» - нужно красиво расставить категории по местам и назвать их точные значения. Для этого ты будешь менять три «ракурса камеры»: отметка на шкале, место в рейтинге и живой тематический глагол.',
+      blocks: [
         {
-          phrase: 'stand at (stood at) / have a figure of',
-          meaning: 'Два чистых способа зафиксировать точное значение в конкретной точке времени.',
-          exampleEn: 'The figure for Ozon stood at around 15,000 at 08:00.',
-          exampleRu: 'Показатель Ozon в 08:00 составлял около 15 тысяч.',
+          type: 'roadmap',
+          stageLabel: 'Этап 2 из 4: Цифры и показатели',
+          whereInEssay:
+            'Основной инструмент для Body 1 и Body 2 в статичных графиках (таблицах, столбцах за один год) и для фиксации стартовых и финальных точек в динамике.',
+          prevLink:
+            'В Уроке 4 ты освоил figure, в Уроке 5 - проценты и дроби. Теперь учимся работать с любыми числами (миллионы, фунты, места в рейтинге).',
+          currentGoal:
+            'Научиться чередовать 3 способа подачи числа (stood at / ranked first / attracted visitors), правильно использовать followed by и не путать fewest с least.',
+          nextLink:
+            'С Урока 7 мы переходим к Этапу 3: запускаем график в движение и разбираем тренды, предлоги разницы и время.',
         },
         {
-          phrase: 'rank first / second / last, at X%',
-          meaning: 'Показывает позицию в рейтинге. Удобно сразу добавить цифру через запятую и предлог at.',
-          exampleEn: 'Fitness ranked first, at 38%, while other content ranked last, at 14%.',
-          exampleRu: 'Фитнес занимал первое место с 38%, тогда как другой контент оказался на последнем месте с 14%.',
+          type: 'visual',
+          kind: 'static_ranking',
+          title: 'Лестница рейтинга: как расставить категории от 1-го места к последнему',
+          caption:
+            'Когда категорий 4-6, не описывай их в случайном порядке. Иди сверху вниз (от лидера к аутсайдеру) или сгруппируй лидеров отдельно от аутсайдеров.',
         },
         {
-          phrase: 'by far the largest / ..., followed closely by',
-          meaning: 'By far подчёркивает огромный отрыв лидера. Оборот followed by перечисляет следующие категории по убыванию (это порядок в рейтинге, а не во времени).',
-          exampleEn: 'Japan ranked first at 62 million, followed closely by South Korea.',
-          exampleRu: 'Япония заняла первое место с 62 миллионами, сразу за ней шла Южная Корея.',
+          type: 'decision',
+          title: '3 ракурса, чтобы ни разу не повторить скучный глагол «was»',
+          cases: [
+            {
+              condition: 'Ракурс 1: нужно точно зафиксировать отметку на оси',
+              choice: 'stand at (stood at) / have a figure of / record',
+              why: 'Глагол stand at буквально означает «стоять на отметке». Он идеально подходит для старта периода и статичных точек.',
+              exampleEn: 'In 2009, France recorded 76 million tourist arrivals, while the figure for Italy stood at 44 million.',
+              exampleRu: 'В 2009 году Франция зафиксировала 76 миллионов визитов туристов, тогда как показатель Италии находился на уровне 44 миллионов.',
+            },
+            {
+              condition: 'Ракурс 2: нужно показать место в списке и разрыв',
+              choice: 'rank first/second/last, at X / by far the highest / followed closely by',
+              why: 'Рейтинговые формулы позволяют в одном предложении описать сразу 2-3 столбца по убыванию.',
+              exampleEn: 'France ranked first at 76 million, followed by the USA at 66 million.',
+              exampleRu: 'Франция заняла первое место с 76 миллионами, за ней следовали США с 66 миллионами.',
+            },
+            {
+              condition: 'Ракурс 3: хочется оживить текст действием',
+              choice: 'Сделай категорию подлежащим + тематический глагол (attract, spend, consume, produce)',
+              why: 'Когда подлежащим становятся сами люди, семьи или компании, предложение читается намного живее.',
+              exampleEn: 'Wildberries attracted the most visitors, whereas Yandex Market attracted the fewest.',
+              exampleRu: 'Wildberries привлекал больше всего посетителей, тогда как Яндекс Маркет привлекал меньше всего.',
+            },
+          ],
         },
         {
-          phrase: 'attract the most / fewest visitors, spend the most / least',
-          meaning: 'Тематические глаголы делают текст живым. Запомни: с людьми и предметами ставим fewest, с деньгами и как наречие ставим least.',
-          exampleEn: 'Wildberries attracted the most visitors, whereas Yandex Market attracted the fewest.',
-          exampleRu: 'Wildberries привлекал больше всего посетителей, тогда как Яндекс Маркет привлекал меньше всего.',
+          type: 'table',
+          title: 'Готовые формулы для рейтингов, равенства и отрывов',
+          headers: ['Конструкция', 'Перевод', 'Когда уместна'],
+          rows: [
+            ['by far the highest / most popular', 'с большим отрывом самый высокий', 'Только когда лидер опережает 2-е место действительно заметно.'],
+            ['slightly higher than / marginally ahead of', 'немного выше / чуть впереди', 'Когда два столбца почти равны (например, 55 млн и 56 млн).'],
+            ['followed closely by / followed distantly by', 'сразу за ним / с большим отставанием за ним', 'Показывает 2-е место и сразу даёт понять размер разрыва.'],
+            ['had equal figures / tied at 20%', 'имели равные показатели / делили место на уровне 20%', 'Когда две категории совпадают (например, Spain и UK по 55 млн).'],
+            ['ranked last / lagged behind at', 'занял последнее место / отставал с показателем', 'Для аутсайдера списка.'],
+            ['the former ... while the latter ...', 'первый ..., тогда как второй ...', 'Чтобы не повторять названия двух только что упомянутых стран.'],
+          ],
+        },
+        {
+          type: 'compare_grid',
+          title: 'Две частые путаницы в рейтингах',
+          pairs: [
+            {
+              heading: 'the fewest vs the least',
+              leftLabel: 'the fewest + исчисляемые (мн. ч.)',
+              leftRule: 'Люди, посетители, посты, автомобили, билеты - всё, что считается поштучно.',
+              leftExampleEn: 'Yandex Market attracted the fewest visitors of the three platforms.',
+              leftExampleRu: 'Яндекс Маркет привлёк меньше всего посетителей среди трёх платформ.',
+              rightLabel: 'the least + неисчисляемые или как наречие',
+              rightRule: 'Деньги, вода, время, энергия, либо в связке «тратить/потреблять меньше всего».',
+              rightExampleEn: 'Older people spent the least money on cinema tickets.',
+              rightExampleRu: 'Пожилые люди тратили меньше всего денег на билеты в кино.',
+              takeaway: 'Можно посчитать поштучно - fewest. Нельзя посчитать или это глагол «тратить меньше всего» - least.',
+            },
+            {
+              heading: 'followed by (в рейтинге) vs followed by (во времени)',
+              leftLabel: 'Порядок категорий (убывание в списке)',
+              leftRule: 'В статичных графиках followed by означает «на следующем месте по величине».',
+              leftExampleEn: 'Others led the market at 25%, followed by adult fiction and biography at 20% each.',
+              leftExampleRu: 'Категория «Другое» лидировала с 25%, за ней шли взрослая проза и биографии по 20% каждая.',
+              rightLabel: 'Не путай с «потом по времени»',
+              rightRule: 'Если пишешь про хронологию, уточняй год или слово «a sharp rise, followed by a decline».',
+              rightExampleEn: 'There was a sharp rise in 2010, followed by a gradual decline until 2015.',
+              rightExampleRu: 'В 2010 году произошёл резкий рост, за которым последовало постепенное снижение до 2015 года.',
+              takeaway: 'Конструкция универсальна, но следи, чтобы контекст ясно показывал: это рейтинг или следующий этап во времени.',
+            },
+          ],
+        },
+        {
+          type: 'annotated_example',
+          title: 'Разбор живого абзаца по таблице (International Tourist Arrivals из Graphs.pdf)',
+          chart: {
+            kind: 'table',
+            title: 'International Tourist Arrivals (millions)',
+            headers: ['Country', '2009', '2010', '% Change'],
+            rows: [
+              ['France', '76', '76', '0%'],
+              ['USA', '66', '67', '+1.5%'],
+              ['Spain', '55', '56', '+1.8%'],
+              ['UK', '55', '57', '+3.6%'],
+              ['Hong Kong', '10', '9', '-10%'],
+            ],
+          },
+          segments: [
+            {
+              en: 'In both years, France was by far the most visited country, recording 76 million arrivals.',
+              tag: 'Лидер с отрывом',
+              note: 'Отрыв от 2-го места 10 миллионов, поэтому усиление by far полностью оправдано.',
+              color: 'blue',
+            },
+            {
+              en: 'The USA ranked second, standing at 66 million in 2009 and rising slightly to 67 million in 2010.',
+              tag: 'Второе место + stand at',
+              note: 'Сменили конструкцию на ranked second и стоящее значение через standing at.',
+              color: 'emerald',
+            },
+            {
+              en: 'Spain and the UK had equal figures in 2009 (55 million each),',
+              tag: 'Объединение равных значений',
+              note: 'Вместо двух скучных предложений про 55 млн объединили две страны фразой equal figures.',
+              color: 'indigo',
+            },
+            {
+              en: 'whereas Hong Kong attracted the fewest tourists, lagging far behind at just 9 million in 2010.',
+              tag: 'Аутсайдер + fewest',
+              note: 'Использовали тематический глагол attracted, корректное fewest (tourists исчисляемые) и lag behind.',
+              color: 'amber',
+            },
+          ],
+          fullRu:
+            'В оба года Франция была с большим отрывом самой посещаемой страной, зафиксировав 76 миллионов визитов. США занимали второе место с показателем 66 миллионов в 2009 году и небольшим ростом до 67 миллионов в 2010 году. Испания и Великобритания имели равные показатели в 2009 году (по 55 миллионов), тогда как Гонконг привлёк меньше всего туристов, сильно отставая на уровне всего 9 миллионов в 2010 году.',
+        },
+        {
+          type: 'traps',
+          title: '5 частых ошибок в числах и рейтингах',
+          items: [
+            {
+              wrong: 'In 2009, the figure for Italy stood in 44 million.',
+              right: 'In 2009, the figure for Italy stood at 44 million.',
+              why: 'Перед конкретной отметкой на шкале после stand и rank всегда стоит предлог AT (как точка на линейке).',
+              checkTip: 'stood AT, ranked first AT, peaked AT - везде точка = AT.',
+            },
+            {
+              wrong: 'Yandex Market attracted the least visitors.',
+              right: 'Yandex Market attracted the fewest visitors.',
+              why: 'Visitors можно посчитать поштучно, поэтому нужна превосходная степень от few (the fewest), а не от little (the least).',
+              checkTip: 'Видишь множественное число (visitors, posts, cars) - ставь fewest.',
+            },
+            {
+              wrong: 'The figure for the UK was by far higher than that for Spain in 2010 (57 million vs 56 million).',
+              right: 'The figure for the UK was slightly higher than that for Spain in 2010 (57 million vs 56 million).',
+              why: 'Разница в 1 миллион при базе 56 миллионов это меньше 2%. Называть это «by far» (с огромным отрывом) - фактическая ошибка.',
+              checkTip: 'Береги «by far» только для реально заметного отрыва.',
+            },
+            {
+              wrong: 'France ranked the first place at 76 million.',
+              right: 'France ranked first, at 76 million.',
+              why: 'После глагола rank не нужно слово place и артикль the: просто rank first / second / third / last.',
+              checkTip: 'rank first (без the и без place), либо took first place.',
+            },
+            {
+              wrong: 'Germany was 24 million and China was 34 million.',
+              right: 'Germany recorded 24 million arrivals, while China accounted for 34 million.',
+              why: 'Страна не может «быть 24 миллионами» - называй действие или показатель (recorded, stood at, attracted).',
+              checkTip: 'Если поймал себя на «Country was 24 million», замени was на recorded или had a figure of.',
+            },
+          ],
         },
       ],
-      compare: {
-        title: 'Fewest против Least',
-        left: {
-          label: 'fewest (можно посчитать поштучно)',
-          example: 'the fewest visitors / the fewest cars / the fewest posts.',
-        },
-        right: {
-          label: 'least (неисчисляемое или наречие)',
-          example: 'the least water / spent the least on food (потратили меньше всего).',
-        },
-      },
-      trap: {
-        wrong: 'At the beginning of the period, unemployment stood in 6.5%.',
-        right: 'At the beginning of the period, unemployment stood at 6.5%.',
-        why: 'После глаголов stand и rank перед конкретным числом всегда используется предлог at (как точка на шкале), но не in и не on.',
-      },
-    },
-    brief: {
-      bullets: [
-        {
-          formula: 'stood at + число, had a figure of + число',
-          note: 'Два точных способа назвать значение вместо «was»',
-        },
-        {
-          formula: 'had the highest / lowest figure, the highest / lowest figures',
-          note: 'Фиксация максимума и минимума (в точке и за весь период)',
-        },
-        {
-          formula: 'ranked first / second / last, at X%, by far the largest, followed by',
-          note: 'Порядок категорий в рейтинге (by far - только при большом отрыве)',
-        },
-        {
-          formula: 'attracted the most / fewest visitors, spent £600 on, spent the most / least',
-          note: 'fewest - исчисляемое; least - неисчисляемое или наречие',
-        },
-      ],
-      watchOut:
-        'После stand и rank всегда предлог AT (stood at 40%), а «followed by» здесь означает порядок категорий, а не время.',
     },
     keyTakeaway:
-      'Чередуй «stood at», «had a figure of», «ranked first/second/last», «followed by» и тематические глаголы «attract / spend» - и твой текст перестанет звучать однообразно.',
+      'Чтобы не повторять «was», чередуй три ракурса: отметка (stood at), место в списке (ranked first, followed by, equal figures) и живое действие (attracted the fewest / spent the least).',
     exercises: [
       // Stage 1
       {

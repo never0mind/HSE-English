@@ -5,8 +5,9 @@ import {
   Play,
   SlidersHorizontal,
 } from 'lucide-react';
-import type { Lesson, Module } from '../types/curriculum';
+import type { Lesson, LessonStageGroup, Module } from '../types/curriculum';
 import type { TrainerState } from '../engine/storage';
+import { ThemeToggle } from './ThemeToggle';
 
 interface Props {
   modules: Module[];
@@ -16,6 +17,27 @@ interface Props {
   onOpenTheory: (lesson: Lesson) => void;
   onStartMistakes: () => void;
   onOpenBackup: () => void;
+}
+
+interface GroupedLessons {
+  stage?: LessonStageGroup;
+  lessons: Lesson[];
+}
+
+function groupByStage(lessons: Lesson[]): GroupedLessons[] {
+  const groups: GroupedLessons[] = [];
+  for (const lesson of lessons) {
+    const last = groups[groups.length - 1];
+    if (
+      last &&
+      last.stage?.number === lesson.stageGroup?.number
+    ) {
+      last.lessons.push(lesson);
+    } else {
+      groups.push({ stage: lesson.stageGroup, lessons: [lesson] });
+    }
+  }
+  return groups;
 }
 
 export function ModuleMap({
@@ -37,21 +59,31 @@ export function ModuleMap({
   const progressPct =
     totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
 
+  const grouped = groupByStage(allLessons);
+
   return (
-    <div className="min-h-dvh flex flex-col max-w-lg mx-auto px-4 safe-top safe-bottom">
+    <div className="min-h-dvh flex flex-col max-w-xl mx-auto px-4 safe-top safe-bottom">
       <header className="pt-2 pb-3">
         <div className="flex items-center justify-between">
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight">
-            Writing Task 1
-          </h1>
+          <div>
+            <h1 className="text-xl font-bold text-slate-900 tracking-tight">
+              Writing Task 1
+            </h1>
+            <p className="text-xs text-slate-600 mt-0.5">
+              Пошаговый маршрут: от пустого листа до готового описания графика
+            </p>
+          </div>
+          <div className="flex items-center -mr-2">
+          <ThemeToggle />
           <button
             type="button"
             onClick={onOpenBackup}
-            className="min-w-11 min-h-11 -mr-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 transition-colors flex items-center justify-center"
+            className="min-w-11 min-h-11 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 transition-colors flex items-center justify-center"
             aria-label="Резервная копия и сброс"
           >
             <SlidersHorizontal className="w-5 h-5" />
           </button>
+          </div>
         </div>
 
         <div className="h-1.5 bg-slate-200/80 rounded-full overflow-hidden mt-2.5">
@@ -69,7 +101,7 @@ export function ModuleMap({
           className="tactile-btn w-full mt-2 mb-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl p-4 text-left flex items-center justify-between gap-3"
         >
           <div className="min-w-0">
-            <div className="text-xs font-semibold text-blue-100">
+            <div className="text-xs font-semibold text-white/80">
               {completedLessons === 0
                 ? 'Начать первый урок'
                 : completedLessons === totalLessons
@@ -104,65 +136,93 @@ export function ModuleMap({
         </button>
       )}
 
-      <main className="space-y-2.5 pb-8 flex-1">
-        {allLessons.map((lesson) => {
-          const prog = state.lessons[lesson.id];
-          const isDone = Boolean(prog?.completed);
-          const isNext = nextLesson?.id === lesson.id && !isDone;
-
-          return (
-            <div
-              key={lesson.id}
-              className={`tactile-card bg-white rounded-2xl border flex items-center gap-2 p-2 transition-colors ${
-                isNext ? 'border-blue-300' : 'border-slate-200'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => onStartLesson(lesson)}
-                className="flex-1 min-w-0 text-left flex items-center gap-3 px-2 py-1.5 rounded-xl hover:bg-slate-50 transition-colors"
-              >
-                <span
-                  className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
-                    isDone
-                      ? 'bg-emerald-500 text-white'
-                      : isNext
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-blue-50 text-blue-700'
-                  }`}
-                >
-                  {isDone ? (
-                    <Check className="w-4 h-4 stroke-[2.5]" />
-                  ) : (
-                    lesson.order
-                  )}
-                </span>
-
-                <span className="min-w-0 flex-1 text-[15px] font-semibold text-slate-900 leading-snug">
-                  {lesson.title}
-                </span>
-
-                {isDone && prog && (
-                  <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-lg tabular-nums shrink-0">
-                    {prog.bestAccuracy}%
+      <main className="space-y-6 pb-8 flex-1">
+        {grouped.map((group, gIdx) => (
+          <section key={group.stage?.number ?? gIdx} className="space-y-2.5">
+            {group.stage && (
+              <div className="px-1 space-y-0.5">
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-bold text-blue-800 bg-blue-100 px-2 py-0.5 rounded-md">
+                    Этап {group.stage.number}
                   </span>
-                )}
-              </button>
+                  <h2 className="text-sm font-bold text-slate-900">
+                    {group.stage.title}
+                  </h2>
+                </div>
+                <p className="text-xs text-slate-600 leading-snug">
+                  {group.stage.description}
+                </p>
+              </div>
+            )}
 
-              {lesson.theory && (
-                <button
-                  type="button"
-                  onClick={() => onOpenTheory(lesson)}
-                  className="min-w-11 min-h-11 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors flex items-center justify-center shrink-0"
-                  aria-label={`Теория: ${lesson.title}`}
-                  title="Открыть теорию"
-                >
-                  <BookOpen className="w-4 h-4" />
-                </button>
-              )}
+            <div className="space-y-2">
+              {group.lessons.map((lesson) => {
+                const prog = state.lessons[lesson.id];
+                const isDone = Boolean(prog?.completed);
+                const isNext = nextLesson?.id === lesson.id && !isDone;
+
+                return (
+                  <div
+                    key={lesson.id}
+                    className={`tactile-card bg-white rounded-2xl border flex items-center gap-2 p-2 transition-colors ${
+                      isNext ? 'border-blue-300' : 'border-slate-200'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onStartLesson(lesson)}
+                      className="flex-1 min-w-0 text-left flex items-center gap-3 px-2 py-1.5 rounded-xl hover:bg-slate-50 transition-colors"
+                    >
+                      <span
+                        className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                          isDone
+                            ? 'bg-emerald-500 text-white'
+                            : isNext
+                              ? 'bg-blue-600 text-white'
+                              : 'bg-blue-50 text-blue-700'
+                        }`}
+                      >
+                        {isDone ? (
+                          <Check className="w-4 h-4 stroke-[2.5]" />
+                        ) : (
+                          lesson.order
+                        )}
+                      </span>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[15px] font-semibold text-slate-900 leading-snug">
+                          {lesson.title}
+                        </div>
+                        <div className="text-xs text-slate-600 leading-snug mt-0.5 line-clamp-1">
+                          {lesson.subtitle}
+                        </div>
+                      </div>
+
+                      {isDone && prog && (
+                        <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-lg tabular-nums shrink-0">
+                          {prog.bestAccuracy}%
+                        </span>
+                      )}
+                    </button>
+
+                    {lesson.theory && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenTheory(lesson)}
+                        className="px-3 min-h-11 rounded-xl bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition-colors flex items-center justify-center gap-1.5 shrink-0 text-xs font-bold"
+                        aria-label={`Теория: ${lesson.title}`}
+                        title="Открыть учебник урока"
+                      >
+                        <BookOpen className="w-4 h-4 shrink-0" />
+                        <span className="hidden sm:inline">Учебник</span>
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
             </div>
-          );
-        })}
+          </section>
+        ))}
       </main>
     </div>
   );

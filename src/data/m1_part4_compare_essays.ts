@@ -5,81 +5,222 @@ export const M1_PART4_LESSONS: Lesson[] = [
     id: 'm1-l9-comparisons-verbs-linkers',
     moduleId: 'module-1-task1',
     order: 9,
+    stageGroup: {
+      number: 4,
+      title: 'Сравнения, связки и сборка работы',
+      description:
+        'Учимся соединять факты в связные сравнения, подбирать живые глаголы под тему и проверять готовую работу по чек-листу.',
+    },
     title: 'Сравнения, глаголы по темам и связки',
-    subtitle: 'p.p., кратность, 12 тем глаголов и связки контраста',
+    subtitle: 'Как сравнивать цифры в разы и п. п., менять «use» и не ошибаться в запятых',
     estimatedMinutes: 12,
     source: 'tutor_pdf',
     sourcePages: 'стр. 19-23',
     theory: {
       summary:
-        'Представь, что ты не переписываешь список цифр, а кладёшь категории на весы: в условии Task 1 прямо сказано «make comparisons where relevant». В этом уроке собраны главные инструменты для сильных сопоставлений: точные формулы разницы (percentage points, кратные сравнения, similar to / the same as), живые глаголы под 12 экзаменационных тем и связки контраста с правильной пунктуацией.',
-      items: [
+        'В каждом задании Task 1 написано «make comparisons where relevant». Если просто перечислить значения по очереди, балл за Task Achievement и Coherence останется средним. Этот урок собирает воедино все способы сравнения цифр (в разы, в процентных пунктах, на равных), 12 тематических глаголов вместо скучного «use» и строгие правила пунктуации для связок контраста.',
+      blocks: [
         {
-          phrase: 'percentage points higher than / twice as many (much) ... as / similar to vs the same as',
-          meaning: 'Если доля A равна 38%, а B - 27%, разница составляет 11 процентных пунктов (percentage points), а не 11%. С исчисляемыми берём many, с неисчисляемыми much. Для сходства запоминай предлоги: similar TO, но the same AS.',
-          exampleEn: 'The share of cycling was 11 percentage points higher than that of walking, while tram use was similar to bus use.',
-          exampleRu: 'Доля поездок на велосипеде была на 11 процентных пунктов выше, чем пешком, а доля трамваев была близка к автобусам.',
+          type: 'roadmap',
+          stageLabel: 'Этап 4 из 4: Сравнения и связность',
+          whereInEssay:
+            'Склеивает разрозненные факты внутри Body 1 и Body 2 в единый аналитический текст и даёт плавный переход между абзацами.',
+          prevLink:
+            'В Уроках 4-8 ты научился называть числа, доли, рейтинги, тренды и время. Теперь пора положить категории на весы и сравнить их друг с другом.',
+          currentGoal:
+            'Освоить кратные сравнения (twice as many/much as), percentage points, 12 тематических глаголов и чётко различать союзы внутри предложения (while/whereas) и вводные связки между предложениями (However, In contrast).',
+          nextLink:
+            'В финальном Уроке 10 ты соединишь всё пройденное в полные тексты и проверишь их по официальному чек-листу.',
         },
         {
-          phrase: 'doubled / tripled / halved / compared with / respectively',
-          meaning: 'Глаголы doubled, tripled и halved экономят целые фразы. Связка compared with сразу даёт вторую цифру, а respectively аккуратно распределяет два числа по двум категориям в том же порядке.',
-          exampleEn: 'Online courses accounted for 45% of enrolments, compared with 15% for evening classes. Full-time and part-time study made up 25% and 15%, respectively.',
-          exampleRu: 'Онлайн-курсы составляли 45% зачислений по сравнению с 15% у вечерних занятий. Очное и заочное обучение занимали 25% и 15% соответственно.',
+          type: 'visual',
+          kind: 'comparison_bridge',
+          title: 'Главное правило пунктуации связок контраста',
+          caption:
+            'Ошибка с запятой перед however (comma splice) - одна из самых частых потерь баллов по грамматике. Разделяй в голове союзы (внутри одного предложения) и вводные слова (с нового предложения).',
         },
         {
-          phrase: 'Глаголы по темам (opt for, commute, earn, dine out, participate in, spend time doing)',
-          meaning: 'Вместо вездесущего «use» бери точный глагол: для выбора opt for, для дохода earn, для поездок commute, для ресторанов dine out, для участия participate in, а для траты времени spend time + V-ing.',
-          exampleEn: '40% of respondents opted for public transport to commute to work.',
-          exampleRu: '40% респондентов выбрали общественный транспорт, чтобы добираться до работы.',
+          type: 'decision',
+          title: 'Как красиво сравнить две цифры на графике',
+          cases: [
+            {
+              condition: 'Нужно назвать точную разницу между двумя процентами (38% и 27%)',
+              choice: 'Используй percentage points (11 percentage points higher than)',
+              why: 'Разница между 38% и 27% это 11 процентных пунктов, а не 11% (11% от 27 это всего 3). Точность формулировки сразу отличает сильную работу.',
+              exampleEn: 'In 1840, Asia had the highest output at 50%, being 10 percentage points higher than that of Europe (40%).',
+              exampleRu: 'В 1840 году у Азии был самый высокий выпуск (50%), что на 10 процентных пунктов выше, чем у Европы (40%).',
+            },
+            {
+              condition: 'Одно число больше другого в 2, 3 или 1.5 раза',
+              choice: 'twice as high/many/much as ... / three times higher than ... / doubled / tripled / halved',
+              why: 'Кратные сравнения экономят слова и показывают умение анализировать масштаб разрыва.',
+              exampleEn: 'The number of international students in London is three times higher than that in Paris.',
+              exampleRu: 'Число иностранных студентов в Лондоне в три раза выше, чем в Париже.',
+            },
+            {
+              condition: 'Две категории нужно сопоставить компактно в одном предложении',
+              choice: 'compared with / compared to / ..., respectively',
+              why: 'Compared with мгновенно привязывает второе число, а respectively распределяет два значения по двум категориям в строгом порядке.',
+              exampleEn: 'Turkey and China surged by 33% and 55%, respectively.',
+              exampleRu: 'Показатели Турции и Китая резко выросли на 33% и 55% соответственно.',
+            },
+            {
+              condition: 'Показатели почти равны или совпадают',
+              choice: 'as high as / not as high as / similar to / the same as',
+              why: 'Обрати внимание на предлоги: similar всегда с TO, а the same всегда с AS.',
+              exampleEn: 'The popularity of the art gallery is as high as that of the history museum, while tram use was similar to bus use.',
+              exampleRu: 'Популярность художественной галереи так же высока, как и исторического музея, а доля трамваев была близка к автобусам.',
+            },
+          ],
         },
         {
-          phrase: 'while / whereas (+ полное предложение) vs Despite / In contrast to (+ сущ.)',
-          meaning: 'После while и whereas обязательно стоят подлежащее и сказуемое. После despite и in contrast to идёт только существительное или именная группа.',
-          exampleEn: 'In contrast to the figure for A, which rose steadily, the figure for B declined.',
-          exampleRu: 'В отличие от показателя A, который равномерно рос, показатель B снизился.',
+          type: 'table',
+          title: 'Живые глаголы по 12 экзаменационным темам (вместо «use»)',
+          headers: ['Тема графика', 'Точные глаголы', 'Пример использования'],
+          rows: [
+            ['Выбор и предпочтения', 'opt for, choose, favour, prefer (только если опрос мнений!)', '40% of respondents opted for online courses.'],
+            ['Транспорт и дорога', 'commute, travel by, drive, cycle, walk', 'Most residents commuted to work by train.'],
+            ['Деньги и бюджет', 'spend on, allocate to, earn, invest in, pay for', 'Local authorities allocated 75% of the budget to salaries.'],
+            ['Покупки и продажи', 'purchase, buy, sell, account for sales', 'Customers purchased twice as many e-books in 2020.'],
+            ['Еда и ресурсы', 'consume, eat, drink, dine out, use energy', 'Households consumed considerably less milk by 2015.'],
+            ['Досуг и культура', 'attend, visit, participate in, watch, spend time + V-ing', 'Young adults spent the most time watching films.'],
+            ['Учёба и работа', 'enrol in, graduate from, work in, be employed in', 'Enrolments in IT courses doubled over the decade.'],
+          ],
+          footnote:
+            'Осторожно со словом prefer: если на графике просто показано, сколько людей ездили на автобусе, пиши travelled by bus / commuted by bus, а не preferred (возможно, у них просто не было машины).',
+        },
+        {
+          type: 'table',
+          title: 'Связки для переходов, добавления и контраста (из Lesson 2 Vocabulary)',
+          headers: ['Задача связки', 'Английские выражения', 'Пунктуация и нюанс'],
+          rows: [
+            ['Переход к новой группе (старт Body 2)', 'Regarding ..., Turning to ..., As for ..., Taking a closer look at ...', 'После вводной фразы ставь запятую: «Turning to the pie chart, ...».'],
+            ['Контраст внутри предложения', 'while, whereas, although, compared with', 'Запятая перед while/whereas. После while/whereas идёт подлежащее + глагол.'],
+            ['Контраст между предложениями', 'However, In contrast, By contrast, On the other hand,', 'Точка или точка с запятой ДО связки, запятая сразу ПОСЛЕ.'],
+            ['Контраст с существительным', 'Despite + сущ./V-ing, In contrast to + сущ.', 'После despite нет предлога of! Например: Despite falling to 9%, ...'],
+            ['Сходство и добавление', 'Similarly, Likewise, Moreover, Furthermore, In addition,', 'Ставятся в начале нового предложения с запятой после них.'],
+          ],
+        },
+        {
+          type: 'compare_grid',
+          title: 'Три частые грамматические пары в сравнениях',
+          pairs: [
+            {
+              heading: 'twice as MANY as vs twice as MUCH as',
+              leftLabel: 'twice as MANY + исчисляемые (мн. ч.)',
+              leftRule: 'Люди, посетители, машины, билеты, посты.',
+              leftExampleEn: 'Wildberries attracted twice as many visitors as Yandex Market.',
+              leftExampleRu: 'Wildberries привлёк вдвое больше посетителей, чем Яндекс Маркет.',
+              rightLabel: 'twice as MUCH + неисчисляемые (ед. ч.)',
+              rightRule: 'Деньги, вода, время, энергия, молоко.',
+              rightExampleEn: 'Families spent twice as much money on housing as on leisure.',
+              rightExampleRu: 'Семьи тратили на жильё вдвое больше денег, чем на досуг.',
+              takeaway: 'Проверяй существительное: во множественном числе ставь many, в единственном неисчисляемом - much.',
+            },
+            {
+              heading: 'Despite (+ сущ. / V-ing) vs Although (+ полное предложение)',
+              leftLabel: 'Despite + существительное или глагол с -ing',
+              leftRule: 'После despite нельзя ставить подлежащее + личный глагол (и нельзя писать despite of!).',
+              leftExampleEn: 'Despite the initial decline (или: Despite falling to 9%), the figure soon recovered.',
+              leftExampleRu: 'Несмотря на начальный спад (снижение до 9%), показатель вскоре восстановился.',
+              rightLabel: 'Although + подлежащее + глагол',
+              rightRule: 'Если хочешь написать целое предложение с глаголом, бери although или though.',
+              rightExampleEn: 'Although the figure fell to 9% initially, it soon recovered.',
+              rightExampleRu: 'Хотя сначала показатель упал до 9%, вскоре он восстановился.',
+              takeaway: 'Если хочется добавить подлежащее после despite, используй оборот «Despite the fact that...».',
+            },
+            {
+              heading: 'similar TO vs the same AS',
+              leftLabel: 'similar TO',
+              leftRule: 'После similar всегда ставится предлог to (никогда не as и не with).',
+              leftExampleEn: 'The share of Spain was similar to that of the UK.',
+              leftExampleRu: 'Доля Испании была схожа с долей Великобритании.',
+              rightLabel: 'the same AS',
+              rightRule: 'После the same всегда ставится as (никогда не to и не like).',
+              rightExampleEn: 'Spending on transport remained the same as in 2017.',
+              rightExampleRu: 'Расходы на транспорт остались такими же, как в 2017 году.',
+              takeaway: 'Запомни жёсткие пары: similar TO, the same AS, different FROM.',
+            },
+          ],
+        },
+        {
+          type: 'annotated_example',
+          title: 'Разбор сравнительного абзаца (Police Budget 2017-2018 из Graphs.pdf)',
+          segments: [
+            {
+              en: 'Regarding budgetary allocation,',
+              tag: 'Плавный переход к новой теме',
+              note: 'Связка Regarding сразу сигнализирует экзаменатору, что мы перешли от таблицы доходов к круговым диаграммам расходов.',
+              color: 'blue',
+            },
+            {
+              en: 'three-quarters of the police budget was spent on salaries in 2017.',
+              tag: 'Дробь + пассив + spent on',
+              note: '75% заменили на three-quarters, а глагол spent поставили в пассив с точным предлогом on.',
+              color: 'emerald',
+            },
+            {
+              en: 'However, the following year the proportion decreased to 69%.',
+              tag: 'Точка + However + запятая',
+              note: 'Безупречная пунктуация: новое предложение, вводное слово However, запятая.',
+              color: 'indigo',
+            },
+            {
+              en: 'In contrast, the share allocated to technology rose from 8% to 14%, whereas spending on buildings and transport remained unchanged at 17%.',
+              tag: 'Двойной контраст (In contrast + whereas)',
+              note: 'В одном предложении соединили и рост технологий, и стабильность зданий через правильные связки.',
+              color: 'amber',
+            },
+          ],
+          fullRu:
+            'Что касается распределения бюджета, три четверти средств полиции в 2017 году тратилось на зарплаты. Однако в следующем году эта доля снизилась до 69%. Напротив, доля, выделенная на технологии, выросла с 8% до 14%, тогда как расходы на здания и транспорт остались неизменными на уровне 17%.',
+        },
+        {
+          type: 'traps',
+          title: '6 частых ошибок в сравнениях и связках',
+          items: [
+            {
+              wrong: 'The number of posts fell in 2023, however, it recovered in 2024.',
+              right: 'The number of posts fell in 2023. However, it recovered in 2024.',
+              why: 'Нельзя соединять два самостоятельных предложения запятой со словом however. Нужна точка или точка с запятой.',
+              checkTip: 'Видишь however в середине? Проверь, стоит ли перед ним точка (.) или точка с запятой (;).',
+            },
+            {
+              wrong: 'Despite of the initial drop, sales grew sharply.',
+              right: 'Despite the initial drop, sales grew sharply. (или: In spite of the initial drop, ...)',
+              why: 'После despite предлог of никогда не ставится (он есть только в выражении in spite of).',
+              checkTip: 'Despite = без of. In spite = с of.',
+            },
+            {
+              wrong: 'The figure for Spain was similar as that for the UK.',
+              right: 'The figure for Spain was similar to that for the UK.',
+              why: 'Перепутали предлоги у similar и the same.',
+              checkTip: 'similar TO, но the same AS.',
+            },
+            {
+              wrong: 'The share of cycling was 11% higher than walking (38% vs 27%).',
+              right: 'The share of cycling was 11 percentage points higher than that of walking.',
+              why: 'Разница между 38% и 27% это 11 процентных пунктов (percentage points), плюс нужно сравнивать долю с долей (that of walking).',
+              checkTip: 'Если вычитаешь один процент из другого, пиши percentage points.',
+            },
+            {
+              wrong: 'In contrast to Asia, Europe declined. (когда до этого про Азию ничего не сказали)',
+              right: 'In contrast to Asia, which rose to 45%, Europe declined to 28%.',
+              why: 'Связка In contrast to должна ссылаться на уже понятный факт (либо добавь уточнение через which).',
+              checkTip: 'Проверяй, ясно ли читателю, в чём именно состоит контраст.',
+            },
+            {
+              wrong: '40% of commuters preferred travelling by bus. (в графике про реальные поездки)',
+              right: '40% of commuters travelled by bus.',
+              why: 'Если в задании нет слова «preferences / favourite», не приписывай людям предпочтения - описывай сам факт действия.',
+              checkTip: 'Используй prefer только когда в условии прямо указан опрос предпочтений.',
+            },
+          ],
         },
       ],
-      compare: {
-        title: 'Когда можно писать «prefer»?',
-        left: {
-          label: 'Факт действия (не опрос симпатий)',
-          example: '40% of commuters travelled by bus (просто факт: ездили на автобусе).',
-        },
-        right: {
-          label: 'Данные о предпочтениях',
-          example: '40% of respondents preferred online shopping (график именно про предпочтения).',
-        },
-      },
-      trap: {
-        wrong: 'The number of posts fell in 2023, however, it recovered in 2024.',
-        right: 'The number of posts fell in 2023. However, it recovered in 2024.',
-        why: 'В английском нельзя склеивать два самостоятельных предложения одной запятой со словом however. Перед however нужна точка или точка с запятой, а после него запятая.',
-      },
-    },
-    brief: {
-      bullets: [
-        {
-          formula: 'higher than THAT for B, slightly / considerably higher, 11 percentage points',
-          note: 'Разница процентов (38% − 27%) - это percentage points, не %',
-        },
-        {
-          formula: 'twice as high / MANY / MUCH as, one and a half times, doubled / tripled / halved',
-          note: 'Кратные сравнения и изменение в разы',
-        },
-        {
-          formula: 'opt for / favour, attend, dine out, purchase, earn, commute, enrol in, consume',
-          note: 'Точные глаголы по 12 темам (prefer - только для предпочтений!)',
-        },
-        {
-          formula: 'while / whereas (+ предл.), Despite / In contrast to (+ сущ.), compared with, respectively',
-          note: 'Связки сравнения; «Turning to / As for / In terms of» для переходов',
-        },
-      ],
-      watchOut:
-        'Не соединяй два предложения запятой с however - ставь точку (. However,) или точку с запятой (; however,).',
     },
     keyTakeaway:
-      '1-2 сильных сравнения в каждом Body (percentage points, twice as…, compared with, respectively) + точный тематический глагол + правильная пунктуация связок = уверенный высокий балл.',
+      '1-2 точных сравнения в каждом Body (percentage points, twice as many/much, compared with, respectively) + живые тематические глаголы + верная пунктуация связок (while/whereas внутри, . However, между) выводят текст на высокий балл.',
     exercises: [
       // Stage 1
       {
@@ -344,87 +485,195 @@ export const M1_PART4_LESSONS: Lesson[] = [
         explanation:
           'Эта связка из двух предложений полностью соответствует уровню готового Body 2 из памятки.',
       },
+      {
+        id: 'm1-l9-e16',
+        stage: 2,
+        type: 'error_spotter',
+        source: 'sorokina_course',
+        sourceRef: 'Lesson 2, стр. 14',
+        prompt: 'Найди грамматическую ошибку в связке контраста',
+        segments: [
+          'Despite of',
+          'the initial decline',
+          'to 9%,',
+          'the figures soon',
+          'recovered.',
+        ],
+        errorIndex: 0,
+        correctedSegment: 'Despite',
+        explanation:
+          'После despite предлог of никогда не ставится (он нужен только в выражении in spite of).',
+      },
     ],
   },
   {
     id: 'm1-l10-checklist-full-essays',
     moduleId: 'module-1-task1',
     order: 10,
-    title: 'Чек-лист и сборка полных эссе',
-    subtitle: 'Проверка работы и оба полных образца (Essay 1 и Essay 2)',
+    stageGroup: {
+      number: 4,
+      title: 'Сравнения, связки и сборка работы',
+      description:
+        'Учимся соединять факты в связные сравнения, подбирать живые глаголы под тему и проверять готовую работу по чек-листу.',
+    },
+    title: 'Чек-лист экзамена и сборка полных работ',
+    subtitle: '4 критерия оценки, план на 20 минут и разбор готовых образцов',
     estimatedMinutes: 12,
     source: 'tutor_pdf',
     sourcePages: 'стр. 24-26',
     theory: {
       summary:
-        'В финальном уроке мы собираем все детали конструктора в два полноценных экзаменационных текста из памятки: график посещений маркетплейсов за типичный день и смешанное задание с линейным графиком и круговой диаграммой. Главный секрет спокойного письма под таймером прост: 3 минуты на анализ и план, 15 минут на текст и 2 минуты на проверку по короткому чек-листу.',
-      items: [
+        'В финальном уроке все детали из Уроков 1-9 складываются в единую систему. Ты увидишь, по каким 4 критериям проверяют твою работу (из Graph description Checklist), как уложиться в 20 минут без спешки и как устроены два полных образца из памятки: типичный день маркетплейсов и смешанное задание с двумя графиками.',
+      blocks: [
         {
-          phrase: 'Четыре вопроса для плана за 3 минуты',
-          meaning: 'Introduction: что показывает график? Overview: что самое важное я вижу? Body 1: какую первую группу описать и сравнить? Body 2: какие оставшиеся данные описать и сравнить?',
-          exampleEn: 'First analyse, then group, then describe and compare.',
-          exampleRu: 'Сначала проанализируй, затем сгруппируй, потом описывай и сравнивай.',
+          type: 'roadmap',
+          stageLabel: 'Этап 4 из 4: Финальная сборка',
+          whereInEssay:
+            'Полный цикл написания работы целиком: планирование (3 минуты), письмо всех 4 абзацев (15 минут) и проверка по чек-листу (2 минуты).',
+          prevLink:
+            'В Уроках 1-9 ты освоил все строительные блоки: структуру, Introduction, Overview, figure, доли, рейтинги, тренды, время и сравнения.',
+          currentGoal:
+            'Научиться собирать целый текст 170-190 слов на незнакомом графике и ловить собственные ошибки за 2 минуты по 4 критериям экзамена.',
         },
         {
-          phrase: 'Essay 1: Online marketplaces (типичный день)',
-          meaning: 'Год не указан, показаны часы с 08:00 до 23:00, поэтому весь текст идёт в Present Simple. Данные делятся на две фазы дня: 08:00-17:00 в Body 1 и вечерний пик 17:00-23:00 в Body 2.',
-          exampleEn: 'Wildberries reaches a peak of just over 70,000 visitors, followed closely by Ozon at nearly 70,000.',
-          exampleRu: 'Wildberries достигает пика чуть выше 70 тысяч посетителей, сразу за ним идёт Ozon, у которого почти 70 тысяч.',
+          type: 'visual',
+          kind: 'checklist_pillars',
+          title: 'По каким 4 критериям оценивают твою работу (Graph description Checklist)',
+          caption:
+            'Каждый критерий весит ровно 25% оценки. Сильный текст держится на всех четырёх опорах сразу: даже идеальный словарь не спасёт, если забыть Overview или написать меньше 150 слов.',
         },
         {
-          phrase: 'Essay 2: Mixed charts (линейный график + круговая диаграмма)',
-          meaning: 'Во вступлении объединяем оба графика через while. В Overview даём по одному главному наблюдению на каждый график. В Body 1 описываем динамику по годам, а Body 2 открываем связкой «As for the pie chart,».',
-          exampleEn: 'As for the pie chart, travel accounted for 42% of bookings, which was more than twice the share of business trips, at 18%.',
-          exampleRu: 'Что касается круговой диаграммы, путешествия составляли 42% бронирований, что более чем вдвое превышало долю деловых поездок (18%).',
+          type: 'decision',
+          title: 'План на 20 минут и как сгруппировать Body 1 и Body 2',
+          cases: [
+            {
+              condition: 'Минуты 1-3: Анализ и план (ещё ничего не пишем)',
+              choice: 'Определи тип, время, 2 идеи для Overview и принцип деления на Body 1 и Body 2',
+              why: 'Если начать писать с первой секунды, к середине текста закончится логика, и придётся зачёркивать абзацы.',
+              exampleEn: 'Online marketplaces (no years) = Present Simple; Body 1: 08:00-17:00, Body 2: peak at 20:00 and drop to 23:00.',
+              exampleRu: 'Маркетплейсы (без лет) = Present Simple; Body 1: 08:00-17:00, Body 2: пик в 20:00 и спад к 23:00.',
+            },
+            {
+              condition: 'Минуты 4-18: Написание 4 абзацев (цель 170-190 слов)',
+              choice: '4 абзаца по порядку: Intro (1-2 предл.), Overview (2 предл. без цифр), Body 1 (3-4 предл.) и Body 2 (3-4 предл.)',
+              why: 'Чёткий ритм не даёт утонуть в мелких деталях и гарантирует нужный объём.',
+              exampleEn: 'As for the pie chart, travel accounted for 42% of bookings, more than twice the share of business trips (18%).',
+              exampleRu: 'Что касается круговой диаграммы, путешествия составляли 42% бронирований, что более чем вдвое превышало долю деловых поездок (18%).',
+            },
+            {
+              condition: 'Минуты 19-20: Быстрая проверка по 5 точкам',
+              choice: 'Проверь: 1) минимум 150 слов, 2) Overview без цифр, 3) единое время, 4) предлоги (by/of/in/to/at/between...and), 5) нет личного мнения',
+              why: 'Две минуты холодной проверки почти всегда возвращают 0.5-1.0 балла, снятых за обидные опечатки.',
+              exampleEn: 'By the end of the period, the figure had more than doubled.',
+              exampleRu: 'К концу периода показатель более чем удвоился.',
+            },
+          ],
         },
         {
-          phrase: 'By the end of the period, the figure had more than doubled.',
-          meaning: 'Сильный финальный штрих для Body 1: вместо того чтобы снова повторять начальную и конечную цифры, ты одной фразой показываешь масштаб роста.',
-          exampleEn: 'By the end of the period, the figure had more than doubled.',
-          exampleRu: 'К концу периода показатель более чем удвоился.',
+          type: 'table',
+          title: 'Финальный чек-лист самопроверки перед сдачей (из Checklist и памятки)',
+          headers: ['Что проверить', 'Как должно быть', 'Красный флаг (исправь сразу)'],
+          rows: [
+            ['Объём и абзацы', '170-190 слов (минимум 150 слов), 4 абзаца без Conclusion', 'Меньше 150 слов, текст одним сплошным кирпичом или есть «In conclusion»'],
+            ['Overview', 'Начинается с Overall, 2-3 главные особенности, без точных цифр', 'В Overview стоят проценты, суммы или выдуманные причины («because...»)'],
+            ['Времена и пассив', 'Intro в Present; данные по годам графика (+ Past Perfect с by); процессы в Passive', 'Соскользнул с Past Simple на Present Simple в середине Body 2'],
+            ['Точность данных', 'Честные приближения (just under, roughly), верные единицы, % vs p.p.', 'Назвал 48% «exactly half» или спутал % с percentage points'],
+            ['Разнообразие', 'Чередуешь «глагол + наречие», «There was + прил. + сущ.», причастный оборот (reaching...)', 'Четыре предложения подряд начинаются с «The number of... increased»'],
+            ['Предлоги и артикли', 'figure FOR, a figure OF, stood AT, increased BY, an increase OF/IN, between...AND, the + of-phrase', 'figure of Ozon, stood in 40%, between 2010 to 2020, despite of'],
+          ],
+        },
+        {
+          type: 'compare_grid',
+          title: 'Два главных экзаменационных сценария из памятки (Essay 1 vs Essay 2)',
+          pairs: [
+            {
+              heading: 'Essay 1 (Online marketplaces) vs Essay 2 (Mixed charts)',
+              leftLabel: 'Essay 1: Один линейный график за типичный день',
+              leftRule: 'Годов нет, поэтому весь текст идёт в Present Simple. Делим график по фазам дня: утро и день (08:00-17:00) в Body 1, вечерний пик (20:00) и спад к 23:00 в Body 2.',
+              leftExampleEn: 'Wildberries reaches a peak of just over 70,000 visitors, followed closely by Ozon at nearly 70,000.',
+              leftExampleRu: 'Wildberries достигает пика чуть выше 70 тысяч посетителей, сразу за ним идёт Ozon почти с 70 тысячами.',
+              rightLabel: 'Essay 2: Два графика (Line graph + Pie chart)',
+              rightRule: 'Годы 2021-2025, поэтому используем Past Simple. Во вступлении соединяем оба графика через while, в Overview упоминаем оба, Body 1 отдаём линейному графику, а Body 2 начинаем с «As for the pie chart,».',
+              rightExampleEn: 'The line graph illustrates changes in birthday posts, while the pie chart shows the distribution by category.',
+              rightExampleRu: 'Линейный график показывает изменения числа постов о днях рождения, а круговая диаграмма отражает распределение по категориям.',
+              takeaway: 'Способ группировки всегда диктует сама картинка: для 1 графика дели по времени или трендам, для 2 графиков дели по графикам.',
+            },
+          ],
+        },
+        {
+          type: 'annotated_example',
+          title: 'Разбор мини-сборки из 4 абзацев (Mixed type: Police Budget 2017-2018 из Graphs.pdf)',
+          intro:
+            'Посмотри, как все 4 абзаца работают вместе на реальном смешанном задании (таблица доходов + круговые диаграммы расходов).',
+          segments: [
+            {
+              en: 'The table details the sources of police funding in 2017 and 2018, while the pie charts illustrate how the budget was spent.',
+              tag: '1. Introduction (while для 2 графиков)',
+              note: 'Оба графика представлены в одном чётком предложении в Present Simple, без слова below.',
+              color: 'blue',
+            },
+            {
+              en: 'Overall, the total budget increased significantly, with local taxes being the main contributor to this rise, whereas salaries accounted for the largest share of spending despite declining slightly.',
+              tag: '2. Overview (оба графика, без цифр)',
+              note: 'Названы главные особенности и таблицы, и круговых диаграмм, при этом ни одной конкретной цифры.',
+              color: 'emerald',
+            },
+            {
+              en: 'In 2017, national government contributed £175.5m, rising slightly to £177.8m the following year. Meanwhile, funding from local taxes surged from £91.2m to £102.3m.',
+              tag: '3. Body 1 (таблица + причастный оборот rising)',
+              note: 'Точные числа с единицами (£m), причастный оборот rising slightly и плавная связка Meanwhile.',
+              color: 'indigo',
+            },
+            {
+              en: 'Regarding expenditure, salaries accounted for three-quarters of the budget in 2017 before falling to 69% in 2018. In contrast, the share for technology grew from 8% to 14%, while spending on buildings remained unchanged at 17%.',
+              tag: '4. Body 2 (круги + дробь + контраст)',
+              note: 'Открыли абзац связкой Regarding, перевели 75% в three-quarters и соединили остаток через In contrast и while.',
+              color: 'amber',
+            },
+          ],
+          fullRu:
+            'Таблица подробно показывает источники финансирования полиции в 2017 и 2018 годах, тогда как круговые диаграммы иллюстрируют, как был потрачен бюджет. В целом общий бюджет заметно вырос, причём главным источником роста стали местные налоги, а на зарплаты приходилась наибольшая доля расходов, несмотря на её небольшое снижение. В 2017 году центральное правительство выделило 175,5 млн фунтов, а в следующем году сумма немного выросла до 177,8 млн. Тем временем финансирование из местных налогов резко увеличилось с 91,2 млн до 102,3 млн фунтов. Что касается расходов, три четверти бюджета в 2017 году ушли на зарплаты, прежде чем доля снизилась до 69% в 2018 году. Напротив, доля на технологии выросла с 8% до 14%, а расходы на здания остались неизменными на уровне 17%.',
+        },
+        {
+          type: 'traps',
+          title: '5 финальных ловушек на проверке готовой работы',
+          items: [
+            {
+              wrong: 'Исказить единицы измерения: написать «76 tourists» вместо «76 million tourists».',
+              right: 'Всегда сверяй подпись оси и шапку таблицы (in thousands / in millions / in billions / %).',
+              why: 'Потеря «thousand» или «million» считается фактическим искажением данных и сильно бьёт по Task Achievement.',
+              checkTip: 'В последние 2 минуты проверь каждую цифру в тексте по осям графика.',
+            },
+            {
+              wrong: 'Написать 280 слов, потратив 28 минут и не успев дописать Task 2.',
+              right: 'Держись коридора 170-200 слов и строго останавливайся на 20-й минуте.',
+              why: 'Task 2 весит вдвое больше, чем Task 1. Избыточная длина в Task 1 не даёт бонусных баллов, но крадёт время и плодит ошибки.',
+              checkTip: '4 абзаца по 35 + 40 + 55 + 55 слов дают идеальные 185 слов.',
+            },
+            {
+              wrong: 'Забыть причастные обороты и сложные конструкции, написав весь текст короткими простыми фразами.',
+              right: 'Добавь хотя бы 2-3 сложные связки: reaching / rising / after which / whereas / by 2020 had reached.',
+              why: 'В критерии Grammatical Range & Accuracy прямо требуется разнообразие сложных конструкций (это отмечено и в Graph description Checklist).',
+              checkTip: 'Посмотри на Body 1 и Body 2: есть ли в каждом хотя бы по одному сложному предложению?',
+            },
+            {
+              wrong: 'Использовать сокращения (didn\'t, wasn\'t, can\'t) и разговорные слова (a lot of, kids, big jump).',
+              right: 'Пиши полные формы (did not, was not) и академический словарь (considerably, children, sharp rise).',
+              why: 'Task 1 оценивается в формальном/академическом стиле.',
+              checkTip: 'Пробеги глазами по тексту на предмет апострофов в глаголах (n\'t) и слов вроде a lot / huge / really.',
+            },
+            {
+              wrong: 'Оставить время на «потом» и сдать работу без единой вычитки.',
+              right: 'Всегда оставляй 2 минуты на вычитку артиклей, окончаний -s/-ed и предлогов.',
+              why: 'Именно на последних 2 минутах ловятся 80% мелких опечаток вроде «felt» вместо «fell» или «the number of tourists were».',
+              checkTip: 'Вычитывай текст снизу вверх по одному критерию: сначала цифры, потом глаголы, потом предлоги.',
+            },
+          ],
         },
       ],
-      compare: {
-        title: 'Сравнение двух полных образцов',
-        left: {
-          label: 'Essay 1 (Online marketplaces)',
-          example: 'Present Simple (типичный день). Группировка по времени: утро/день в Body 1, вечерний пик и спад в Body 2.',
-        },
-        right: {
-          label: 'Essay 2 (Birthday posts + Pie)',
-          example: 'Past Simple (2021-2025). Группировка по графикам: линейный график в Body 1, круговая диаграмма в Body 2.',
-        },
-      },
-      trap: {
-        wrong: 'В конце я дописал вывод, почему Wildberries популярнее, и забыл проверить единицы измерения.',
-        right: 'Проверил 150+ слов, Overview без цифр, точные годы, предлоги, разницу между % и percentage points и отсутствие лишнего Conclusion.',
-        why: 'Две минуты финальной проверки по чек-листу почти всегда спасают от глупых потерь баллов на предлогах, временах и искажённых цифрах.',
-      },
-    },
-    brief: {
-      bullets: [
-        {
-          formula: '3 мин план, 15 мин письмо, 2 мин проверка (≥150 слов)',
-          note: 'Ориентир тайминга на экзамене',
-        },
-        {
-          formula: 'Essay 1 (Online marketplaces) - типичный день (Present Simple)',
-          note: 'Body 1: до перелома (08:00-17:00), Body 2: пик 20:00 и спад к 23:00',
-        },
-        {
-          formula: 'Essay 2 (Mixed charts): line graph …, while pie chart …',
-          note: 'Body 1: динамика постов (Past Simple), Body 2: As for the pie chart,…',
-        },
-        {
-          formula: 'Финальный чек-лист: цифры, годы, времена, предлоги, p.p.',
-          note: 'Без личного мнения и без лишнего Conclusion',
-        },
-      ],
-      watchOut:
-        'Перед сдачей проверь 4 главных источника штрафов: искажение цифр, неверное время, предлоги (from/to/by/at/in/of) и путаницу % с percentage points.',
     },
     keyTakeaway:
-      'Ты прошёл все 26 страниц памятки: от алгоритма и формул до сборки обоих полных эссе. Теперь главное - перенос этих связок на новые графики под таймером.',
+      'Ты прошёл весь маршрут Task 1 от алгоритма до сборки полных работ. На экзамене держи ритм 3+15+2, опирайся на 4 критерия чек-листа и не забывай про 2 минуты финальной вычитки.',
     exercises: [
       // Stage 1
       {
@@ -687,6 +936,39 @@ export const M1_PART4_LESSONS: Lesson[] = [
         ],
         explanation:
           'Поздравляю! Все 10 уроков и все 26 страниц памятки пройдены полностью.',
+      },
+      {
+        id: 'm1-l10-e13',
+        stage: 3,
+        type: 'open_write',
+        source: 'sorokina_course',
+        sourceRef: 'Graphs.pdf, Police Budget + Checklist',
+        prompt: 'Опиши расходы бюджета полиции в 2017 и 2018 годах (круговые диаграммы из Graphs.pdf)',
+        taskInstruction:
+          'В 2017 на зарплаты ушло 75%, на технологии 8%, на здания 17%. В 2018: зарплаты 69%, технологии 14%, здания 17%. Напиши 2-3 предложения, используя дробь (three-quarters), связку перехода (Regarding...) и контраст (However / In contrast).',
+        minWords: 22,
+        chart: {
+          kind: 'table',
+          title: 'Police Budget Allocation: 2017 vs 2018 (%)',
+          headers: ['Category', '2017', '2018'],
+          rows: [
+            ['Salaries (officers & staff)', '75%', '69%'],
+            ['Technology', '8%', '14%'],
+            ['Buildings & transport', '17%', '17%'],
+          ],
+        },
+        modelAnswer:
+          'Regarding expenditure, three-quarters of the police budget was spent on salaries in 2017. However, the following year this proportion decreased to 69%. In contrast, the share allocated to technology grew from 8% to 14%, while spending on buildings and transport remained unchanged at 17%.',
+        alternativeAnswer:
+          'Turning to spending, salaries accounted for three-quarters of the budget in 2017 before falling to 69% in 2018. Meanwhile, technology rose from 8% to 14%, whereas spending on buildings stayed constant at 17%.',
+        checklist: [
+          'Есть плавный переход в начале (Regarding / Turning to)',
+          '75% передано дробью (three-quarters)',
+          'Использован контраст с верной пунктуацией (. However, / In contrast, / while)',
+          'Отмечена стабильность зданий (17% в оба года)',
+        ],
+        explanation:
+          'Отличная тренировка по реальному смешанному заданию из Graphs.pdf с опорой на официальный чек-лист.',
       },
     ],
   },

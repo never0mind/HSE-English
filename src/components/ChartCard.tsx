@@ -59,7 +59,7 @@ function BarChartSvg({ data }: { data: BarChartData }) {
               y1={y}
               x2={width - padRight}
               y2={y}
-              stroke="#E2E8F0"
+              className="stroke-slate-200"
               strokeDasharray={ratio === 0 ? undefined : '3 3'}
             />
             <text
@@ -67,7 +67,7 @@ function BarChartSvg({ data }: { data: BarChartData }) {
               y={y + 4}
               textAnchor="end"
               fontSize="10"
-              fill="#64748B"
+              className="fill-slate-500"
             >
               {formatTick(tickVal)}
             </text>
@@ -87,7 +87,7 @@ function BarChartSvg({ data }: { data: BarChartData }) {
               width={barW}
               height={Math.max(barH, 2)}
               rx={5}
-              fill={item.highlight ? '#1D4ED8' : '#60A5FA'}
+              className={item.highlight ? 'fill-blue-600' : 'fill-blue-400'}
             />
             <text
               x={x + barW / 2}
@@ -95,7 +95,7 @@ function BarChartSvg({ data }: { data: BarChartData }) {
               textAnchor="middle"
               fontSize="11"
               fontWeight="600"
-              fill="#0F172A"
+              className="fill-slate-900"
             >
               {item.value}
               {data.unit === '%' ? '%' : ''}
@@ -105,7 +105,7 @@ function BarChartSvg({ data }: { data: BarChartData }) {
               y={height - 14}
               textAnchor="middle"
               fontSize="10"
-              fill="#475569"
+              className="fill-slate-600"
             >
               {item.label}
             </text>
@@ -178,7 +178,7 @@ function LineChartSvg({ data }: { data: LineChartData }) {
                 y1={y}
                 x2={width - padRight}
                 y2={y}
-                stroke="#E2E8F0"
+                className="stroke-slate-200"
                 strokeDasharray={ratio === 0 ? undefined : '3 3'}
               />
               <text
@@ -186,7 +186,7 @@ function LineChartSvg({ data }: { data: LineChartData }) {
                 y={y + 4}
                 textAnchor="end"
                 fontSize="10"
-                fill="#64748B"
+                className="fill-slate-500"
               >
                 {formatTick(niceMax * ratio)}
               </text>
@@ -203,7 +203,7 @@ function LineChartSvg({ data }: { data: LineChartData }) {
               y={height - 12}
               textAnchor="middle"
               fontSize="10"
-              fill="#475569"
+              className="fill-slate-600"
             >
               {lbl}
             </text>
@@ -224,6 +224,7 @@ function LineChartSvg({ data }: { data: LineChartData }) {
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                className="chart-series-vivid"
               />
               {pts.map((p, idx) => (
                 <g key={idx}>
@@ -231,7 +232,7 @@ function LineChartSvg({ data }: { data: LineChartData }) {
                     cx={p.x}
                     cy={p.y}
                     r="3.5"
-                    fill="#FFFFFF"
+                    className="fill-white"
                     stroke={s.color}
                     strokeWidth="2"
                   />
@@ -243,6 +244,7 @@ function LineChartSvg({ data }: { data: LineChartData }) {
                       fontSize="9.5"
                       fontWeight="600"
                       fill={s.color}
+                      className="chart-series-vivid"
                     >
                       {p.v}
                     </text>
@@ -260,7 +262,7 @@ function LineChartSvg({ data }: { data: LineChartData }) {
             className="flex items-center gap-1.5 text-xs text-slate-600"
           >
             <span
-              className="w-2.5 h-2.5 rounded-full inline-block"
+              className="w-2.5 h-2.5 rounded-full inline-block chart-series-vivid"
               style={{ backgroundColor: s.color }}
             />
             <span>{s.name}</span>
@@ -305,7 +307,7 @@ function PieChartSvg({ data }: { data: PieChartData }) {
             key={slice.label}
             d={slice.d}
             fill={slice.color}
-            stroke="#FFFFFF"
+            className="stroke-white chart-series-vivid"
             strokeWidth="2"
           />
         ))}
@@ -314,7 +316,7 @@ function PieChartSvg({ data }: { data: PieChartData }) {
         {data.items.map((item) => (
           <div key={item.label} className="flex items-center gap-2">
             <span
-              className="w-3 h-3 rounded-xs shrink-0"
+              className="w-3 h-3 rounded-xs shrink-0 chart-series-vivid"
               style={{ backgroundColor: item.color }}
             />
             <span className="text-slate-700 font-medium">{item.label}</span>
@@ -415,7 +417,7 @@ export function ChartCard({ chart }: { chart: ChartSpec }) {
           role="dialog"
           aria-modal="true"
           aria-label={chart.title}
-          className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setZoomed(false)}
         >
           <div

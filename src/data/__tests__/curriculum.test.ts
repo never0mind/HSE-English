@@ -1,63 +1,121 @@
 import { describe, expect, it } from 'vitest';
 import { CURRICULUM_MODULES } from '../module1_task1';
+import type { TheoryBlock } from '../../types/curriculum';
+
+function extractBlockTexts(block: TheoryBlock): string[] {
+  switch (block.type) {
+    case 'roadmap':
+      return [
+        block.stageLabel,
+        block.whereInEssay,
+        block.prevLink ?? '',
+        block.currentGoal,
+        block.nextLink ?? '',
+      ];
+    case 'decision':
+      return [
+        block.title,
+        block.intro ?? '',
+        ...block.cases.flatMap((c) => [
+          c.condition,
+          c.choice,
+          c.why,
+          c.exampleEn,
+          c.exampleRu,
+        ]),
+      ];
+    case 'visual':
+      return [block.title, block.caption];
+    case 'table':
+      return [
+        block.title,
+        block.intro ?? '',
+        block.footnote ?? '',
+        ...block.headers,
+        ...block.rows.flat(),
+      ];
+    case 'compare_grid':
+      return [
+        block.title,
+        block.intro ?? '',
+        ...block.pairs.flatMap((p) => [
+          p.heading,
+          p.leftLabel,
+          p.leftRule,
+          p.leftExampleEn,
+          p.leftExampleRu,
+          p.rightLabel,
+          p.rightRule,
+          p.rightExampleEn,
+          p.rightExampleRu,
+          p.takeaway,
+        ]),
+      ];
+    case 'annotated_example':
+      return [
+        block.title,
+        block.intro ?? '',
+        block.fullRu,
+        ...block.segments.flatMap((s) => [s.en, s.tag, s.note]),
+      ];
+    case 'traps':
+      return [
+        block.title,
+        block.intro ?? '',
+        ...block.items.flatMap((t) => [
+          t.wrong,
+          t.right,
+          t.why,
+          t.checkTip ?? '',
+        ]),
+      ];
+  }
+}
 
 describe('curriculum integrity', () => {
-  it('has unique lesson and exercise IDs with valid sources and answers', () => {
+  it('has unique lesson and exercise IDs, rich textbook theory, and clean ru-native prose', () => {
     const lessonIds = new Set<string>();
     const exerciseIds = new Set<string>();
 
     expect(CURRICULUM_MODULES.length).toBeGreaterThan(0);
 
     for (const mod of CURRICULUM_MODULES) {
-      expect(mod.lessons.length).toBeGreaterThan(0);
+      expect(mod.lessons.length).toBe(10);
 
       for (const lesson of mod.lessons) {
         expect(lessonIds.has(lesson.id)).toBe(false);
         lessonIds.add(lesson.id);
+        expect(lesson.stageGroup).toBeDefined();
         expect(lesson.exercises.length).toBeGreaterThanOrEqual(12);
         expect(lesson.theory).toBeDefined();
         expect(lesson.theory?.summary.trim().length).toBeGreaterThan(50);
-        expect(lesson.theory?.items.length).toBeGreaterThanOrEqual(4);
-        expect(lesson.theory?.trap.wrong.trim().length).toBeGreaterThan(5);
-        expect(lesson.theory?.trap.right.trim().length).toBeGreaterThan(5);
-        expect(lesson.theory?.summary).not.toContain('—');
-        expect(lesson.theory?.summary).not.toContain('–');
-        expect(lesson.theory?.summary).not.toContain('→');
-        expect(lesson.theory?.summary).not.toContain('·');
+
+        const blocks = lesson.theory?.blocks ?? [];
+        expect(blocks.length).toBeGreaterThanOrEqual(5);
+
+        const blockTypes = new Set(blocks.map((b) => b.type));
+        expect(blockTypes.has('roadmap')).toBe(true);
+        expect(blockTypes.has('visual')).toBe(true);
+        expect(blockTypes.has('table')).toBe(true);
+        expect(blockTypes.has('traps')).toBe(true);
+
+        const totalTraps = blocks
+          .filter((b) => b.type === 'traps')
+          .reduce((sum, b) => sum + b.items.length, 0);
+        expect(totalTraps).toBeGreaterThanOrEqual(5);
 
         const lessonTexts: string[] = [
           lesson.title,
           lesson.subtitle,
           lesson.keyTakeaway,
+          lesson.stageGroup?.title ?? '',
+          lesson.stageGroup?.description ?? '',
           lesson.theory?.summary ?? '',
-          lesson.theory?.trap.wrong ?? '',
-          lesson.theory?.trap.right ?? '',
-          lesson.theory?.trap.why ?? '',
-          ...(lesson.theory?.items.flatMap((it) => [
-            it.phrase,
-            it.meaning,
-            it.exampleEn,
-            it.exampleRu,
-          ]) ?? []),
-          ...(lesson.theory?.compare
-            ? [
-                lesson.theory.compare.title,
-                lesson.theory.compare.left.label,
-                lesson.theory.compare.left.example,
-                lesson.theory.compare.right.label,
-                lesson.theory.compare.right.example,
-              ]
-            : []),
-          ...(lesson.brief
-            ? [
-                lesson.brief.watchOut,
-                ...lesson.brief.bullets.flatMap((b) => [b.formula, b.note]),
-              ]
-            : []),
+          ...blocks.flatMap(extractBlockTexts),
         ];
 
         for (const text of lessonTexts) {
-          expect(text).not.toMatch(/[—–→·]/);
+          expect(text).not.toMatch(/[—–→·]|->/);
         }
 
         const stages = new Set(lesson.exercises.map((e) => e.stage));

@@ -61,7 +61,7 @@ export function BackupModal({ state, onImport, onReset, onClose }: Props) {
       role="dialog"
       aria-modal="true"
       aria-label="Прогресс и резервная копия"
-      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
       onClick={onClose}
     >
       <div
@@ -125,7 +125,7 @@ export function BackupModal({ state, onImport, onReset, onClose }: Props) {
             value={importText}
             onChange={(e) => setImportText(e.target.value)}
             placeholder="Вставь сюда скопированный JSON..."
-            className="w-full rounded-xl border border-slate-200 p-2.5 text-base font-mono text-slate-800 focus:outline-none focus:border-blue-600"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-base font-mono text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-blue-600"
           />
           <button
             type="button"

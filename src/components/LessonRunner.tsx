@@ -320,11 +320,11 @@ export function LessonRunner({
     onExit();
   };
 
-  // Phase 0: Rich Colorful Theory View
+  // Phase 0: Rich Textbook Theory View
   if (phase === 'theory' && lesson.theory) {
     return (
-      <div className="min-h-dvh max-w-lg mx-auto flex flex-col">
-        <header className="sticky top-0 z-20 bg-[#FAF9F6]/95 backdrop-blur-xs px-4 pt-3 pb-2 safe-top flex items-center justify-between">
+      <div className="min-h-dvh max-w-2xl mx-auto flex flex-col">
+        <header className="sticky top-0 z-20 bg-paper-glass backdrop-blur-xs px-4 pt-3 pb-2 safe-top flex items-center justify-between">
           <button
             type="button"
             onClick={onExit}
@@ -347,8 +347,8 @@ export function LessonRunner({
           <TheoryView theory={lesson.theory} />
         </main>
 
-        <footer className="fixed bottom-0 inset-x-0 z-30 bg-[#FAF9F6]/95 backdrop-blur-xs border-t border-slate-200">
-          <div className="max-w-lg mx-auto px-4 pt-3 safe-bottom">
+        <footer className="fixed bottom-0 inset-x-0 z-30 bg-paper-glass backdrop-blur-xs border-t border-slate-200">
+          <div className="max-w-2xl mx-auto px-4 pt-3 safe-bottom">
             <button
               type="button"
               onClick={() => {
@@ -441,7 +441,7 @@ export function LessonRunner({
 
   return (
     <div className="min-h-dvh max-w-lg mx-auto flex flex-col">
-      <header className="sticky top-0 z-20 bg-[#FAF9F6]/95 backdrop-blur-xs px-4 pt-3 pb-2.5 safe-top">
+      <header className="sticky top-0 z-20 bg-paper-glass backdrop-blur-xs px-4 pt-3 pb-2.5 safe-top">
         <div className="flex items-center gap-2.5">
           <button
             type="button"
@@ -604,7 +604,7 @@ export function LessonRunner({
               : checkResult.isCorrect
                 ? 'bg-emerald-50 border-emerald-200'
                 : 'bg-rose-50 border-rose-200'
-            : 'bg-[#FAF9F6]/95 backdrop-blur-xs border-slate-200/80'
+            : 'bg-paper-glass backdrop-blur-xs border-slate-200/80'
         }`}
       >
         <div className="max-w-lg mx-auto px-4 pt-3 safe-bottom space-y-3">
@@ -646,7 +646,7 @@ export function LessonRunner({
               {!checkResult.isCorrect &&
                 checkResult.correctDisplay &&
                 exercise.type !== 'error_spotter' && (
-                  <div className="text-[13px] text-rose-900 bg-white/80 rounded-lg px-2.5 py-1.5 border border-rose-200">
+                  <div className="text-[13px] text-rose-900 bg-white/80 dark:bg-black/25 rounded-lg px-2.5 py-1.5 border border-rose-200">
                     <span className="font-semibold">Ответ: </span>
                     {checkResult.correctDisplay}
                   </div>
@@ -690,11 +690,11 @@ export function LessonRunner({
           role="dialog"
           aria-modal="true"
           aria-label="Теория урока"
-          className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
           onClick={() => setTheorySheetOpen(false)}
         >
           <div
-            className="bg-[#FAF9F6] rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 space-y-4 shadow-xl safe-bottom max-h-[85dvh] overflow-y-auto"
+            className="bg-paper rounded-t-3xl sm:rounded-2xl w-full max-w-2xl p-5 space-y-4 shadow-xl safe-bottom max-h-[88dvh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-2">

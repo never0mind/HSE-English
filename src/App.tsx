@@ -122,8 +122,8 @@ export function App() {
   // Standalone Theory Reader opened from the home screen
   if (theoryOnlyLesson && theoryOnlyLesson.theory) {
     return (
-      <div className="min-h-dvh max-w-lg mx-auto flex flex-col">
-        <header className="sticky top-0 z-20 bg-[#FAF9F6]/95 backdrop-blur-xs px-4 pt-3 pb-2 safe-top flex items-center justify-between">
+      <div className="min-h-dvh max-w-2xl mx-auto flex flex-col">
+        <header className="sticky top-0 z-20 bg-paper-glass backdrop-blur-xs px-4 pt-3 pb-2 safe-top flex items-center justify-between">
           <button
             type="button"
             onClick={() => setTheoryOnlyLesson(null)}
@@ -145,8 +145,8 @@ export function App() {
           <TheoryView theory={theoryOnlyLesson.theory} />
         </main>
 
-        <footer className="fixed bottom-0 inset-x-0 z-30 bg-[#FAF9F6]/95 backdrop-blur-xs border-t border-slate-200">
-          <div className="max-w-lg mx-auto px-4 pt-3 safe-bottom">
+        <footer className="fixed bottom-0 inset-x-0 z-30 bg-paper-glass backdrop-blur-xs border-t border-slate-200">
+          <div className="max-w-2xl mx-auto px-4 pt-3 safe-bottom">
             <button
               type="button"
               onClick={() => {

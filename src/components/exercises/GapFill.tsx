@@ -100,7 +100,7 @@ export function GapFill({
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
-          className="w-full px-4 py-3.5 rounded-2xl border border-slate-300 bg-white text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
+          className="w-full px-4 py-3.5 rounded-2xl border border-slate-300 bg-white text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/25 disabled:bg-slate-50"
         />
       )}
     </div>

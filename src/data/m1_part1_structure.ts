@@ -5,87 +5,206 @@ export const M1_PART1_LESSONS: Lesson[] = [
     id: 'm1-l1-algorithm-tenses',
     moduleId: 'module-1-task1',
     order: 1,
+    stageGroup: {
+      number: 1,
+      title: 'Каркас и первые два абзаца',
+      description:
+        'Учимся читать график, выбирать верное время и писать уверенные Introduction и Overview.',
+    },
     title: 'Алгоритм, типы графиков и время',
-    subtitle: '7 типов, 4 абзаца, выбор времени',
+    subtitle: '7 типов, 4 абзаца, выбор времени без ошибок',
     estimatedMinutes: 10,
     source: 'tutor_pdf',
     sourcePages: 'стр. 1-2',
     theory: {
       summary:
-        'Представь, что ты не школьник на диктанте, а аналитик, который за 20 секунд объясняет руководителю суть графика. Руководителю не нужен список всех 30 точек подряд. Ему нужна понятная структура из 4 абзацев: сначала коротко о чём график (Introduction), потом главный вывод без цифр (Overview), и только затем две логические группы деталей с цифрами (Body 1 и Body 2). Отдельный вывод в конце писать не нужно, его роль уже выполнил Overview.',
-      items: [
+        'Этот урок снимает главную панику перед пустым листом. За 2 минуты ты научишься определять тип графика, сразу выбирать правильное время глаголов и раскладывать данные по 4 абзацам так, чтобы работа выглядела как аккуратный аналитический отчёт.',
+      blocks: [
         {
-          phrase: '7 типов заданий (Line, Bar, Pie, Table, Mixed, Process, Maps)',
-          meaning: 'Тип визуализации сразу задаёт логику и словарь: Line показывает динамику во времени, Pie - доли от целого, Process - этапы производства или цикла, а Maps - изменения на территории.',
-          exampleEn: 'The maps illustrate how the town centre changed between 2000 and 2020.',
-          exampleRu: 'Карты показывают, как изменился центр города с 2000 по 2020 год.',
+          type: 'roadmap',
+          stageLabel: 'Этап 1 из 4: Каркас работы',
+          whereInEssay:
+            'Это твоя подготовка в первые 2-3 минуты экзамена, ещё до первого написанного слова. От неё зависит структура всей работы и время глаголов во всех 4 абзацах.',
+          currentGoal:
+            'Понять план из 4 абзацев (170-190 слов, без отдельного Conclusion), различать 7 типов заданий и безошибочно выбирать грамматическое время по датам на графике.',
+          nextLink:
+            'В Уроке 2 ты напишешь первый абзац (Introduction), а в Уроке 3 соберёшь второй (Overview), опираясь именно на этот план.',
         },
         {
-          phrase: 'Past Simple (прошлые годы)',
-          meaning: 'Если даты на графике уже закончились (например, 2015-2023), все факты и изменения пишем в прошедшем времени.',
-          exampleEn: 'Online sales rose steadily in 2022.',
-          exampleRu: 'Онлайн-продажи равномерно росли в 2022 году.',
+          type: 'visual',
+          kind: 'essay_skeleton',
+          title: 'Из каких 4 абзацев состоит сильный ответ',
+          caption:
+            'В Task 1 не нужен отдельный вывод в конце (Conclusion): его задачу уже выполнил второй абзац Overview. Если написать ещё и Conclusion, ты просто повторишь те же слова и потеряешь время.',
         },
         {
-          phrase: 'Present Simple (типичный день)',
-          meaning: 'Если год не указан и показана обычная повторяющаяся картина (например, часы дня с 08:00 до 23:00), используем настоящее время.',
-          exampleEn: 'Traffic levels rise sharply after 17:00.',
-          exampleRu: 'Уровень трафика резко растёт после 17:00.',
+          type: 'table',
+          title: '7 типов заданий Task 1 и на что смотреть в каждом',
+          intro:
+            'Тип картинки сразу подсказывает, какие слова и конструкции доставать из памяти.',
+          headers: ['Тип графика', 'Что он показывает', 'На что смотреть в первую очередь', 'Опорные слова'],
+          rows: [
+            [
+              'Line graph (линейный)',
+              'Изменение показателей во времени',
+              'Точка старта, пики, провалы, переломы и финиш каждой линии',
+              'rose steadily, peaked at, fluctuated, over the period',
+            ],
+            [
+              'Bar chart (столбчатый)',
+              'Сравнение категорий (иногда в 2-3 года)',
+              'Лидер, аутсайдер, разрыв между столбцами, равные значения',
+              'by far the highest, followed by, twice as high as',
+            ],
+            [
+              'Pie chart (круговой)',
+              'Доли от целого (в сумме всегда 100%)',
+              'Самый большой и самый маленький сектор, сумма двух крупных долей',
+              'accounted for, made up, a quarter, just under half',
+            ],
+            [
+              'Table (таблица)',
+              'Точные цифры по строкам и столбцам',
+              'Сгруппируй строки по логике (например, рост против падения), не читай всё подряд',
+              'ranked first, whereas, respectively, remained unchanged',
+            ],
+            [
+              'Mixed charts (два графика)',
+              'Две разные картинки на одну тему (например, таблица + круги)',
+              'Пиши Body 1 по первому графику, а Body 2 по второму',
+              'while the pie chart illustrates..., regarding the second chart',
+            ],
+            [
+              'Process / Cycle (процесс)',
+              'Этапы производства или природный цикл',
+              'Число этапов, чем всё начинается и чем заканчивается; чаще всего нужен Passive Voice',
+              'begins when, are sorted, subsequently, finally',
+            ],
+            [
+              'Maps (карты)',
+              'Как изменилась территория между двумя годами',
+              'Что снесли, что построили, что расширили, стороны света (north, east)',
+              'was replaced by, was constructed, expanded, in the north',
+            ],
+          ],
+          footnote:
+            'На экзамене НЭ ВШЭ чаще всего попадаются Line graph, Bar chart, Pie chart, Table и Mixed charts, но базовые фразы для Process и Maps тоже полезно знать.',
         },
         {
-          phrase: 'is expected to + глагол (прогноз)',
-          meaning: 'Для будущих дат (например, 2035 год) вместо простого «will» в академическом письме звучит аккуратнее «ожидается, что...».',
-          exampleEn: 'Solar power output is expected to reach 60% by 2035.',
-          exampleRu: 'Ожидается, что выработка солнечной энергии достигнет 60% к 2035 году.',
+          type: 'visual',
+          kind: 'tense_decision',
+          title: 'Как выбрать время глаголов за 5 секунд',
+          caption:
+            'Всегда сначала посмотри на подписи оси X и заголовок графика. Именно даты (а не твоё настроение) диктуют время всех глаголов в Overview и Body.',
         },
         {
-          phrase: 'Present Simple Passive (процесс)',
-          meaning: 'Когда описываешь этапы производства, важно не кто делает, а что происходит с материалом.',
-          exampleEn: 'The glass bottles are washed and sorted before recycling.',
-          exampleRu: 'Стеклянные бутылки моют и сортируют перед переработкой.',
+          type: 'decision',
+          title: 'Развилка: какое время выбрать для конкретной фразы',
+          intro:
+            'Многие студенты знают правило про прошлое, но теряются, когда на графике нет лет, есть предлог by или смешаны прошлые и будущие годы.',
+          cases: [
+            {
+              condition: 'На графике нет лет (типичный день, опрос «вообще»)',
+              choice: 'Используй Present Simple',
+              why: 'Если годы не указаны, график описывает постоянную или повторяющуюся картину.',
+              exampleEn: 'Traffic levels rise sharply after 17:00 and remain high until 19:00.',
+              exampleRu: 'Уровень трафика резко растёт после 17:00 и остаётся высоким до 19:00.',
+            },
+            {
+              condition: 'Все годы в прошлом (например, 1995-2020)',
+              choice: 'Основа Past Simple, а с предлогом by (к году) добавляй Past Perfect',
+              why: 'Past Simple описывает факты в конкретный год (in 2000), а Past Perfect (had reached) красиво показывает результат к определённому рубежу (by 2010).',
+              exampleEn: 'In 2000, 20% of households owned a car. By 2010, the figure had risen to 45%.',
+              exampleRu: 'В 2000 году машина была у 20% семей. К 2010 году показатель вырос до 45%.',
+            },
+            {
+              condition: 'Годы в будущем (например, 2030-2040)',
+              choice: 'Используй конструкции прогноза: is expected to / is projected to / will have + V3 (с by)',
+              why: 'Сухое «will» звучит слишком категорично, будто ты точно знаешь будущее. Академический стиль требует мягкой формулы прогноза.',
+              exampleEn: 'By 2040, the share of city residents in Malaysia is projected to reach over 80%.',
+              exampleRu: 'К 2040 году доля горожан в Малайзии, по прогнозам, превысит 80%.',
+            },
+            {
+              condition: 'Схема процесса производства (как делают продукт)',
+              choice: 'Используй Present Simple Passive (is/are + V3)',
+              why: 'В процессе важно, что происходит с сырьём (бутылки моют и дробят), а не кто именно нажимает кнопку.',
+              exampleEn: 'The plastic bottles are washed, compressed into blocks and crushed into small pieces.',
+              exampleRu: 'Пластиковые бутылки моют, спрессовывают в блоки и измельчают на мелкие кусочки.',
+            },
+          ],
+        },
+        {
+          type: 'compare_grid',
+          title: 'Две частые путаницы на старте',
+          pairs: [
+            {
+              heading: 'Вводный глагол во вступлении vs время данных на графике',
+              leftLabel: 'Глагол в Introduction (всегда Present Simple)',
+              leftRule: 'График лежит перед тобой прямо сейчас, поэтому он «показывает» (shows/illustrates) в настоящем времени, даже если данные за 1840 год.',
+              leftExampleEn: 'The bar chart illustrates world manufacturing output from 1840 to 2000.',
+              leftExampleRu: 'Столбчатая диаграмма показывает мировое производство с 1840 по 2000 год.',
+              rightLabel: 'Глаголы в Overview и Body (по датам на графике)',
+              rightRule: 'Как только переходишь к самим событиям 1840-2000 годов, сразу переключайся на Past Simple.',
+              rightExampleEn: 'In 1840, Asia accounted for half of global output, whereas Europe made up 40%.',
+              rightExampleRu: 'В 1840 году на Азию приходилась половина мирового производства, а на Европу 40%.',
+              takeaway: 'Запомни: график «показывает» сейчас (Present), а люди/продажи «росли» тогда (Past).',
+            },
+            {
+              heading: 'Отбор важных данных vs переписывание каждой точки',
+              leftLabel: 'Механическое перечисление (снижает балл)',
+              leftRule: 'Если выписать каждую точку с оси X подряд, текст превратится в унылый список без анализа.',
+              leftExampleEn: 'In 2015 it was 10%, in 2016 it was 12%, in 2017 it was 14%, in 2018 it was 16%.',
+              leftExampleRu: 'В 2015 было 10%, в 2016 было 12%, в 2017 было 14%, в 2018 было 16%.',
+              rightLabel: 'Группировка и ключевые точки (высокий балл)',
+              rightRule: 'Назови старт, характер движения и финиш (плюс пик или резкий слом, если он есть).',
+              rightExampleEn: 'Between 2015 and 2018, the figure rose steadily from 10% to 16%.',
+              rightExampleRu: 'С 2015 по 2018 год показатель равномерно вырос с 10% до 16%.',
+              takeaway: 'Бери 4 типа точек: старт, главный перелом или пик, заметное сравнение и финиш.',
+            },
+          ],
+        },
+        {
+          type: 'traps',
+          title: '5 частых ошибок в структуре и выборе времени',
+          intro:
+            'На этих мелочах студенты теряют баллы ещё до того, как проверяющий дочитает до середины работы.',
+          items: [
+            {
+              wrong: 'In conclusion, online sales grew a lot and this is very convenient for people.',
+              right: 'Заканчивай текст на Body 2, а общий вывод пиши вторым абзацем (Overview) без личного мнения.',
+              why: 'В Task 1 отдельный Conclusion дублирует Overview, а любые личные оценки («very convenient», «in my opinion») прямо запрещены форматом.',
+              checkTip: 'Посчитай абзацы перед сдачей: их должно быть 4 (Intro, Overview, Body 1, Body 2).',
+            },
+            {
+              wrong: 'The line graph illustrated how milk consumption changed between 2000 and 2015.',
+              right: 'The line graph illustrates how milk consumption changed between 2000 and 2015.',
+              why: 'График существует прямо сейчас на листе перед экзаменатором, поэтому глагол illustrates всегда стоит в Present Simple.',
+              checkTip: 'Проверь самый первый глагол работы: он обязан быть в настоящем времени (shows, compares, illustrates).',
+            },
+            {
+              wrong: 'In 2010, sales increase from 20% to 45% and then fall to 30%.',
+              right: 'In 2010, sales increased from 20% to 45% and then fell to 30%.',
+              why: 'Студенты часто начинают в Past Simple, а к третьему предложению незаметно соскальзывают в Present Simple.',
+              checkTip: 'Пробегись глазами по всем глаголам в Body 1 и Body 2: если годы прошлые, все глаголы должны быть в Past.',
+            },
+            {
+              wrong: 'By 2040, the population in cities will reach 80% for sure.',
+              right: 'By 2040, the proportion of city residents is projected to reach around 80%.',
+              why: 'Будущие данные на графике это всегда прогноз, а не гарантированный факт. Избегай категоричного тона.',
+              checkTip: 'Для любых дат в будущем держи под рукой связки is expected to, is projected to, is forecast to.',
+            },
+            {
+              wrong: 'Написать 130 слов, потому что «всё основное я уже сказал».',
+              right: 'Нацеливайся на 170-190 слов (минимум строго 150 слов).',
+              why: 'Если в тексте меньше 150 слов, снимают штраф по критерию Task Achievement, даже если английский безупречный.',
+              checkTip: 'Если слов не хватает, добавь 2-3 сравнения между категориями (разницу в процентах или во сколько раз больше).',
+            },
+          ],
         },
       ],
-      compare: {
-        title: 'Что брать в Overview, а что в Body',
-        left: {
-          label: 'Overview (как трейлер фильма)',
-          example: 'Только главная тенденция, лидер и аутсайдер. Без конкретных цифр и без личного мнения.',
-        },
-        right: {
-          label: 'Body 1 и Body 2 (разбор деталей)',
-          example: 'Начальные значения, заметные переломы, пики и итоговые цифры. Не перечисляй каждую мелкую точку.',
-        },
-      },
-      trap: {
-        wrong: 'В конце работы я добавил отдельный абзац Conclusion.',
-        right: 'Закончил работу на Body 2, а главный итог дал во втором абзаце Overview.',
-        why: 'В Task 1 отдельный Conclusion просто дублирует Overview и тратит драгоценные минуты. Рекомендуемый объём спокойно закрывается 4 абзацами.',
-      },
-    },
-    brief: {
-      bullets: [
-        {
-          formula: 'Intro - Overview - Body 1 - Body 2',
-          note: '4 абзаца, 170-190 слов (минимум 150), без Conclusion',
-        },
-        {
-          formula: 'Line, Bar, Pie, Table, Mixed, Process, Maps',
-          note: '7 типов заданий - у каждого своя цель описания',
-        },
-        {
-          formula: 'Past Simple, Present Simple, is expected to, Passive',
-          note: 'Прошлые годы, типичный день, прогноз, процесс',
-        },
-        {
-          formula: 'Отбор данных для Body',
-          note: 'Начало, заметные изменения, пики и конец - не каждая точка',
-        },
-      ],
-      watchOut:
-        'Не пиши отдельный Conclusion и не перечисляй подряд каждую цифру с оси.',
     },
     keyTakeaway:
-      'Сначала определи тип графика и время, затем распредели данные по 4 абзацам: в Overview только главные тренды, в Body - старт, переломы, пики и итог.',
+      'Сначала определи тип графика и время, затем распредели данные по 4 абзацам: в Overview только главные тренды без цифр, в Body старт, переломы, пики и итог.',
     exercises: [
       // Stage 1: Recognition & Matching
       {
@@ -321,87 +440,245 @@ export const M1_PART1_LESSONS: Lesson[] = [
         explanation:
           'Уверенное переключение между Past Simple и конструкцией прогноза - частая проверка на экзамене.',
       },
+      {
+        id: 'm1-l1-e13',
+        stage: 2,
+        type: 'gap_fill',
+        source: 'sorokina_course',
+        sourceRef: 'Lesson 2, стр. 18-19',
+        prompt: 'Вставь правильную форму глагола для рубежа в прошлом (с предлогом by)',
+        sentenceWithGap: 'In 2000, 20% of households owned a car. By 2010, the figure ___ to 45%.',
+        inputMode: 'choice',
+        options: ['had risen', 'has risen', 'rises', 'will rise'],
+        acceptedAnswers: ['had risen'],
+        explanation:
+          'Предлог «by + год в прошлом» (By 2010) показывает результат к определённому моменту и отлично сочетается с Past Perfect (had risen).',
+      },
     ],
   },
   {
     id: 'm1-l2-introduction',
     moduleId: 'module-1-task1',
     order: 2,
+    stageGroup: {
+      number: 1,
+      title: 'Каркас и первые два абзаца',
+      description:
+        'Учимся читать график, выбирать верное время и писать уверенные Introduction и Overview.',
+    },
     title: 'Вступление (Introduction)',
-    subtitle: '7 начал и формулы перефраза',
+    subtitle: 'Как перефразировать тему, единицы и период',
     estimatedMinutes: 10,
     source: 'tutor_pdf',
     sourcePages: 'стр. 3',
     theory: {
       summary:
-        'Вступление (Introduction) работает как вывеска на входе: экзаменатор должен сразу понять, о чём идёт речь, в каких единицах всё измеряется и за какой период. Главная задача здесь не изобретать новый смысл, а пересказать условие задания своими словами в одном аккуратном предложении. Вводный глагол всегда стоит в Present Simple, даже если сам график про прошлый век.',
-      items: [
+        'Вступление работает как табличка на входе в отчёт: экзаменатор за 5 секунд понимает, какой график перед ним, что именно измерено, где и за какие годы. Нельзя копировать условие слово в слово, но и изобретать новые факты не нужно: достаточно пересказать тему по чёткой 5-шаговой формуле.',
+      blocks: [
         {
-          phrase: 'illustrates / compares / shows the proportion of / provides information about',
-          meaning: 'Академические глаголы для старта: illustrates для линий и процессов, compares для столбцов, shows the proportion of для круговых диаграмм, provides information about для таблиц.',
-          exampleEn: 'The line graph illustrates changes in the number of birthday posts between 2021 and 2025.',
-          exampleRu: 'Линейный график показывает изменения числа публикаций о днях рождения с 2021 по 2025 год.',
+          type: 'roadmap',
+          stageLabel: 'Этап 1 из 4: Каркас работы',
+          whereInEssay:
+            'Это 1-й абзац твоей работы (обычно 1-2 предложения, 25-35 слов). В нём нет никаких цифр из самого графика.',
+          prevLink:
+            'В Уроке 1 ты научился определять тип графика и время. Теперь используешь тип графика для первого слова предложения.',
+          currentGoal:
+            'Освоить конструктор Introduction: академический глагол + перефраз темы (через синонимы или how) + единицы измерения + перефраз периода.',
+          nextLink:
+            'Сразу после Introduction идёт Overview (Урок 3), где ты назовёшь главные тренды и лидера.',
         },
         {
-          phrase: 'the process by which... / the changes that took place in...',
-          meaning: 'Готовые связки для нестандартных заданий: первая описывает процесс, вторая подходит для карт территории.',
-          exampleEn: 'The maps illustrate the changes that took place in the town centre between 2005 and 2020.',
-          exampleRu: 'Карты показывают изменения, которые произошли в центре города между 2005 и 2020 годами.',
+          type: 'visual',
+          kind: 'intro_formula',
+          title: '5 кирпичиков идеального первого предложения',
+          caption:
+            'Если собирать Introduction по этим 5 частям, ты никогда не забудешь указать страны или период и не застрянешь на старте.',
         },
         {
-          phrase: 'measured in thousands / expressed as percentages',
-          meaning: 'Короткие причастные обороты, чтобы изящно указать единицы измерения, не начиная отдельное скучное предложение.',
-          exampleEn: 'The chart compares car sales, measured in thousands, from 2018 to 2024.',
-          exampleRu: 'Диаграмма сравнивает продажи автомобилей, измеренные в тысячах, с 2018 по 2024 год.',
+          type: 'decision',
+          title: 'Какой глагол выбрать в начале вступления',
+          intro:
+            'В задании почти всегда написано «The chart below shows...». Слово below мы всегда убираем (в твоём ответе графика «ниже» нет), а глагол shows заменяем под тип картинки.',
+          cases: [
+            {
+              condition: 'Линейный график (Line graph) или динамика',
+              choice: 'illustrates / depicts / shows changes in',
+              why: 'Эти глаголы естественно сочетаются со словами changes, trends, fluctuations.',
+              exampleEn: 'The line graph illustrates changes in the number of birthday posts between 2021 and 2025.',
+              exampleRu: 'Линейный график показывает изменения числа постов о днях рождения с 2021 по 2025 год.',
+            },
+            {
+              condition: 'Столбчатая диаграмма (Bar chart)',
+              choice: 'compares ... (in terms of ...)',
+              why: 'Главная задача столбцов - сопоставить категории, поэтому глагол compares звучит точнее всего.',
+              exampleEn: 'The bar chart compares household spending on food in four European countries.',
+              exampleRu: 'Столбчатая диаграмма сравнивает расходы домохозяйств на еду в четырёх странах Европы.',
+            },
+            {
+              condition: 'Круговая диаграмма (Pie chart)',
+              choice: 'shows the proportion of / illustrates the breakdown of',
+              why: 'Круг всегда делит целое (100%) на части, поэтому сразу вводим слово proportion (доля) или breakdown (распределение).',
+              exampleEn: 'The pie charts provide information on the proportion of books sold across five genres.',
+              exampleRu: 'Круговые диаграммы дают информацию о доле книг, проданных в пяти жанрах.',
+            },
+            {
+              condition: 'Таблица (Table) или два разных графика (Mixed)',
+              choice: 'provides information about / presents data on ...; для двух графиков соединяй через while',
+              why: 'Для двух графиков важно показать роль каждого из них в одном сложном предложении.',
+              exampleEn: 'The table details the sources of police funding, while the pie charts illustrate how the budget was spent.',
+              exampleRu: 'Таблица подробно показывает источники финансирования полиции, тогда как круговые диаграммы иллюстрируют, как был потрачен бюджет.',
+            },
+          ],
         },
         {
-          phrase: 'spending on + категория',
-          meaning: 'Универсальный перефраз для «how much money people spent on...». После spending всегда идёт предлог on.',
-          exampleEn: 'The bar chart compares household spending on food in four countries.',
-          exampleRu: 'Столбчатая диаграмма сравнивает расходы домохозяйств на еду в четырёх странах.',
+          type: 'table',
+          title: 'Словарь перефраза для Introduction (из всех учебных материалов)',
+          intro:
+            'Не меняй каждое слово через силу, достаточно перефразировать 3-4 опорных элемента: глагол, показатель, людей/расходы и период.',
+          headers: ['Что написано в условии', 'Как перефразировать', 'Перевод и нюанс'],
+          rows: [
+            [
+              'shows the number of people / items',
+              'illustrates how many people ... / compares the quantity of + вещи',
+              'Конструкция с how (сколько людей) сразу повышает балл за грамматику. Слово quantity используй только для вещей, не для людей.',
+            ],
+            [
+              'how much money people spent on',
+              'household spending on / expenditure on',
+              'После spending и expenditure всегда ставится предлог on (не for!).',
+            ],
+            [
+              'percentage / rate / share',
+              'proportion / portion / ratio / breakdown',
+              'Не повторяй слово percentage дважды в одном предложении.',
+            ],
+            [
+              'from 2019 to 2022',
+              'between 2019 and 2022 / over a four-year period from 2019 to 2022',
+              'Считай годы внимательно: с 2019 по 2022 включительно это 4 года, а с 1970 по 2020 - 50-year period.',
+            ],
+            [
+              'in 2005 and 2008',
+              'in the years 2005 and 2008 / in 2005 and 2008, respectively',
+              'Слово respectively («соответственно») удобно, если в задании два отдельных года.',
+            ],
+            [
+              'Единицы измерения (%, млн, $)',
+              'measured in thousands / expressed as percentages / The data is provided in millions of dollars.',
+              'Единицы можно вшить причастным оборотом в 1-е предложение или вынести коротким 2-м предложением.',
+            ],
+          ],
+        },
+        {
+          type: 'compare_grid',
+          title: 'Тонкие отличия во вступлении',
+          pairs: [
+            {
+              heading: 'the number of vs the amount of',
+              leftLabel: 'the number of + исчисляемые (мн. ч.)',
+              leftRule: 'Всё, что можно посчитать поштучно: люди, посты, машины, туристы, билеты.',
+              leftExampleEn: 'The graph shows the number of international tourists visiting eight countries.',
+              leftExampleRu: 'График показывает число иностранных туристов, посетивших восемь стран.',
+              rightLabel: 'the amount of + неисчисляемые (ед. ч.)',
+              rightRule: 'Деньги, вода, энергия, молоко, время, мусор, трафик.',
+              rightExampleEn: 'The chart illustrates the amount of money spent on streaming services.',
+              rightExampleRu: 'Диаграмма показывает объём денег, потраченных на стриминговые сервисы.',
+              takeaway: 'Проверь слово на штучность: «три туриста» сказать можно (number of), а «три электричества» нельзя (amount of).',
+            },
+            {
+              heading: 'Перефраз через существительное vs через «how»',
+              leftLabel: 'Через существительное (классика)',
+              leftRule: 'Компактно и строго: illustrates changes in + существительное.',
+              leftExampleEn: 'The graph illustrates changes in car production in three countries.',
+              leftExampleRu: 'График показывает изменения в производстве автомобилей в трёх странах.',
+              rightLabel: 'Через конструкцию с how (живее)',
+              rightRule: 'Отлично спасает, когда трудно подобрать синоним к существительному.',
+              rightExampleEn: 'The graph illustrates how car production changed in three countries.',
+              rightExampleRu: 'График показывает, как менялось производство автомобилей в трёх странах.',
+              takeaway: 'Конструкция с how (how much / how many / how ... changed) работает почти для любого задания.',
+            },
+          ],
+        },
+        {
+          type: 'annotated_example',
+          title: 'Разбор живого Introduction (на примере графика из Graphs.pdf)',
+          intro:
+            'Посмотри, как из сухого условия «The line graph below shows the percentage of the population living in cities in four countries from 1970 to 2020, with predictions for 2030 and 2040» получается сильное вступление.',
+          segments: [
+            {
+              en: 'The line graph depicts',
+              tag: 'Тип графика + глагол',
+              note: 'Убрали слово below и заменили shows на академический глагол depicts в Present Simple.',
+              color: 'blue',
+            },
+            {
+              en: 'the changes in the proportion of people residing in cities',
+              tag: 'Перефраз показателя',
+              note: 'Заменили percentage на proportion, а living in cities на более академичное residing in cities.',
+              color: 'emerald',
+            },
+            {
+              en: 'of the Philippines, Malaysia, Thailand, and Indonesia',
+              tag: 'Список стран',
+              note: 'Названия стран перефразировать нельзя, их перечисляем точно.',
+              color: 'indigo',
+            },
+            {
+              en: 'in the 50-year period from 1970 to 2020.',
+              tag: 'Перефраз периода',
+              note: 'Добавили точную длительность (50-year period), что сразу показывает внимательность к деталям.',
+              color: 'amber',
+            },
+            {
+              en: 'The predictions for 2030 and 2040 are also provided.',
+              tag: 'Упоминание прогноза',
+              note: 'Короткое второе предложение аккуратно предупреждает экзаменатора, что дальше будут будущие годы.',
+              color: 'rose',
+            },
+          ],
+          fullRu:
+            'Линейный график отображает изменения доли людей, проживающих в городах Филиппин, Малайзии, Таиланда и Индонезии за 50-летний период с 1970 по 2020 год. Также приведены прогнозы на 2030 и 2040 годы.',
+        },
+        {
+          type: 'traps',
+          title: '5 частых ошибок в Introduction',
+          items: [
+            {
+              wrong: 'The chart below shows how much money families spent on food.',
+              right: 'The bar chart compares household expenditure on food.',
+              why: 'Слово below скопировано из задания (на твоём бланке графика ниже нет), а вся фраза списана дословно.',
+              checkTip: 'Никогда не пиши слово below во вступлении.',
+            },
+            {
+              wrong: 'The bar chart tells us about / speaks about car sales in Europe.',
+              right: 'The bar chart compares car sales in Europe.',
+              why: 'Глаголы tell, say, speak about, talk about относятся к разговорной речи и не подходят для академического письма.',
+              checkTip: 'Используй только проверенную пятёрку: illustrates, compares, shows, depicts, provides information on.',
+            },
+            {
+              wrong: 'The graph shows the amount of students who attended lectures.',
+              right: 'The graph shows the number of students who attended lectures.',
+              why: 'Студентов можно посчитать поштучно, поэтому с ними работает только number of, а не amount of.',
+              checkTip: 'Видишь окончание -s у существительного (students, posts, cars) - ставь number of.',
+            },
+            {
+              wrong: 'The chart compares household spending for housing and transport.',
+              right: 'The chart compares household spending on housing and transport.',
+              why: 'Русское «траты на что-то» часто тянет за собой неверный предлог for. В английском всегда spend money ON / spending ON.',
+              checkTip: 'Связка на всю жизнь: spending ON, expenditure ON.',
+            },
+            {
+              wrong: 'The bar chart illustrates car sales in four countries. (без периода и единиц)',
+              right: 'The bar chart compares car sales, measured in thousands, in four countries from 2018 to 2024.',
+              why: 'Если пропустить период или единицы измерения во вступлении, читателю не хватает контекста, а задание раскрыто не полностью.',
+              checkTip: 'Проверь 5 частей Introduction: тип графика, глагол, что измерено, где и за какой период.',
+            },
+          ],
         },
       ],
-      compare: {
-        title: 'Один график против двух (Mixed charts)',
-        left: {
-          label: 'Один график',
-          example: 'The table provides information about student choices, expressed as percentages.',
-        },
-        right: {
-          label: 'Два графика (соединяем через while)',
-          example: 'The line graph illustrates changes in posts, while the pie chart shows the distribution by category.',
-        },
-      },
-      trap: {
-        wrong: 'The bar chart tells us about how much money families spent on food.',
-        right: 'The bar chart compares household spending on food.',
-        why: 'Глаголы tell, say и speak about звучат разговорно и для графиков не подходят. А дословное копирование условия снижает балл за словарный запас.',
-      },
-    },
-    brief: {
-      bullets: [
-        {
-          formula: 'illustrates, compares, shows the proportion of, provides information about',
-          note: 'Line graph, Bar chart, Pie chart, Table',
-        },
-        {
-          formula: 'process by which…, changes that took place in…, …, while the pie chart shows…',
-          note: 'Process, Maps, Mixed charts',
-        },
-        {
-          formula: 'the number of people, the amount of money, spending on food',
-          note: 'Исчисляемое, неисчисляемое, расходы',
-        },
-        {
-          formula: 'measured in thousands, expressed as percentages, between 2021 and 2025',
-          note: 'Единицы измерения и период во вступлении',
-        },
-      ],
-      watchOut:
-        'Не используй разговорные глаголы (tells, says, speaks about) и не копируй формулировку задания слово в слово.',
     },
     keyTakeaway:
-      'Хороший Introduction = тип графика + точный академический глагол + перефраз темы + единицы измерения + период.',
+      'Сильный Introduction = тип графика (без below) + академический глагол в Present Simple + перефраз темы + единицы измерения + период.',
     exercises: [
       // Stage 1
       {
@@ -649,85 +926,197 @@ export const M1_PART1_LESSONS: Lesson[] = [
     id: 'm1-l3-overview',
     moduleId: 'module-1-task1',
     order: 3,
+    stageGroup: {
+      number: 1,
+      title: 'Каркас и первые два абзаца',
+      description:
+        'Учимся читать график, выбирать верное время и писать уверенные Introduction и Overview.',
+    },
     title: 'Общий обзор (Overview)',
-    subtitle: 'Все 16 шаблонов главных особенностей',
+    subtitle: 'Как увидеть главное и написать 2 сильных предложения без цифр',
     estimatedMinutes: 10,
     source: 'tutor_pdf',
     sourcePages: 'стр. 4',
     theory: {
       summary:
-        'Представь, что ты отошёл от графика на три метра и прищурился: мелкие цифры уже не видны, зато сразу бросаются в глаза общие линии. Кто выше всех, кто ниже всех, линии идут в одну сторону или в разные? Именно это и есть Overview. Начинай его со слова Overall, уложись в 2 предложения и не объясняй причины событий, которых нет в условии.',
-      items: [
+        'Overview - самый дорогой абзац в Task 1: без чёткого общего обзора невозможно получить высокий балл за Task Achievement, даже если остальные абзацы идеальны. Представь, что ты отошёл от графика на три метра: мелкие цифры расплылись, но ты сразу видишь, кто впереди, кто вырос, а кто упал.',
+      blocks: [
         {
-          phrase: 'showed an upward trend / declined / fluctuated / remained relatively stable',
-          meaning: 'Четыре базовых сценария движения линии: росла, падала, колебалась вверх-вниз или держалась почти ровно.',
-          exampleEn: 'Overall, oil prices fluctuated throughout the period, while gas prices remained relatively stable.',
-          exampleRu: 'В целом цены на нефть колебались на протяжении всего периода, тогда как цены на газ оставались относительно стабильными.',
+          type: 'roadmap',
+          stageLabel: 'Этап 1 из 4: Каркас работы',
+          whereInEssay:
+            'Это 2-й абзац работы сразу после Introduction (обычно 2 предложения, 35-45 слов). Всегда начинается со слова Overall, или In general,.',
+          prevLink:
+            'В Уроке 2 ты представил тему и период в Introduction. Теперь экзаменатор ждёт главный вывод по картинке целиком.',
+          currentGoal:
+            'Научиться отсекать лишние цифры, выделять 2-3 самые крупные особенности для любого типа графика (динамика, статика, процесс, карты) и соединять их в плавный абзац.',
+          nextLink:
+            'С Урока 4 мы переходим к телу работы (Body 1 и Body 2), где уже понадобятся точные цифры, доли и слово figure.',
         },
         {
-          phrase: 'followed a similar pattern / followed opposite patterns',
-          meaning: 'Очень удобная фраза, когда на графике несколько линий: если они ведут себя похоже, пишем similar, если расходятся в разные стороны, пишем opposite.',
-          exampleEn: 'Overall, the two categories followed opposite patterns between 2010 and 2020.',
-          exampleRu: 'В целом две категории демонстрировали противоположные тенденции с 2010 по 2020 год.',
+          type: 'visual',
+          kind: 'overview_filter',
+          title: 'Фильтр: что пускать в Overview, а что оставить для Body',
+          caption:
+            'Если поймал себя на том, что пишешь в Overview конкретный процент (42% или 18 million), остановись и перенеси это число в Body.',
         },
         {
-          phrase: 'increased considerably despite a slight decline',
-          meaning: 'Позволяет описать общий рост, честно упомянув кратковременную «ямку» в одном из годов.',
-          exampleEn: 'Overall, the number of birthday posts increased considerably despite a slight decline in 2023.',
-          exampleRu: 'В целом число постов о днях рождения значительно выросло, несмотря на небольшое снижение в 2023 году.',
+          type: 'decision',
+          title: 'Какие вопросы задать графику, чтобы сразу найти идеи для Overview',
+          intro:
+            'Выбор идей зависит от того, есть ли на графике движение во времени.',
+          cases: [
+            {
+              condition: 'Динамический график (есть годы: 1990-2020)',
+              choice: 'Ищи направление (рост/падение/колебания), лидера и исключение из общего тренда',
+              why: 'Экзаменатору важно увидеть, куда сдвинулась вся система от старта к финишу.',
+              exampleEn: 'Overall, the share of city residents increased in all four countries, with Malaysia expected to remain the highest by 2040.',
+              exampleRu: 'В целом доля горожан выросла во всех четырёх странах, причём ожидается, что Малайзия сохранит лидерство к 2040 году.',
+            },
+            {
+              condition: 'Статичный график (один год или без лет)',
+              choice: 'Ищи самого крупного лидера, самого маленького аутсайдера и самую резкую разницу между группами',
+              why: 'Здесь нет движения во времени, поэтому главная новость - это разрыв между категориями.',
+              exampleEn: 'Overall, younger age groups visit the cinema far more frequently than older people, while drama is by far the most popular genre.',
+              exampleRu: 'В целом более молодые возрастные группы ходят в кино гораздо чаще пожилых, а драма является с большим отрывом самым популярным жанром.',
+            },
+            {
+              condition: 'Два графика сразу (Mixed charts)',
+              choice: 'Отдай 1-е предложение главному тренду первого графика, а 2-е предложение - лидеру второго',
+              why: 'Если проигнорировать один из двух графиков в Overview, критерий Task Achievement сразу упадёт.',
+              exampleEn: 'Overall, birthday posts rose considerably despite a dip in 2023. Meanwhile, fitness was by far the largest content category.',
+              exampleRu: 'В целом число постов о днях рождения заметно выросло несмотря на спад в 2023 году. Тем временем фитнес был с большим отрывом крупнейшей категорией контента.',
+            },
+            {
+              condition: 'Процесс, цикл или карты',
+              choice: 'Для процесса назови число этапов + старт и финиш; для карт - общий характер перемен',
+              why: 'В процессах и картах нет процентов, поэтому главным итогом становится масштаб перестройки или структура цикла.',
+              exampleEn: 'Overall, recycling plastic bottles is a cyclical process consisting of three main stages, starting with collection and ending with new raw material.',
+              exampleRu: 'В целом переработка пластиковых бутылок представляет собой циклический процесс из трёх основных этапов, начинающийся со сбора и заканчивающийся получением нового сырья.',
+            },
+          ],
         },
         {
-          phrase: 'by far the largest / together accounted for the majority of',
-          meaning: 'Для круговых и столбчатых диаграмм: выделяем явного лидера с большим отрывом или объединяем две крупные доли в «большинство».',
-          exampleEn: 'Fitness was by far the largest category, while pets and food together accounted for nearly half of all posts.',
-          exampleRu: 'Фитнес был с заметным отрывом крупнейшей категорией, тогда как животные и еда вместе составляли почти половину всех постов.',
+          type: 'table',
+          title: 'Все ключевые шаблоны Overview с переводом',
+          headers: ['Английский шаблон', 'Перевод', 'Когда брать'],
+          rows: [
+            [
+              'showed an upward / downward trend',
+              'показал тенденцию к росту / падению',
+              'Когда линия в целом шла вверх или вниз.',
+            ],
+            [
+              'fluctuated throughout the period',
+              'колебался на протяжении всего периода',
+              'Когда линия то поднималась, то падала без единого направления.',
+            ],
+            [
+              'remained relatively stable / unchanged',
+              'оставался относительно стабильным',
+              'Когда показатель почти не двигался.',
+            ],
+            [
+              'increased considerably despite a slight decline in ...',
+              'значительно вырос, несмотря на небольшое снижение в...',
+              'Когда был общий рост, но в одном году случилась временная «ямка».',
+            ],
+            [
+              'followed a similar pattern / opposite patterns',
+              'вели себя схожим / противоположным образом',
+              'Когда нужно обобщить сразу 2-4 линии одной фразой.',
+            ],
+            [
+              'was by far the largest / most popular',
+              'был с большим отрывом крупнейшим / самым популярным',
+              'Когда лидер заметно обгоняет всех остальных.',
+            ],
+            [
+              'together accounted for the majority of',
+              'вместе составляли большинство',
+              'Когда 2 крупные доли в круговой диаграмме дают больше 50-60%.',
+            ],
+            [
+              'underwent considerable changes',
+              'претерпел значительные изменения',
+              'Универсальный старт для Overview по картам.',
+            ],
+          ],
+        },
+        {
+          type: 'annotated_example',
+          title: 'Разбор живого Overview (таблица International Tourist Arrivals из Graphs.pdf)',
+          intro:
+            'В таблице 8 стран за 2009-2010 годы. Вместо того чтобы перечислять все 8 стран, автор сгруппировал их по поведению в 3 коротких штриха.',
+          segments: [
+            {
+              en: 'Overall,',
+              tag: 'Сигнал для экзаменатора',
+              note: 'Слово Overall сразу маркирует, где начинается Overview. Проверяющий находит его глазами за долю секунды.',
+              color: 'blue',
+            },
+            {
+              en: 'the only geographical entity that experienced a downward trend was Hong Kong.',
+              tag: 'Главное исключение',
+              note: 'Из 8 направлений упал только Гонконг. Назвать единственное исключение в самом начале - очень сильный аналитический ход.',
+              color: 'rose',
+            },
+            {
+              en: 'On the contrary, the numbers for Turkey, China, and Germany increased enormously, while the United States, Spain, and the UK experienced slight growth.',
+              tag: 'Группировка остальных по силе роста',
+              note: 'Вместо 6 отдельных фактов автор разделил страны на две понятные группы: сильный рост против слабого роста.',
+              color: 'emerald',
+            },
+            {
+              en: 'Moreover, the figures for France remained the same.',
+              tag: 'Стабильный лидер',
+              note: 'Отдельно выделили Францию, потому что только её показатель вообще не изменился (при этом без точных 76 млн).',
+              color: 'indigo',
+            },
+          ],
+          fullRu:
+            'В целом единственным направлением, показавшим спад, оказался Гонконг. Напротив, показатели Турции, Китая и Германии выросли очень сильно, тогда как в США, Испании и Великобритании наблюдался небольшой рост. Кроме того, показатели Франции остались без изменений.',
+        },
+        {
+          type: 'traps',
+          title: '5 частых ошибок в Overview',
+          items: [
+            {
+              wrong: 'Overall, online sales rose from 20 billion to 68 billion in 2023.',
+              right: 'Overall, online sales showed a clear upward trend throughout the period.',
+              why: 'Точные числа и проценты превращают Overview в Body. Обзор должен показывать общую картину без цифр.',
+              checkTip: 'Пробеги глазами по Overview: в нём не должно быть знаков %, $, млн и конкретных значений с оси Y.',
+            },
+            {
+              wrong: 'Overall, fitness became popular because people care more about health nowadays.',
+              right: 'Overall, fitness was by far the most popular category.',
+              why: 'На графике нет информации о том, почему люди выбрали фитнес. Додумывать причины в Task 1 нельзя.',
+              checkTip: 'Если в твоём предложении появилось слово because про причины из жизни, срочно вычёркивай эту часть.',
+            },
+            {
+              wrong: 'Начать второй абзац сразу с факта без слова Overall / In general.',
+              right: 'Всегда ставь чёткий маркер в начале: Overall, ... (или In general, ...).',
+              why: 'Без вводного маркера проверяющий может решить, что ты сразу начал Body 1 и вообще забыл про Overview.',
+              checkTip: 'Слово Overall с запятой после него - самая надёжная привычка в Task 1.',
+            },
+            {
+              wrong: 'В Mixed charts описать в Overview только линейный график, а круговую диаграмму оставить на потом.',
+              right: 'Упомянуть главную особенность каждого из двух графиков в Overview.',
+              why: 'Overview обязан охватывать всю визуальную информацию задания целиком.',
+              checkTip: 'Если графиков два, в Overview должно быть два смысловых акцента (по одному на каждый график).',
+            },
+            {
+              wrong: 'Написать слишком общий Overview: «Overall, the numbers changed during the period.»',
+              right: 'Указать конкретное направление и лидера: кто вырос, кто упал и кто лидировал.',
+              why: 'Фраза «цифры изменились» подходит к любому графику на свете и не несёт полезной информации.',
+              checkTip: 'Спроси себя: если закрыть график, поймёт ли читатель из моего Overview, кто вырос и кто победил?',
+            },
+          ],
         },
       ],
-      compare: {
-        title: 'Overview для процессов и карт',
-        left: {
-          label: 'Процесс или цикл',
-          example: 'Overall, the process begins with... and ends with... (или: Overall, it is a cyclical process.)',
-        },
-        right: {
-          label: 'Карты территории',
-          example: 'Overall, the area underwent considerable changes (территория претерпела значительные изменения).',
-        },
-      },
-      trap: {
-        wrong: 'Overall, online sales rose to 68 billion because people became busier.',
-        right: 'Overall, online sales showed a clear upward trend throughout the period.',
-        why: 'Здесь сразу две классические ошибки: точная цифра (68 billion) в Overview и выдуманная причина (because people became busier), которой нет на графике.',
-      },
-    },
-    brief: {
-      bullets: [
-        {
-          formula: 'showed an upward trend, declined, fluctuated, remained relatively stable',
-          note: 'Рост, падение, колебания, стабильность',
-        },
-        {
-          formula: 'increased despite a slight decline, reached its highest point',
-          note: 'Рост с кратким спадом, максимум',
-        },
-        {
-          formula: 'followed a similar / opposite pattern, had similar figures',
-          note: 'Сходство или противоположность линий',
-        },
-        {
-          formula: 'by far the largest, together accounted for the majority of',
-          note: 'Явный лидер и суммарное большинство',
-        },
-        {
-          formula: 'begins with… ends with…, cyclical process, underwent considerable changes',
-          note: 'Overview для процессов, циклов и карт',
-        },
-      ],
-      watchOut:
-        'Начинай с Overall. Никаких подробных цифр (42%) и никаких объяснений причин, которых нет на графике.',
     },
     keyTakeaway:
-      'Overview - самый важный абзац Task 1: 2 предложения, которые показывают общую картину, лидера и главный тренд без цифр.',
+      'Overview - главный абзац Task 1: начинай с Overall, выдели 2-3 главные особенности (тренд, лидер, исключение) и не добавляй ни цифр, ни выдуманных причин.',
     exercises: [
       // Stage 1
       {
