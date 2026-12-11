@@ -5,6 +5,7 @@ import type {
   MatchingExercise,
   MultipleChoiceExercise,
 } from '../types/curriculum';
+import type { SavedPhrase, WritingEntry } from './storage';
 
 /**
  * Normalizes English text for forgiving comparison:
@@ -125,5 +126,43 @@ export function formatOpenWriteForChat(params: {
     ``,
     `Эталон из памятки:`,
     params.modelAnswer,
+  ].join('\n');
+}
+
+export function formatWritingHistoryForChat(entries: WritingEntry[]): string {
+  if (entries.length === 0) return '';
+  const blocks = entries.map((e, idx) => {
+    const date = e.savedAt.slice(0, 10);
+    return [
+      `--- Ответ ${idx + 1} (${e.lessonTitle}, ${date}) ---`,
+      `Задание: ${e.prompt}`,
+      `Условие: ${e.taskInstruction}`,
+      `Мой текст:`,
+      e.userText,
+      `Эталон:`,
+      e.modelAnswer,
+    ].join('\n');
+  });
+
+  return [
+    `Проверь, пожалуйста, мои письменные ответы из тренажёра по 4 критериям Writing Task 1 (Task Achievement, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy).`,
+    `Объясни каждую ошибку: почему нужна другая конструкция, слово или время, и покажи улучшенный вариант.`,
+    ``,
+    ...blocks,
+  ].join('\n');
+}
+
+export function formatSavedPhrasesForChat(phrases: SavedPhrase[]): string {
+  if (phrases.length === 0) return '';
+  const lines = phrases.map((p, idx) => {
+    const note = p.note ? ` [Заметка: ${p.note}]` : '';
+    return `${idx + 1}. ${p.phrase} — ${p.meaning} (${p.lessonTitle})${note}`;
+  });
+
+  return [
+    `Помоги, пожалуйста, разобраться с этими фразами и конструкциями из моего Банка фраз.`,
+    `Объясни логику (почему именно такие слова, предлоги и время) и дай по 1-2 живых примера для экзамена:`,
+    ``,
+    ...lines,
   ].join('\n');
 }

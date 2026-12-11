@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  Bookmark,
+  BookmarkCheck,
   BookOpen,
   Check,
   Compass,
@@ -77,7 +79,19 @@ function matchesTab(block: TheoryBlock, tab: TabKey): boolean {
   return block.type === 'traps';
 }
 
-export function TheoryView({ theory }: { theory: LessonTheory }) {
+export interface TheoryViewProps {
+  theory: LessonTheory;
+  lessonTitle?: string;
+  savedPhraseKeys?: Set<string>;
+  onTogglePhrase?: (phrase: string, meaning: string, lessonTitle: string) => void;
+}
+
+export function TheoryView({
+  theory,
+  lessonTitle = '',
+  savedPhraseKeys,
+  onTogglePhrase,
+}: TheoryViewProps) {
   const [activeTab, setActiveTab] = useState<TabKey>('all');
 
   const trapCount = useMemo(
@@ -162,7 +176,15 @@ export function TheoryView({ theory }: { theory: LessonTheory }) {
             case 'visual':
               return <VisualCard key={idx} block={block} />;
             case 'table':
-              return <TableCard key={idx} block={block} />;
+              return (
+                <TableCard
+                  key={idx}
+                  block={block}
+                  lessonTitle={lessonTitle}
+                  savedPhraseKeys={savedPhraseKeys}
+                  onTogglePhrase={onTogglePhrase}
+                />
+              );
             case 'compare_grid':
               return <CompareGridCard key={idx} block={block} />;
             case 'annotated_example':
@@ -283,7 +305,17 @@ function VisualCard({ block }: { block: TheoryVisualBlock }) {
   );
 }
 
-function TableCard({ block }: { block: TheoryTableBlock }) {
+function TableCard({
+  block,
+  lessonTitle,
+  savedPhraseKeys,
+  onTogglePhrase,
+}: {
+  block: TheoryTableBlock;
+  lessonTitle: string;
+  savedPhraseKeys?: Set<string>;
+  onTogglePhrase?: (phrase: string, meaning: string, lessonTitle: string) => void;
+}) {
   return (
     <section className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3 tactile-card">
       <div className="space-y-1">
@@ -310,28 +342,73 @@ function TableCard({ block }: { block: TheoryTableBlock }) {
                   {h}
                 </th>
               ))}
+              {onTogglePhrase && (
+                <th
+                  className="py-2 px-1.5 font-bold text-xs border-b border-slate-200 rounded-tr-lg w-8"
+                  aria-label="Сохранить фразу"
+                />
+              )}
             </tr>
           </thead>
           <tbody>
-            {block.rows.map((row, rIdx) => (
-              <tr
-                key={rIdx}
-                className={rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/80'}
-              >
-                {row.map((cell, cIdx) => (
-                  <td
-                    key={cIdx}
-                    className={`py-2 px-2.5 border-b border-slate-100 align-top leading-snug ${
-                      cIdx === 0
-                        ? 'font-semibold text-slate-900'
-                        : 'text-slate-800'
-                    }`}
-                  >
-                    {cell}
-                  </td>
-                ))}
-              </tr>
-            ))}
+            {block.rows.map((row, rIdx) => {
+              const phrase = row[0] ?? '';
+              const meaning = row.slice(1).join(' | ');
+              const isSaved = Boolean(
+                savedPhraseKeys?.has(phrase.trim().toLowerCase()),
+              );
+
+              return (
+                <tr
+                  key={rIdx}
+                  className={rIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/80'}
+                >
+                  {row.map((cell, cIdx) => (
+                    <td
+                      key={cIdx}
+                      className={`py-2 px-2.5 border-b border-slate-100 align-top leading-snug ${
+                        cIdx === 0
+                          ? 'font-semibold text-slate-900'
+                          : 'text-slate-800'
+                      }`}
+                    >
+                      {cell}
+                    </td>
+                  ))}
+                  {onTogglePhrase && (
+                    <td className="py-1.5 px-1 border-b border-slate-100 align-top text-right">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onTogglePhrase(phrase, meaning, lessonTitle)
+                        }
+                        className={`p-1.5 rounded-lg transition-colors ${
+                          isSaved
+                            ? 'text-blue-600 bg-blue-50'
+                            : 'text-slate-400 hover:text-blue-600 hover:bg-slate-100'
+                        }`}
+                        title={
+                          isSaved
+                            ? 'Убрать из банка фраз'
+                            : 'Сохранить в банк фраз'
+                        }
+                        aria-label={
+                          isSaved
+                            ? `Убрать ${phrase} из банка фраз`
+                            : `Сохранить ${phrase} в банк фраз`
+                        }
+                      >
+                        {isSaved ? (
+                          <BookmarkCheck className="w-4 h-4" />
+                        ) : (
+                          <Bookmark className="w-4 h-4" />
+                        )}
+                      </button>
+                    </td>
+                  )}
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

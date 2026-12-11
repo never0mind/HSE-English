@@ -112,8 +112,8 @@ export const M1_PART1_LESSONS: Lesson[] = [
             },
             {
               condition: 'Все годы в прошлом (например, 1995-2020)',
-              choice: 'Основа Past Simple, а с предлогом by (к году) добавляй Past Perfect',
-              why: 'Past Simple описывает факты в конкретный год (in 2000), а Past Perfect (had reached) красиво показывает результат к определённому рубежу (by 2010).',
+              choice: 'Основа Past Simple, а с предлогом by (к году) можно использовать Past Perfect или Past Simple',
+              why: 'Past Simple описывает факты в конкретный год (in 2000) или итог к рубежу (By 2010, the figure rose to 45%), а Past Perfect (had reached) делает акцент на том, что результат был достигнут заранее к определённой дате.',
               exampleEn: 'In 2000, 20% of households owned a car. By 2010, the figure had risen to 45%.',
               exampleRu: 'В 2000 году машина была у 20% семей. К 2010 году показатель вырос до 45%.',
             },
@@ -162,6 +162,40 @@ export const M1_PART1_LESSONS: Lesson[] = [
               takeaway: 'Бери 4 типа точек: старт, главный перелом или пик, заметное сравнение и финиш.',
             },
           ],
+        },
+        {
+          type: 'annotated_example',
+          title: 'Сквозной пример: как 1 график раскладывается на 4 абзаца (Online marketplaces, стр. 2 и 25)',
+          intro:
+            'Этот график будет проходить через весь курс до самого Урока 10. Годов на нём нет (показан типичный день с 08:00 до 23:00), поэтому весь текст, кроме пересказа в начале, идёт в Present Simple.',
+          segments: [
+            {
+              en: 'The line graph illustrates changes in the number of visitors to three online marketplaces during a typical day.',
+              tag: '1. Introduction (без цифр)',
+              note: 'Перефразируем тему и указываем, что речь идёт об обычном дне.',
+              color: 'blue',
+            },
+            {
+              en: 'Overall, all three marketplaces follow a similar pattern, with visitor numbers increasing until 20:00 before declining.',
+              tag: '2. Overview (без цифр)',
+              note: 'Называем общую модель движения и точку перелома (20:00), но не пишем 72,000 или 18,000.',
+              color: 'emerald',
+            },
+            {
+              en: 'Body 1 (08:00-17:00): start at 18k/15k/9k and steady growth.',
+              tag: '3. Body 1 (первая половина дня)',
+              note: 'Группируем спокойный рост с утра до 17:00 для всех трёх площадок сразу.',
+              color: 'indigo',
+            },
+            {
+              en: 'Body 2 (17:00-23:00): evening peak at 20:00 and sharp fall.',
+              tag: '4. Body 2 (пик и спад)',
+              note: 'Выносим вечерний пик в 20:00 и падение к 23:00 во второй абзац основной части.',
+              color: 'amber',
+            },
+          ],
+          fullRu:
+            'Линейный график показывает изменения числа посетителей трёх онлайн-маркетплейсов в течение типичного дня. В целом все три площадки следуют схожей модели: число посетителей растёт до 20:00, прежде чем снизиться. В Body 1 разбираем утренний и дневной рост с 08:00 до 17:00, а в Body 2 описываем вечерний пик в 20:00 и спад к 23:00.',
         },
         {
           type: 'traps',
@@ -454,6 +488,39 @@ export const M1_PART1_LESSONS: Lesson[] = [
         explanation:
           'Предлог «by + год в прошлом» (By 2010) показывает результат к определённому моменту и отлично сочетается с Past Perfect (had risen).',
       },
+      {
+        id: 'm1-l1-e14',
+        stage: 1,
+        type: 'matching',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 2 и 25',
+        prompt: 'Соедини абзац сквозного примера (Online marketplaces) с его содержанием',
+        explanation:
+          'Чёткое разделение на 4 абзаца позволяет не смешивать обзор без цифр и детали дня.',
+        pairs: [
+          { id: 'i', left: 'Introduction', right: 'Перефраз темы без цифр (типичный день)' },
+          { id: 'o', left: 'Overview', right: 'Общий рост до 20:00 и спад без цифр' },
+          { id: 'b1', left: 'Body 1', right: 'Спокойный утренний и дневной рост (08:00-17:00)' },
+          { id: 'b2', left: 'Body 2', right: 'Вечерний пик в 20:00 и спад к 23:00' },
+        ],
+      },
+      {
+        id: 'm1-l1-e15',
+        stage: 2,
+        type: 'multiple_choice',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 1 и 16',
+        prompt: 'Какая пара предложений с предлогом by (к 2010 году) ОБА грамматически верны?',
+        options: [
+          { id: 'a', text: 'By 2010, the figure rose to 45% / By 2010, the figure had risen to 45%.' },
+          { id: 'b', text: 'By 2010, the figure rises to 45% / By 2010, the figure has risen to 45%.' },
+          { id: 'c', text: 'By 2010, the figure will rise to 45% / By 2010, the figure is rising to 45%.' },
+          { id: 'd', text: 'By 2010, the figure was rise to 45% / By 2010, the figure rising to 45%.' },
+        ],
+        correctOptionId: 'a',
+        explanation:
+          'С предлогом by в прошлом работают и Past Simple (rose), и Past Perfect (had risen). Оба варианта грамотны.',
+      },
     ],
   },
   {
@@ -527,6 +594,13 @@ export const M1_PART1_LESSONS: Lesson[] = [
               why: 'Для двух графиков важно показать роль каждого из них в одном сложном предложении.',
               exampleEn: 'The table details the sources of police funding, while the pie charts illustrate how the budget was spent.',
               exampleRu: 'Таблица подробно показывает источники финансирования полиции, тогда как круговые диаграммы иллюстрируют, как был потрачен бюджет.',
+            },
+            {
+              condition: 'Процесс (Process) или карты изменений (Maps)',
+              choice: 'Process: illustrates the process by which...; Maps: illustrate the changes that took place in...',
+              why: 'В Process конструкция by which («посредством которого») аккуратно вводит сам процесс, а в Maps глагол took place стоит в Past Simple, потому что изменения на карте уже произошли.',
+              exampleEn: 'The diagram illustrates the process by which plastic bottles are recycled. / The maps illustrate the changes that took place in the town centre between 2000 and 2020.',
+              exampleRu: 'Схема показывает процесс, посредством которого перерабатываются пластиковые бутылки. / Карты показывают изменения, которые произошли в центре города с 2000 по 2020 год.',
             },
           ],
         },
@@ -920,6 +994,94 @@ export const M1_PART1_LESSONS: Lesson[] = [
         explanation:
           'Одно точное предложение-перефраз полностью закрывает Introduction.',
       },
+      {
+        id: 'm1-l2-e13',
+        stage: 2,
+        type: 'gap_fill',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 3',
+        prompt: 'Впиши 2 слова для указания единиц измерения («измеряется в тысячах»)',
+        hint: 'm... i... (причастие + предлог)',
+        sentenceWithGap:
+          'The line graph illustrates changes in the number of posts, ___ thousands, between 2021 and 2025.',
+        inputMode: 'type',
+        placeholder: '2 слова на английском...',
+        acceptedAnswers: ['measured in'],
+        explanation:
+          'Конструкция «measured in thousands / millions» аккуратно встраивает единицы измерения прямо во вступление.',
+      },
+      {
+        id: 'm1-l2-e14',
+        stage: 2,
+        type: 'gap_fill',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 3',
+        prompt: 'Впиши 2 слова для единиц измерения в процентах («выраженных в процентах»)',
+        hint: 'e... a... (причастие + союз/предлог)',
+        sentenceWithGap:
+          'The table provides information about student preferences, ___ percentages.',
+        inputMode: 'type',
+        placeholder: '2 слова на английском...',
+        acceptedAnswers: ['expressed as'],
+        explanation:
+          'Для процентов в Introduction используется устойчивая связка «expressed as percentages».',
+      },
+      {
+        id: 'm1-l2-e15',
+        stage: 2,
+        type: 'chip_builder',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 3',
+        prompt: 'Собери вступление для схемы производственного процесса',
+        cue: '«Схема показывает процесс, посредством которого перерабатываются пластиковые бутылки.»',
+        chips: [
+          'The diagram illustrates',
+          'the process',
+          'by which',
+          'plastic bottles',
+          'are recycled.',
+          'in which',
+        ],
+        acceptedSentences: [
+          'The diagram illustrates the process by which plastic bottles are recycled.',
+        ],
+        explanation:
+          'Для Process используется связка «the process by which...» (посредством которого) и пассивный залог (are recycled).',
+      },
+      {
+        id: 'm1-l2-e16',
+        stage: 1,
+        type: 'error_spotter',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 3',
+        prompt: 'Найди ошибку во времени и предлоге в описании карт (Maps)',
+        segments: [
+          'The maps illustrate',
+          'the changes that',
+          'take place on',
+          'the town centre between 2000 and 2020.',
+        ],
+        errorIndex: 2,
+        correctedSegment: 'took place in',
+        explanation:
+          'Изменения на картах 2000-2020 уже произошли (took place), а с территорией ставится предлог in (took place in).',
+      },
+      {
+        id: 'm1-l2-e17',
+        stage: 1,
+        type: 'matching',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 3',
+        prompt: 'Соедини английскую связку для Introduction с переводом',
+        explanation:
+          'Эти 4 блока помогают быстро перефразировать условие любого графика без потери точности.',
+        pairs: [
+          { id: 'chg', left: 'changes in the number of', right: 'изменения числа...' },
+          { id: 'spd', left: 'household spending on', right: 'расходы домохозяйств на...' },
+          { id: 'ths', left: 'measured in thousands', right: 'измеренные в тысячах' },
+          { id: 'pct', left: 'expressed as percentages', right: 'выраженные в процентах' },
+        ],
+      },
     ],
   },
   {
@@ -998,13 +1160,25 @@ export const M1_PART1_LESSONS: Lesson[] = [
         },
         {
           type: 'table',
-          title: 'Все ключевые шаблоны Overview с переводом',
+          title: 'Все 16 шаблонов Overview с переводом (стр. 4 памятки)',
+          intro:
+            'Время выбирай по графику: для завершённых лет бери Past Simple (declined, reached), а для типичного дня и процессов всегда Present Simple (begins, is).',
           headers: ['Английский шаблон', 'Перевод', 'Когда брать'],
           rows: [
             [
               'showed an upward / downward trend',
               'показал тенденцию к росту / падению',
               'Когда линия в целом шла вверх или вниз.',
+            ],
+            [
+              'declined / decreased over the period',
+              'снизился / уменьшился за период',
+              'Когда основной тренд направлен вниз.',
+            ],
+            [
+              'increased considerably',
+              'значительно вырос',
+              'Когда рост хорошо заметен на всём отрезке.',
             ],
             [
               'fluctuated throughout the period',
@@ -1022,14 +1196,34 @@ export const M1_PART1_LESSONS: Lesson[] = [
               'Когда был общий рост, но в одном году случилась временная «ямка».',
             ],
             [
+              'reached its highest point in ...',
+              'достиг своей наивысшей точки в...',
+              'Когда пик всего графика приходится на яркий момент (например, 20:00 или 2025).',
+            ],
+            [
               'followed a similar pattern / opposite patterns',
               'вели себя схожим / противоположным образом',
               'Когда нужно обобщить сразу 2-4 линии одной фразой.',
             ],
             [
-              'was by far the largest / most popular',
+              'accounted for the largest proportion',
+              'составлял наибольшую долю',
+              'Для главного лидера на круговой или процентной диаграмме.',
+            ],
+            [
+              'represented the smallest share',
+              'представлял наименьшую долю',
+              'Для самого маленького сектора без указания точного процента.',
+            ],
+            [
+              'was by far the largest / most popular category',
               'был с большим отрывом крупнейшим / самым популярным',
               'Когда лидер заметно обгоняет всех остальных.',
+            ],
+            [
+              'had similar figures',
+              'имели схожие показатели',
+              'Когда две или три категории почти не отличаются по величине.',
             ],
             [
               'together accounted for the majority of',
@@ -1037,8 +1231,18 @@ export const M1_PART1_LESSONS: Lesson[] = [
               'Когда 2 крупные доли в круговой диаграмме дают больше 50-60%.',
             ],
             [
-              'underwent considerable changes',
-              'претерпел значительные изменения',
+              'the process begins with ... and ends with ...',
+              'процесс начинается с... и заканчивается...',
+              'Базовый обзор для линейного производственного процесса (Present Simple).',
+            ],
+            [
+              'it is a cyclical process',
+              'это циклический процесс',
+              'Когда конец схемы возвращается к началу (переработка, круговорот воды).',
+            ],
+            [
+              'the area underwent considerable changes',
+              'территория претерпела значительные изменения',
               'Универсальный старт для Overview по картам.',
             ],
           ],
@@ -1365,6 +1569,93 @@ export const M1_PART1_LESSONS: Lesson[] = [
         ],
         explanation:
           'Краткий и точный Overview без цифр сразу поднимает оценку по критерию Task Achievement.',
+      },
+      {
+        id: 'm1-l3-e14',
+        stage: 2,
+        type: 'gap_fill',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 4',
+        prompt: 'Впиши 1 главное вводное слово, с которого начинается второй абзац (Overview)',
+        hint: 'Слово на O... перед запятой',
+        sentenceWithGap: '___, both marketplaces showed an upward trend until 20:00.',
+        inputMode: 'type',
+        placeholder: '1 слово с заглавной буквы...',
+        acceptedAnswers: ['Overall', 'Overall,'],
+        explanation:
+          'Слово «Overall,» сразу показывает проверяющему, где начинается ваш общий обзор.',
+      },
+      {
+        id: 'm1-l3-e15',
+        stage: 2,
+        type: 'gap_fill',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 4',
+        prompt: 'Впиши 2 слова со значением «противоположные модели поведения»',
+        hint: 'o... p... (прилагательное + существительное во мн. ч.)',
+        sentenceWithGap:
+          'Takeaway coffee rose while home-brewed coffee declined: the two categories followed ___.',
+        inputMode: 'type',
+        placeholder: '2 слова на английском...',
+        acceptedAnswers: ['opposite patterns'],
+        explanation:
+          '«followed opposite patterns» компактно объединяет две линии, движущиеся в разные стороны.',
+      },
+      {
+        id: 'm1-l3-e16',
+        stage: 1,
+        type: 'matching',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 4',
+        prompt: 'Соедини шаблон Overview с его переводом',
+        explanation:
+          'Чередуй эти конструкции в зависимости от типа графика (тренд, равенство, пик или доля).',
+        pairs: [
+          { id: 'dec', left: 'declined over the period', right: 'снизился за период' },
+          { id: 'sim', left: 'had similar figures', right: 'имели схожие показатели' },
+          { id: 'high', left: 'reached its highest point in...', right: 'достиг наивысшей точки в...' },
+          { id: 'prop', left: 'accounted for the largest proportion', right: 'составлял наибольшую долю' },
+        ],
+      },
+      {
+        id: 'm1-l3-e17',
+        stage: 2,
+        type: 'chip_builder',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 4',
+        prompt: 'Собери Overview для линейного процесса переработки',
+        cue: '«В целом процесс начинается со сбора и заканчивается получением нового сырья.»',
+        chips: [
+          'Overall,',
+          'the process',
+          'begins with',
+          'collection',
+          'and ends with',
+          'new raw material.',
+          'began with',
+        ],
+        acceptedSentences: [
+          'Overall, the process begins with collection and ends with new raw material.',
+        ],
+        explanation:
+          'Процессы без привязки к прошлым годам описываются в Present Simple (begins with... and ends with...).',
+      },
+      {
+        id: 'm1-l3-e18',
+        stage: 3,
+        type: 'multiple_choice',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 4 и 25',
+        prompt: 'На графике маркетплейсов показан типичный день (08:00-23:00, года нет). Какой Overview грамматически точен?',
+        options: [
+          { id: 'a', text: 'Overall, all three marketplaces follow a similar pattern, increasing until 20:00.' },
+          { id: 'b', text: 'Overall, all three marketplaces followed a similar pattern, increasing until 20:00.' },
+          { id: 'c', text: 'Overall, all three marketplaces will follow a similar pattern until 20:00.' },
+          { id: 'd', text: 'Overall, all three marketplaces are following a similar pattern in 2025.' },
+        ],
+        correctOptionId: 'a',
+        explanation:
+          'Типичный день без указания года описывается в Present Simple (follow, increases, reaches).',
       },
     ],
   },

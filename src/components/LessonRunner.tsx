@@ -38,6 +38,18 @@ interface Props {
   initialPhase?: 'theory' | 'practice';
   isMistakeMode?: boolean;
   hasNextLesson?: boolean;
+  savedPhraseKeys?: Set<string>;
+  onTogglePhrase?: (phrase: string, meaning: string, lessonTitle: string) => void;
+  onSaveWriting?: (entry: {
+    lessonId: string;
+    lessonTitle: string;
+    exerciseId: string;
+    prompt: string;
+    taskInstruction: string;
+    userText: string;
+    modelAnswer: string;
+    markedForRetry: boolean;
+  }) => void;
   onRecordMistake: (lessonId: string, exerciseId: string) => void;
   onClearMistake: (exerciseId: string) => void;
   onComplete: (accuracy: number) => void;
@@ -144,6 +156,9 @@ export function LessonRunner({
   initialPhase = 'theory',
   isMistakeMode = false,
   hasNextLesson = false,
+  savedPhraseKeys,
+  onTogglePhrase,
+  onSaveWriting,
   onRecordMistake,
   onClearMistake,
   onComplete,
@@ -240,6 +255,18 @@ export function LessonRunner({
           : undefined,
       };
       setCheckResult(result);
+      if (onSaveWriting && openText.trim().length > 0) {
+        onSaveWriting({
+          lessonId: lesson.id,
+          lessonTitle: lesson.title,
+          exerciseId: exercise.id,
+          prompt: exercise.prompt,
+          taskInstruction: exercise.taskInstruction,
+          userText: openText,
+          modelAnswer: exercise.modelAnswer,
+          markedForRetry: openMarkedForRetry,
+        });
+      }
       if (openMarkedForRetry) {
         onRecordMistake(lesson.id, exercise.id);
       } else {
@@ -344,7 +371,12 @@ export function LessonRunner({
             {lesson.title}
           </h1>
 
-          <TheoryView theory={lesson.theory} />
+          <TheoryView
+            theory={lesson.theory}
+            lessonTitle={lesson.title}
+            savedPhraseKeys={savedPhraseKeys}
+            onTogglePhrase={onTogglePhrase}
+          />
         </main>
 
         <footer className="fixed bottom-0 inset-x-0 z-30 bg-paper-glass backdrop-blur-xs border-t border-slate-200">
@@ -710,7 +742,12 @@ export function LessonRunner({
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <TheoryView theory={lesson.theory} />
+            <TheoryView
+            theory={lesson.theory}
+            lessonTitle={lesson.title}
+            savedPhraseKeys={savedPhraseKeys}
+            onTogglePhrase={onTogglePhrase}
+          />
           </div>
         </div>
       )}

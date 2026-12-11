@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Play, X } from 'lucide-react';
 import { ALL_MODULES } from './data';
 import type { Exercise, Lesson } from './types/curriculum';
@@ -6,14 +6,24 @@ import {
   clearMistake,
   completeLesson,
   createEmptyState,
+  deleteWritingEntry,
   loadState,
   recordMistake,
   saveState,
+  saveWritingEntry,
+  toggleSavedPhrase,
+  updateSavedPhraseNote,
 } from './engine/storage';
 import type { TrainerState } from './engine/storage';
+import {
+  loadGistConfig,
+  saveGistConfig,
+  syncWithGitHubGist,
+} from './engine/sync';
 import { ModuleMap } from './components/ModuleMap';
 import { LessonRunner } from './components/LessonRunner';
 import { BackupModal } from './components/BackupModal';
+import { HistoryBankModal } from './components/HistoryBankModal';
 import { TheoryView } from './components/TheoryView';
 
 export function App() {
@@ -25,10 +35,65 @@ export function App() {
   const [theoryOnlyLesson, setTheoryOnlyLesson] = useState<Lesson | null>(null);
   const [isMistakeMode, setIsMistakeMode] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  const lastSyncedUpdatedAtRef = useRef<string | undefined>(state.updatedAt);
 
   useEffect(() => {
     saveState(state);
   }, [state]);
+
+  // Silent background sync on startup if Gist token is configured
+  useEffect(() => {
+    const cfg = loadGistConfig();
+    if (!cfg) return;
+    let cancelled = false;
+    syncWithGitHubGist(stateRef.current, cfg)
+      .then((res) => {
+        if (cancelled) return;
+        saveGistConfig({
+          ...cfg,
+          gistId: res.gistId,
+          lastSyncedAt: res.syncedAt,
+        });
+        lastSyncedUpdatedAtRef.current = res.mergedState.updatedAt;
+        setState(res.mergedState);
+      })
+      .catch(() => {
+        // Offline or network error: ignore silently, local state remains intact
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Debounced background push when state changes
+  useEffect(() => {
+    if (!state.updatedAt || state.updatedAt === lastSyncedUpdatedAtRef.current) {
+      return;
+    }
+    const cfg = loadGistConfig();
+    if (!cfg) return;
+
+    const timer = window.setTimeout(() => {
+      syncWithGitHubGist(stateRef.current, cfg)
+        .then((res) => {
+          saveGistConfig({
+            ...cfg,
+            gistId: res.gistId,
+            lastSyncedAt: res.syncedAt,
+          });
+          lastSyncedUpdatedAtRef.current = res.mergedState.updatedAt;
+        })
+        .catch(() => {
+          // Ignore offline errors silently
+        });
+    }, 4000);
+
+    return () => window.clearTimeout(timer);
+  }, [state.updatedAt]);
 
   const allLessons = useMemo(
     () => ALL_MODULES.flatMap((m) => m.lessons),
@@ -51,12 +116,30 @@ export function App() {
       .filter((e): e is Exercise => Boolean(e));
   }, [state.mistakes, exerciseById]);
 
+  const savedPhraseKeys = useMemo(
+    () =>
+      new Set(
+        state.savedPhrases.map((p) => p.phrase.trim().toLowerCase()),
+      ),
+    [state.savedPhrases],
+  );
+
   const nextLessonAfterActive = useMemo(() => {
     if (!activeLesson || isMistakeMode) return null;
     const idx = allLessons.findIndex((l) => l.id === activeLesson.id);
     if (idx < 0 || idx + 1 >= allLessons.length) return null;
     return allLessons[idx + 1];
   }, [activeLesson, isMistakeMode, allLessons]);
+
+  const handleTogglePhrase = (
+    phrase: string,
+    meaning: string,
+    lessonTitle: string,
+  ) => {
+    setState((prev) =>
+      toggleSavedPhrase(prev, { phrase, meaning, lessonTitle }),
+    );
+  };
 
   const handleStartMistakes = () => {
     if (validMistakeExercises.length === 0) return;
@@ -90,6 +173,11 @@ export function App() {
         initialPhase={initialLessonPhase}
         isMistakeMode={isMistakeMode}
         hasNextLesson={Boolean(nextLessonAfterActive)}
+        savedPhraseKeys={savedPhraseKeys}
+        onTogglePhrase={handleTogglePhrase}
+        onSaveWriting={(entry) => {
+          setState((prev) => saveWritingEntry(prev, entry));
+        }}
         onRecordMistake={(lessonId, exerciseId) => {
           setState((prev) => recordMistake(prev, lessonId, exerciseId));
         }}
@@ -142,7 +230,12 @@ export function App() {
           <h1 className="text-xl font-bold text-slate-900 tracking-tight">
             {theoryOnlyLesson.title}
           </h1>
-          <TheoryView theory={theoryOnlyLesson.theory} />
+          <TheoryView
+            theory={theoryOnlyLesson.theory}
+            lessonTitle={theoryOnlyLesson.title}
+            savedPhraseKeys={savedPhraseKeys}
+            onTogglePhrase={handleTogglePhrase}
+          />
         </main>
 
         <footer className="fixed bottom-0 inset-x-0 z-30 bg-paper-glass backdrop-blur-xs border-t border-slate-200">
@@ -174,6 +267,9 @@ export function App() {
         modules={ALL_MODULES}
         state={state}
         validMistakeCount={validMistakeExercises.length}
+        historyBadgeCount={
+          state.writingHistory.length + state.savedPhrases.length
+        }
         onStartLesson={(lesson) => {
           setIsMistakeMode(false);
           setInitialLessonPhase('theory');
@@ -185,8 +281,42 @@ export function App() {
           window.scrollTo({ top: 0 });
         }}
         onStartMistakes={handleStartMistakes}
+        onOpenHistory={() => setHistoryOpen(true)}
         onOpenBackup={() => setBackupOpen(true)}
       />
+
+      {historyOpen && (
+        <HistoryBankModal
+          writingHistory={state.writingHistory}
+          savedPhrases={state.savedPhrases}
+          onDeleteWriting={(entryId) =>
+            setState((prev) => deleteWritingEntry(prev, entryId))
+          }
+          onAddPhrase={(phrase, meaning, note) =>
+            setState((prev) =>
+              toggleSavedPhrase(prev, {
+                phrase,
+                meaning,
+                lessonTitle: 'Личная заметка',
+                note,
+              }),
+            )
+          }
+          onRemovePhrase={(item) =>
+            setState((prev) =>
+              toggleSavedPhrase(prev, {
+                phrase: item.phrase,
+                meaning: item.meaning,
+                lessonTitle: item.lessonTitle,
+              }),
+            )
+          }
+          onUpdatePhraseNote={(phraseId, note) =>
+            setState((prev) => updateSavedPhraseNote(prev, phraseId, note))
+          }
+          onClose={() => setHistoryOpen(false)}
+        />
+      )}
 
       {backupOpen && (
         <BackupModal

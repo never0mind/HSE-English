@@ -2,6 +2,7 @@ import {
   AlertCircle,
   BookOpen,
   Check,
+  FileText,
   Play,
   SlidersHorizontal,
 } from 'lucide-react';
@@ -13,9 +14,11 @@ interface Props {
   modules: Module[];
   state: TrainerState;
   validMistakeCount: number;
+  historyBadgeCount: number;
   onStartLesson: (lesson: Lesson) => void;
   onOpenTheory: (lesson: Lesson) => void;
   onStartMistakes: () => void;
+  onOpenHistory: () => void;
   onOpenBackup: () => void;
 }
 
@@ -44,9 +47,11 @@ export function ModuleMap({
   modules,
   state,
   validMistakeCount,
+  historyBadgeCount,
   onStartLesson,
   onOpenTheory,
   onStartMistakes,
+  onOpenHistory,
   onOpenBackup,
 }: Props) {
   const allLessons = modules.flatMap((m) => m.lessons);
@@ -122,7 +127,7 @@ export function ModuleMap({
         <button
           type="button"
           onClick={onStartMistakes}
-          className="tactile-btn w-full mb-4 bg-rose-50 border border-rose-200 hover:bg-rose-100/70 rounded-2xl px-4 py-3.5 flex items-center justify-between text-left"
+          className="tactile-btn w-full mb-3 bg-rose-50 border border-rose-200 hover:bg-rose-100/70 rounded-2xl px-4 py-3.5 flex items-center justify-between text-left"
         >
           <div className="flex items-center gap-3">
             <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
@@ -135,6 +140,22 @@ export function ModuleMap({
           </span>
         </button>
       )}
+
+      <button
+        type="button"
+        onClick={onOpenHistory}
+        className="tactile-btn w-full mb-4 bg-white border border-slate-200 hover:border-blue-300 rounded-2xl px-4 py-3 flex items-center justify-between text-left"
+      >
+        <div className="flex items-center gap-3">
+          <FileText className="w-5 h-5 text-indigo-600 shrink-0" />
+          <span className="text-[14px] font-semibold text-slate-900">
+            Мои ответы и банк фраз
+          </span>
+        </div>
+        <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full tabular-nums">
+          {historyBadgeCount}
+        </span>
+      </button>
 
       <main className="space-y-6 pb-8 flex-1">
         {grouped.map((group, gIdx) => (

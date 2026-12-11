@@ -3,9 +3,14 @@ import {
   clearMistake,
   completeLesson,
   createEmptyState,
+  deleteWritingEntry,
   exportStateJson,
+  mergeTrainerStates,
   parseImportedState,
   recordMistake,
+  saveWritingEntry,
+  toggleSavedPhrase,
+  updateSavedPhraseNote,
 } from '../storage';
 
 describe('storage engine', () => {
@@ -53,5 +58,59 @@ describe('storage engine', () => {
     expect(
       parseImportedState(JSON.stringify({ version: 1, lessons: [], mistakes: [] })),
     ).toBeNull();
+  });
+
+  it('saves writing history, toggles saved phrases, and merges devices cleanly', () => {
+    let local = createEmptyState();
+    local = completeLesson(local, 'l1', 75);
+    local = saveWritingEntry(local, {
+      lessonId: 'l1',
+      lessonTitle: 'Урок 1',
+      exerciseId: 'e12',
+      prompt: 'Напиши 2 предложения',
+      taskInstruction: 'Используй Past Simple',
+      userText: 'In 2020, sales stood at 20 million.',
+      modelAnswer: 'In 2020, sales stood at 20 million.',
+      markedForRetry: false,
+    });
+    expect(local.writingHistory).toHaveLength(1);
+
+    local = toggleSavedPhrase(local, {
+      phrase: 'stood at',
+      meaning: 'находился на уровне',
+      lessonTitle: 'Урок 6',
+    });
+    expect(local.savedPhrases).toHaveLength(1);
+    local = updateSavedPhraseNote(
+      local,
+      local.savedPhrases[0].id,
+      'Только с предлогом at',
+    );
+    expect(local.savedPhrases[0].note).toBe('Только с предлогом at');
+
+    let remote = createEmptyState();
+    remote = completeLesson(remote, 'l1', 90);
+    remote = completeLesson(remote, 'l2', 80);
+    remote = toggleSavedPhrase(remote, {
+      phrase: 'accounted for',
+      meaning: 'приходилось на долю',
+      lessonTitle: 'Урок 5',
+    });
+
+    const merged = mergeTrainerStates(local, remote);
+    expect(merged.lessons['l1']?.bestAccuracy).toBe(90);
+    expect(merged.lessons['l2']?.completed).toBe(true);
+    expect(merged.writingHistory).toHaveLength(1);
+    expect(merged.savedPhrases).toHaveLength(2);
+
+    const afterDelete = deleteWritingEntry(merged, merged.writingHistory[0].id);
+    expect(afterDelete.writingHistory).toHaveLength(0);
+
+    // Backward compatibility with legacy backups missing writingHistory / savedPhrases
+    const legacy = parseImportedState(
+      JSON.stringify({ version: 1, lessons: {}, mistakes: {}, totalSessions: 2 }),
+    );
+    expect(legacy?.writingHistory).toEqual([]);
+    expect(legacy?.savedPhrases).toEqual([]);
   });
 });

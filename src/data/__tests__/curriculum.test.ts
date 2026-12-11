@@ -104,6 +104,16 @@ describe('curriculum integrity', () => {
           .reduce((sum, b) => sum + b.items.length, 0);
         expect(totalTraps).toBeGreaterThanOrEqual(5);
 
+        if (lesson.order === 1) {
+          expect(blockTypes.has('annotated_example')).toBe(true);
+        }
+        if (lesson.order === 10) {
+          const annotatedCount = blocks.filter(
+            (b) => b.type === 'annotated_example',
+          ).length;
+          expect(annotatedCount).toBeGreaterThanOrEqual(3);
+        }
+
         const lessonTexts: string[] = [
           lesson.title,
           lesson.subtitle,
