@@ -7,6 +7,7 @@ import {
   formatOpenWriteForChat,
   joinChips,
   normalizeAnswer,
+  splitErrorSpotterToWords,
 } from '../checker';
 
 describe('checker engine', () => {
@@ -37,22 +38,27 @@ describe('checker engine', () => {
     expect(res.correctDisplay).toBe('Right');
   });
 
-  it('checks error spotter and returns correction display', () => {
-    const res = checkErrorSpotter(
-      {
-        id: 't2',
-        type: 'error_spotter',
-        source: 'tutor_pdf',
-        prompt: 'Spot error',
-        explanation: 'exp',
-        segments: ['The figure of', 'students', 'rose.'],
-        errorIndex: 0,
-        correctedSegment: 'The figure for',
-      },
-      0,
-    );
-    expect(res.isCorrect).toBe(true);
-    expect(res.correctDisplay).toContain('The figure for');
+  it('splits error spotter into words and checks typed correction', () => {
+    const ex = {
+      id: 't2',
+      type: 'error_spotter' as const,
+      source: 'tutor_pdf' as const,
+      prompt: 'Spot error',
+      explanation: 'exp',
+      segments: ['The figure of', 'students', 'rose.'],
+      errorIndex: 0,
+      correctedSegment: 'The figure for',
+    };
+    const words = splitErrorSpotterToWords(ex.segments, ex.errorIndex);
+    expect(words.length).toBe(5);
+    expect(words[2]?.text).toBe('of');
+    expect(words[2]?.isErrorWord).toBe(true);
+
+    // Accepts full corrected segment or just the changed word
+    expect(checkErrorSpotter(ex, 0, 'The figure for').isCorrect).toBe(true);
+    expect(checkErrorSpotter(ex, 0, 'for').isCorrect).toBe(true);
+    expect(checkErrorSpotter(ex, 0, 'in').isCorrect).toBe(false);
+    expect(checkErrorSpotter(ex, 1, 'for').isCorrect).toBe(false);
   });
 
   it('checks chip builder with punctuation joining', () => {

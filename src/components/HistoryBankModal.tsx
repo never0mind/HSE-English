@@ -4,6 +4,7 @@ import {
   Check,
   Copy,
   FileText,
+  Play,
   Plus,
   Trash2,
   X,
@@ -21,6 +22,7 @@ interface Props {
   onAddPhrase: (phrase: string, meaning: string, note?: string) => void;
   onRemovePhrase: (phrase: SavedPhrase) => void;
   onUpdatePhraseNote: (phraseId: string, note: string) => void;
+  onStartPhraseDrill?: () => void;
   onClose: () => void;
 }
 
@@ -31,6 +33,7 @@ export function HistoryBankModal({
   onAddPhrase,
   onRemovePhrase,
   onUpdatePhraseNote,
+  onStartPhraseDrill,
   onClose,
 }: Props) {
   const [tab, setTab] = useState<'answers' | 'phrases'>('answers');
@@ -312,7 +315,17 @@ export function HistoryBankModal({
                 </div>
               ) : (
                 <>
-                  <div className="flex justify-end">
+                  <div className="flex flex-wrap items-center justify-end gap-2">
+                    {onStartPhraseDrill && (
+                      <button
+                        type="button"
+                        onClick={onStartPhraseDrill}
+                        className="tactile-btn px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                      >
+                        <Play className="w-3.5 h-3.5 fill-current" />
+                        Потренировать фразы
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() =>

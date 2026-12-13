@@ -17,6 +17,7 @@ import {
   checkGapFill,
   checkMatching,
   checkMultipleChoice,
+  needsErrorSpotterTypedCorrection,
 } from '../engine/checker';
 import type { CheckResult } from '../engine/checker';
 import { ChartCard } from './ChartCard';
@@ -38,7 +39,9 @@ interface Props {
   initialPhase?: 'theory' | 'practice';
   isMistakeMode?: boolean;
   hasNextLesson?: boolean;
+  completedExerciseIds?: Set<string>;
   savedPhraseKeys?: Set<string>;
+  onPassExercise?: (exerciseId: string) => void;
   onTogglePhrase?: (phrase: string, meaning: string, lessonTitle: string) => void;
   onSaveWriting?: (entry: {
     lessonId: string;
@@ -156,7 +159,9 @@ export function LessonRunner({
   initialPhase = 'theory',
   isMistakeMode = false,
   hasNextLesson = false,
+  completedExerciseIds,
   savedPhraseKeys,
+  onPassExercise,
   onTogglePhrase,
   onSaveWriting,
   onRecordMistake,
@@ -165,17 +170,37 @@ export function LessonRunner({
   onNextLesson,
   onExit,
 }: Props) {
+  const newExercises = lesson.exercises.filter(
+    (ex) => !completedExerciseIds?.has(ex.id),
+  );
+  const hasPartialProgress =
+    !isMistakeMode &&
+    Boolean(completedExerciseIds && completedExerciseIds.size > 0) &&
+    newExercises.length > 0 &&
+    newExercises.length < lesson.exercises.length;
+
+  const [practiceFilter, setPracticeFilter] = useState<'all' | 'new_only'>(() =>
+    hasPartialProgress ? 'new_only' : 'all',
+  );
   const [phase, setPhase] = useState<'theory' | 'practice' | 'done'>(() =>
     initialPhase === 'theory' && lesson.theory && !isMistakeMode
       ? 'theory'
       : 'practice',
   );
-  const [queue, setQueue] = useState<QueueItem[]>(() =>
-    lesson.exercises.map((exercise) => ({ exercise, isRetry: false })),
-  );
+  const [queue, setQueue] = useState<QueueItem[]>(() => {
+    const base =
+      hasPartialProgress ? newExercises : lesson.exercises;
+    return base.map((exercise) => ({ exercise, isRetry: false }));
+  });
   const [stepIndex, setStepIndex] = useState(0);
   const [gradedFirstPass, setGradedFirstPass] = useState(0);
   const [correctFirstPass, setCorrectFirstPass] = useState(0);
+  const [sessionWrongIds, setSessionWrongIds] = useState<Set<string>>(
+    () => new Set(),
+  );
+  const [sessionPassedIds, setSessionPassedIds] = useState<Set<string>>(
+    () => new Set(),
+  );
   const [theorySheetOpen, setTheorySheetOpen] = useState(false);
 
   // Per-step state
@@ -184,6 +209,8 @@ export function LessonRunner({
   const [isSelfCheckResult, setIsSelfCheckResult] = useState(false);
   const [mcSelected, setMcSelected] = useState<string | null>(null);
   const [errSelected, setErrSelected] = useState<number | null>(null);
+  const [errWordSelected, setErrWordSelected] = useState<number | null>(null);
+  const [errCorrection, setErrCorrection] = useState('');
   const [chipIndices, setChipIndices] = useState<number[]>([]);
   const [gapValue, setGapValue] = useState('');
   const [matchedIds, setMatchedIds] = useState<string[]>([]);
@@ -213,6 +240,8 @@ export function LessonRunner({
     setIsSelfCheckResult(false);
     setMcSelected(null);
     setErrSelected(null);
+    setErrWordSelected(null);
+    setErrCorrection('');
     setChipIndices([]);
     setGapValue('');
     setMatchedIds([]);
@@ -229,7 +258,11 @@ export function LessonRunner({
       case 'multiple_choice':
         return mcSelected !== null;
       case 'error_spotter':
-        return errSelected !== null;
+        if (errSelected === null) return false;
+        if (needsErrorSpotterTypedCorrection(exercise)) {
+          return errCorrection.trim().length > 0;
+        }
+        return true;
       case 'chip_builder':
         return chipIndices.length > 0;
       case 'gap_fill':
@@ -271,6 +304,8 @@ export function LessonRunner({
         onRecordMistake(lesson.id, exercise.id);
       } else {
         onClearMistake(exercise.id);
+        onPassExercise?.(exercise.id);
+        setSessionPassedIds((prev) => new Set(prev).add(exercise.id));
       }
       return;
     }
@@ -281,7 +316,7 @@ export function LessonRunner({
         result = checkMultipleChoice(exercise, mcSelected ?? '');
         break;
       case 'error_spotter':
-        result = checkErrorSpotter(exercise, errSelected ?? -1);
+        result = checkErrorSpotter(exercise, errSelected ?? -1, errCorrection);
         break;
       case 'chip_builder':
         result = checkChipBuilder(
@@ -307,10 +342,13 @@ export function LessonRunner({
     }
 
     if (result.isCorrect) {
+      onPassExercise?.(exercise.id);
+      setSessionPassedIds((prev) => new Set(prev).add(exercise.id));
       if (!isRetryStep) {
         onClearMistake(exercise.id);
       }
     } else {
+      setSessionWrongIds((prev) => new Set(prev).add(exercise.id));
       onRecordMistake(lesson.id, exercise.id);
       if (!isRetryStep) {
         setQueue((prev) => [...prev, { exercise, isRetry: true }]);
@@ -505,6 +543,91 @@ export function LessonRunner({
             <div className="w-11 -mr-2" />
           )}
         </div>
+
+        {/* Filter & Step Navigator Strip */}
+        <div className="mt-2 space-y-1.5">
+          {hasPartialProgress && (
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setPracticeFilter('new_only');
+                  setQueue(
+                    newExercises.map((ex) => ({ exercise: ex, isRetry: false })),
+                  );
+                  setStepIndex(0);
+                  resetStepState();
+                }}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
+                  practiceFilter === 'new_only'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                Только новые ({newExercises.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPracticeFilter('all');
+                  setQueue(
+                    lesson.exercises.map((ex) => ({
+                      exercise: ex,
+                      isRetry: false,
+                    })),
+                  );
+                  setStepIndex(0);
+                  resetStepState();
+                }}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
+                  practiceFilter === 'all'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                Все задания ({lesson.exercises.length})
+              </button>
+            </div>
+          )}
+
+          {queue.length > 1 && (
+            <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
+              {queue.map((item, idx) => {
+                const isCurrent = idx === stepIndex;
+                const isPassed =
+                  sessionPassedIds.has(item.exercise.id) ||
+                  Boolean(completedExerciseIds?.has(item.exercise.id));
+                const isWrong = sessionWrongIds.has(item.exercise.id);
+
+                let pillCls =
+                  'bg-white border-slate-200 text-slate-600 hover:border-blue-400';
+                if (isCurrent) {
+                  pillCls = 'bg-blue-600 border-blue-600 text-white';
+                } else if (isPassed) {
+                  pillCls = 'bg-emerald-50 border-emerald-300 text-emerald-800';
+                } else if (isWrong) {
+                  pillCls = 'bg-amber-50 border-amber-300 text-amber-800';
+                }
+
+                return (
+                  <button
+                    key={`${item.exercise.id}-${item.isRetry ? 'r' : idx}`}
+                    type="button"
+                    onClick={() => {
+                      if (idx === stepIndex) return;
+                      setStepIndex(idx);
+                      resetStepState();
+                    }}
+                    className={`min-w-7 h-7 px-1.5 rounded-lg border text-[11px] font-bold tabular-nums shrink-0 transition-colors ${pillCls}`}
+                    aria-label={`Перейти к заданию ${idx + 1}`}
+                  >
+                    {item.isRetry ? `${idx + 1}*` : idx + 1}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </header>
 
       <main
@@ -564,9 +687,16 @@ export function LessonRunner({
           <ErrorSpotter
             key={exercise.id}
             exercise={exercise}
-            selectedIndex={errSelected}
+            selectedWordIndex={errWordSelected}
+            correctionValue={errCorrection}
             locked={checkResult !== null}
-            onSelect={setErrSelected}
+            onSelectWord={(wordIdx, segIdx) => {
+              setErrWordSelected(wordIdx);
+              setErrSelected(segIdx);
+            }}
+            onChangeCorrection={setErrCorrection}
+            onGiveUpCorrection={handleCheck}
+            onSubmit={handleCheck}
           />
         )}
 

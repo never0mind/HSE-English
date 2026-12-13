@@ -617,6 +617,46 @@ export const M1_PART4_LESSONS: Lesson[] = [
           { id: 'less', left: 'less + неисчисляемые', right: 'less money / less water' },
         ],
       },
+      {
+        id: 'm1-l9-e22',
+        stage: 2,
+        isNew: true,
+        type: 'gap_fill',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 20',
+        prompt: 'Впиши 2 слова для разницы между двумя процентами (38% - 27% = 11)',
+        hint: 'p... p... (существительное во мн. ч.)',
+        sentenceWithGap:
+          'Fitness (38%) was 11 ___ higher than pets (27%).',
+        inputMode: 'type',
+        placeholder: '2 слова на английском...',
+        acceptedAnswers: ['percentage points'],
+        explanation:
+          'Разница двух процентов по вычитанию всегда измеряется в percentage points.',
+      },
+      {
+        id: 'm1-l9-e23',
+        stage: 3,
+        isNew: true,
+        type: 'open_write',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 19-23',
+        prompt: 'Переведи 2 сравнительных предложения с «twice as many... as» и «respectively»',
+        taskInstruction:
+          'Переведи: «Wildberries привлёк вдвое больше посетителей, чем Яндекс Маркет. Посты о животных и еде составляли 27% и 21% соответственно.»',
+        minWords: 18,
+        modelAnswer:
+          'Wildberries attracted twice as many visitors as Yandex Market. Pet-related and food-related posts accounted for 27% and 21%, respectively.',
+        alternativeAnswer:
+          'Wildberries had twice as many visitors as Yandex Market, while pets and food made up 27% and 21%, respectively.',
+        checklist: [
+          'Использовано «twice as many visitors as» (many, так как visitors исчисляемые)',
+          'Использовано «, respectively» в конце предложения после запятой',
+          'Порядок цифр (27% и 21%) строго совпадает с порядком категорий',
+        ],
+        explanation:
+          'Две самые полезные конструкции Stage 4 для сжатого сравнения данных.',
+      },
     ],
   },
   {
@@ -885,6 +925,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
           title: 'Online Marketplaces Visitors (thousands)',
           unit: 'k',
           xLabels: ['08:00', '11:00', '14:00', '17:00', '20:00', '23:00'],
+          hidePointLabels: true,
           series: [
             { name: 'Wildberries', color: '#B45309', values: [18, 31, 43, 48, 72, 46] },
             { name: 'Ozon', color: '#1D4ED8', values: [15, 27, 37, 41, 67, 35] },
@@ -913,6 +954,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
           title: 'Online Marketplaces Visitors (thousands)',
           unit: 'k',
           xLabels: ['08:00', '11:00', '14:00', '17:00', '20:00', '23:00'],
+          hidePointLabels: true,
           series: [
             { name: 'Wildberries', color: '#B45309', values: [18, 31, 43, 48, 72, 46] },
             { name: 'Ozon', color: '#1D4ED8', values: [15, 27, 37, 41, 67, 35] },
@@ -1066,6 +1108,7 @@ export const M1_PART4_LESSONS: Lesson[] = [
           title: 'Evening Peak & Decline (17:00-23:00, thousands)',
           unit: 'k',
           xLabels: ['17:00', '20:00', '23:00'],
+          hidePointLabels: true,
           series: [
             { name: 'Wildberries', color: '#B45309', values: [48, 72, 46] },
             { name: 'Ozon', color: '#1D4ED8', values: [41, 67, 35] },
@@ -1204,6 +1247,46 @@ export const M1_PART4_LESSONS: Lesson[] = [
         acceptedAnswers: ['more than twice'],
         explanation:
           '38% по сравнению с 14% - это более чем в два раза (14 × 2 = 28): «more than twice the figure for».',
+      },
+      {
+        id: 'm1-l10-e17',
+        stage: 2,
+        isNew: true,
+        type: 'gap_fill',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 25',
+        prompt: 'Впиши 3 слова для 2-го места с малым отрывом («сразу за ним шёл»)',
+        hint: 'f... c... b... (причастие + наречие + предлог)',
+        sentenceWithGap:
+          'Wildberries reaches a peak of just over 70,000, ___ Ozon at nearly 70,000.',
+        inputMode: 'type',
+        placeholder: '3 слова на английском...',
+        acceptedAnswers: ['followed closely by'],
+        explanation:
+          '«followed closely by» сразу показывает и порядок мест, и минимальный отрыв.',
+      },
+      {
+        id: 'm1-l10-e18',
+        stage: 3,
+        isNew: true,
+        type: 'open_write',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 25',
+        prompt: 'Напиши 3-й абзац (Body 1: 08:00-17:00) для Online Marketplaces в Present Simple',
+        taskInstruction:
+          'Опиши старт в 08:00 (Wildberries ~18k, Ozon ~15k, Yandex ~9k) и устойчивый рост всех трёх до 17:00 (около 48k, 41k и 34k) с приближениями, «compared with» и «respectively».',
+        minWords: 25,
+        modelAnswer:
+          'At 08:00, Wildberries has just under 20,000 visitors, compared with around 15,000 for Ozon and under 10,000 for Yandex Market. Thereafter, visitor numbers rise steadily on all three platforms, reaching just under 50,000, roughly 40,000 and around 35,000, respectively, at 17:00.',
+        alternativeAnswer:
+          'At 08:00, the number of visitors to Wildberries stands at 18,000, while the figure for Ozon is about 15,000 and Yandex Market records just under 10,000. Over the next nine hours, all three figures climb steadily to roughly 48,000, 41,000 and 34,000, respectively.',
+        checklist: [
+          'Present Simple во всём абзаце',
+          'Использованы приближения (just under / around / roughly)',
+          'Использованы связки «compared with» и «respectively»',
+        ],
+        explanation:
+          'Финальная проверка сборки 3-го абзаца целиком по стандарту памятки.',
       },
     ],
   },

@@ -89,17 +89,19 @@ function BarChartSvg({ data }: { data: BarChartData }) {
               rx={5}
               className={item.highlight ? 'fill-blue-600' : 'fill-blue-400'}
             />
-            <text
-              x={x + barW / 2}
-              y={y - 5}
-              textAnchor="middle"
-              fontSize="11"
-              fontWeight="600"
-              className="fill-slate-900"
-            >
-              {item.value}
-              {data.unit === '%' ? '%' : ''}
-            </text>
+            {!data.hideValueLabels && (
+              <text
+                x={x + barW / 2}
+                y={y - 5}
+                textAnchor="middle"
+                fontSize="11"
+                fontWeight="600"
+                className="fill-slate-900"
+              >
+                {item.value}
+                {data.unit === '%' ? '%' : ''}
+              </text>
+            )}
             <text
               x={x + barW / 2}
               y={height - 14}
@@ -169,7 +171,7 @@ function LineChartSvg({ data }: { data: LineChartData }) {
         role="img"
         aria-label={data.title}
       >
-        {[0, 0.5, 1].map((ratio) => {
+        {[0, 0.25, 0.5, 0.75, 1].map((ratio) => {
           const y = padTop + plotH * (1 - ratio);
           return (
             <g key={ratio}>

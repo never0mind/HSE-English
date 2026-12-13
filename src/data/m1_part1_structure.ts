@@ -337,6 +337,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
           title: 'Online Retail Sales (2015-2022, $B)',
           unit: 'B',
           xLabels: ['2015', '2017', '2019', '2022'],
+          hidePointLabels: true,
           series: [
             { name: 'Marketplaces', color: '#1D4ED8', values: [18, 29, 44, 68] },
             { name: 'Brand Stores', color: '#059669', values: [12, 15, 20, 26] },
@@ -380,6 +381,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
           '50,000',
           'by 2030.',
           'reached',
+          'expected to',
         ],
         acceptedSentences: ['The figure is expected to reach 50,000 by 2030.'],
         explanation:
@@ -398,6 +400,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
           'increases',
           'in the morning.',
           'increased',
+          'increase',
         ],
         acceptedSentences: ['The number of visitors increases in the morning.'],
         explanation:
@@ -520,6 +523,51 @@ export const M1_PART1_LESSONS: Lesson[] = [
         correctOptionId: 'a',
         explanation:
           'С предлогом by в прошлом работают и Past Simple (rose), и Past Perfect (had risen). Оба варианта грамотны.',
+      },
+      {
+        id: 'm1-l1-e16',
+        stage: 2,
+        isNew: true,
+        type: 'gap_fill',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 1',
+        prompt: 'Впиши 3 слова для прогноза («по прогнозам, достигнет»)',
+        hint: 'i... p... t... (или i... e... t...)',
+        sentenceWithGap:
+          'By 2040, the share of city residents ___ reach 80%.',
+        inputMode: 'type',
+        placeholder: '3 слова на английском...',
+        acceptedAnswers: [
+          'is projected to',
+          'is expected to',
+          'is forecast to',
+          'is predicted to',
+        ],
+        explanation:
+          'Для любых будущих годов используй мягкую формулу прогноза: is projected to / is expected to.',
+      },
+      {
+        id: 'm1-l1-e17',
+        stage: 3,
+        isNew: true,
+        type: 'open_write',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 1 и 5',
+        prompt: 'Переведи с русского на английский (прошлое + прогноз)',
+        taskInstruction:
+          'Переведи: «В 2020 году показатель электромобилей составлял 20 миллионов. Ожидается, что к 2030 году он достигнет 80 миллионов.» Не пиши «the figure of»!',
+        minWords: 16,
+        modelAnswer:
+          'In 2020, the figure for electric cars stood at 20 million. By 2030, it is expected to reach 80 million.',
+        alternativeAnswer:
+          'In 2020, the number of electric cars was 20 million, and by 2030 this figure is projected to reach 80 million.',
+        checklist: [
+          'Использовано «the figure for» (с предлогом for, не of)',
+          'Прошлое (2020) в Past Simple (stood at / was)',
+          'Прогноз (2030) через is expected to / is projected to',
+        ],
+        explanation:
+          'Запомни: с категорией всегда идёт «the figure FOR», а 2030 год требует «is expected to reach».',
       },
     ],
   },
@@ -1082,6 +1130,66 @@ export const M1_PART1_LESSONS: Lesson[] = [
           { id: 'pct', left: 'expressed as percentages', right: 'выраженные в процентах' },
         ],
       },
+      {
+        id: 'm1-l2-e18',
+        stage: 2,
+        isNew: true,
+        type: 'error_spotter',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 3',
+        prompt: 'Найди лишнюю запятую перед определительным that (частая ошибка в русском переводе)',
+        segments: [
+          'The bar chart compares',
+          'the proportion of weekly time,',
+          'that students spent',
+          'on four exam sections in 2024.',
+        ],
+        errorIndex: 1,
+        correctedSegment: 'the proportion of weekly time',
+        acceptedCorrections: ['weekly time', 'time', 'the proportion of weekly time'],
+        explanation:
+          'В английском языке перед словом that (который) в ограничительном придаточном запятая НЕ ставится: «weekly time that students spent».',
+      },
+      {
+        id: 'm1-l2-e19',
+        stage: 2,
+        isNew: true,
+        type: 'gap_fill',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 3',
+        prompt: 'Впиши 3 слова для описания карт («произошли в»)',
+        hint: 't... p... i... (глагол в Past Simple + предлог)',
+        sentenceWithGap:
+          'The maps illustrate the changes that ___ the town centre between 2000 and 2020.',
+        inputMode: 'type',
+        placeholder: '3 слова на английском...',
+        acceptedAnswers: ['took place in'],
+        explanation:
+          'Устойчивая связка для карт: «the changes that took place in...».',
+      },
+      {
+        id: 'm1-l2-e20',
+        stage: 3,
+        isNew: true,
+        type: 'open_write',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 3 и 26',
+        prompt: 'Переведи с русского на английский: вступление для двух графиков',
+        taskInstruction:
+          'Переведи: «Линейный график показывает изменения числа постов о днях рождения, измеренных в тысячах, с 2021 по 2025 год, тогда как круговая диаграмма отражает распределение контента по категориям в 2025 году.»',
+        minWords: 22,
+        modelAnswer:
+          'The line graph illustrates changes in the number of birthday posts, measured in thousands, between 2021 and 2025, while the pie chart shows the distribution of content by category in 2025.',
+        alternativeAnswer:
+          'The line graph depicts how the number of birthday posts changed, measured in thousands, from 2021 to 2025, whereas the pie chart compares content categories in 2025.',
+        checklist: [
+          'Вводный глагол в Present Simple (illustrates / depicts)',
+          'Единицы измерения встроены через «measured in thousands»',
+          'Два графика соединены союзом while или whereas',
+        ],
+        explanation:
+          'Это эталонный старт для смешанного задания (Mixed charts) из памятки репетитора.',
+      },
     ],
   },
   {
@@ -1522,6 +1630,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
           title: 'Daily Coffee Consumption (2010-2020, cups)',
           unit: 'cups',
           xLabels: ['2010', '2015', '2020'],
+          hidePointLabels: true,
           series: [
             { name: 'Takeaway', color: '#1D4ED8', values: [1.2, 2.1, 3.0] },
             { name: 'Home-brewed', color: '#64748B', values: [2.4, 2.0, 1.8] },
@@ -1552,6 +1661,7 @@ export const M1_PART1_LESSONS: Lesson[] = [
           title: 'Daily Coffee Consumption (2010-2020, cups)',
           unit: 'cups',
           xLabels: ['2010', '2015', '2020'],
+          hidePointLabels: true,
           series: [
             { name: 'Takeaway', color: '#1D4ED8', values: [1.2, 2.1, 3.0] },
             { name: 'Home-brewed', color: '#64748B', values: [2.4, 2.0, 1.8] },
@@ -1656,6 +1766,64 @@ export const M1_PART1_LESSONS: Lesson[] = [
         correctOptionId: 'a',
         explanation:
           'Типичный день без указания года описывается в Present Simple (follow, increases, reaches).',
+      },
+      {
+        id: 'm1-l3-e19',
+        stage: 2,
+        isNew: true,
+        type: 'gap_fill',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 4',
+        prompt: 'Впиши 3 слова со значением «большинство» (вместе составляли большинство)',
+        hint: 't... m... o... (артикль + существительное + предлог)',
+        sentenceWithGap:
+          'Fitness and pets together accounted for ___ all posts.',
+        inputMode: 'type',
+        placeholder: '3 слова на английском...',
+        acceptedAnswers: ['the majority of'],
+        explanation:
+          '«accounted for the majority of» объединяет две крупные доли в Overview без точных процентов.',
+      },
+      {
+        id: 'm1-l3-e20',
+        stage: 2,
+        isNew: true,
+        type: 'gap_fill',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 4',
+        prompt: 'Впиши 3 слова («тенденцию к росту»)',
+        hint: 'a... u... t... (артикль + прилагательное + существительное)',
+        sentenceWithGap:
+          'Overall, takeaway coffee showed ___ between 2010 and 2020.',
+        inputMode: 'type',
+        placeholder: '3 слова на английском...',
+        acceptedAnswers: ['an upward trend'],
+        explanation:
+          '«showed an upward trend» и «experienced a downward trend» - главные шаблоны динамики в Overview.',
+      },
+      {
+        id: 'm1-l3-e21',
+        stage: 3,
+        isNew: true,
+        type: 'open_write',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 4 и 26',
+        prompt: 'Переведи с русского на английский: готовый Overview без цифр',
+        taskInstruction:
+          'Переведи: «В целом число постов о днях рождения значительно выросло за период, несмотря на небольшое снижение в 2023 году. Что касается категорий контента, на фитнес приходилась наибольшая доля, тогда как прочий контент представлял наименьшую.»',
+        minWords: 22,
+        modelAnswer:
+          'Overall, the number of birthday posts increased considerably over the period despite a slight decline in 2023. In terms of content categories, fitness accounted for the largest proportion, whereas other content represented the smallest share.',
+        alternativeAnswer:
+          'Overall, birthday posts rose significantly between 2021 and 2025 despite a minor dip in 2023. Regarding categories, fitness made up the largest share, while other content constituted the smallest.',
+        checklist: [
+          'Начинается с Overall,',
+          'Нет точных цифр и процентов',
+          'Использована связка despite + существительное',
+          'Отражены оба графика (рост постов + лидер и аутсайдер)',
+        ],
+        explanation:
+          'Так выглядит сильный Overview на максимальный балл по Task Achievement.',
       },
     ],
   },

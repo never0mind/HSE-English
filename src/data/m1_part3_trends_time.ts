@@ -72,6 +72,26 @@ export const M1_PART3_LESSONS: Lesson[] = [
           ],
         },
         {
+          type: 'compare_grid',
+          title: '3-й абзац (Body 1) vs 4-й абзац (Body 2): в чём разница и как их связывать',
+          intro:
+            'Многие путают, чем Body 2 отличается от Body 1. Оба абзаца содержат точные цифры и имеют примерно одинаковый размер (55-65 слов), но выполняют разные задачи.',
+          pairs: [
+            {
+              heading: 'Как открывать 3-й абзац (Body 1) vs 4-й абзац (Body 2)',
+              leftLabel: '3-й абзац (Body 1): старт сразу в данные',
+              leftRule: 'В Body 1 берём первую половину времени, лидеров или первый график. Начинаем без лишних предисловий: с года, часа или темы.',
+              leftExampleEn: 'At 08:00, Wildberries has just under 20,000 visitors, compared with around 15,000 for Ozon.',
+              leftExampleRu: 'В 08:00 у Wildberries чуть меньше 20 тысяч посетителей по сравнению с примерно 15 тысячами у Ozon.',
+              rightLabel: '4-й абзац (Body 2): связка перехода + оглядка на Body 1',
+              rightRule: 'В Body 2 обязательно нужен явный переход (Turning to..., As for..., Between 17:00 and 23:00,) и желательно сравнить с тем, что уже было в Body 1.',
+              rightExampleEn: 'As for the pie chart, fitness made up 38% of all posts, which was more than twice the figure for other content.',
+              rightExampleRu: 'Что касается круговой диаграммы, фитнес составлял 38% всех постов, что более чем вдвое превышало показатель прочего контента.',
+              takeaway: 'Body 1 = первая логическая группа данных. Body 2 = вторая группа + переход в начале + сравнение с первой.',
+            },
+          ],
+        },
+        {
           type: 'visual',
           kind: 'trend_curve',
           title: 'Анатомия кривой динамики: какое слово подходит каждой точке',
@@ -534,6 +554,7 @@ export const M1_PART3_LESSONS: Lesson[] = [
           title: 'Birthday Posts (2021-2025, thousands)',
           unit: 'k',
           xLabels: ['2021', '2022', '2023', '2024', '2025'],
+          hidePointLabels: true,
           series: [
             { name: 'Birthday posts', color: '#1D4ED8', values: [22, 29, 27, 40, 48] },
           ],
@@ -563,6 +584,7 @@ export const M1_PART3_LESSONS: Lesson[] = [
           title: 'Birthday Posts (2021-2025, thousands)',
           unit: 'k',
           xLabels: ['2021', '2022', '2023', '2024', '2025'],
+          hidePointLabels: true,
           series: [
             { name: 'Birthday posts', color: '#1D4ED8', values: [22, 29, 27, 40, 48] },
           ],
@@ -664,6 +686,46 @@ export const M1_PART3_LESSONS: Lesson[] = [
         ],
         explanation:
           'Запомни порядок: an increase OF + число разницы + IN + тема.',
+      },
+      {
+        id: 'm1-l7-e20',
+        stage: 2,
+        isNew: true,
+        type: 'gap_fill',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 14',
+        prompt: 'Впиши 2 слова в Past Simple («выросли на» перед цифрой 25%)',
+        hint: 'i... b... (глагол + предлог разницы)',
+        sentenceWithGap:
+          'Between 2000 and 2010, sales ___ 25%, from 20% to 45%.',
+        inputMode: 'type',
+        placeholder: '2 слова в Past Simple...',
+        acceptedAnswers: ['increased by', 'rose by', 'grew by'],
+        explanation:
+          'После глагола шаг изменения вводится предлогом BY (increased by 25%).',
+      },
+      {
+        id: 'm1-l7-e21',
+        stage: 3,
+        isNew: true,
+        type: 'open_write',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 13-14',
+        prompt: 'Переведи 2 предложения динамики двумя разными грамматическими моделями',
+        taskInstruction:
+          'Переведи: «С 2020 по 2024 год число посетителей резко выросло с 20 000 до 45 000. Однако в 2025 году наблюдалось небольшое снижение на 5 000.»',
+        minWords: 18,
+        modelAnswer:
+          'Between 2020 and 2024, the number of visitors rose sharply from 20,000 to 45,000. However, in 2025 there was a slight decline of 5,000.',
+        alternativeAnswer:
+          'From 2020 to 2024, visitor numbers increased dramatically from 20,000 to 45,000. However, 2025 saw a slight drop of 5,000.',
+        checklist: [
+          'Первое предложение по Модели 1 (глагол + наречие)',
+          'Второе предложение по Модели 2 (There was) или 3 (saw)',
+          'Предлоги from...to, by/of без ошибок',
+        ],
+        explanation:
+          'Чередование двух моделей динамики в соседних предложениях сразу поднимает балл за Grammatical Range.',
       },
     ],
   },
@@ -1126,6 +1188,7 @@ export const M1_PART3_LESSONS: Lesson[] = [
           title: 'Active App Users (2015-2024, thousands)',
           unit: 'k',
           xLabels: ['2015', '2019', '2021', '2024'],
+          hidePointLabels: true,
           series: [
             { name: 'Users', color: '#1D4ED8', values: [15, 30, 30, 62] },
           ],
@@ -1207,6 +1270,46 @@ export const M1_PART3_LESSONS: Lesson[] = [
         correctedSegment: 'in the middle of',
         explanation:
           'С началом и концом ставим AT (at the beginning / at the end), а с серединой всегда IN (in the middle of).',
+      },
+      {
+        id: 'm1-l8-e19',
+        stage: 2,
+        isNew: true,
+        type: 'gap_fill',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 17',
+        prompt: 'Впиши 3 слова («начиная с 2023 года и далее»)',
+        hint: 'f... 2023 o... (предлог + год + наречие)',
+        sentenceWithGap:
+          '___, the number of birthday posts grew sharply.',
+        inputMode: 'type',
+        placeholder: '3 слова на английском...',
+        acceptedAnswers: ['from 2023 onwards'],
+        explanation:
+          '«From 2023 onwards,» чётко обозначает точку перелома, после которой пошёл новый тренд.',
+      },
+      {
+        id: 'm1-l8-e20',
+        stage: 3,
+        isNew: true,
+        type: 'open_write',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 15-18',
+        prompt: 'Переведи 2 предложения с точной хронологией (without "and then")',
+        taskInstruction:
+          'Переведи: «Между 2015 и 2019 годами число пользователей удвоилось до 30 000, после чего оставалось стабильным в течение двух лет. К концу периода показатель достиг более 60 000.»',
+        minWords: 20,
+        modelAnswer:
+          'Between 2015 and 2019, the number of users doubled to 30,000, after which it remained stable for two years. By the end of the period, the figure had reached over 60,000.',
+        alternativeAnswer:
+          'From 2015 to 2019, user numbers doubled to 30,000, after which they stayed unchanged for two years. By the end of the period, the figure reached just over 60,000.',
+        checklist: [
+          'Связка «between 2015 AND 2019» (не to)',
+          'Длительность «for two years» (не during)',
+          'Использованы «after which» и «By the end of the period»',
+        ],
+        explanation:
+          'Идеальная связная хронология без единой ошибки в предлогах времени.',
       },
     ],
   },

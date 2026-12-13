@@ -7,13 +7,16 @@ import {
   completeLesson,
   createEmptyState,
   deleteWritingEntry,
+  getEffectiveCompletedExerciseIds,
   loadState,
+  recordExercisePass,
   recordMistake,
   saveState,
   saveWritingEntry,
   toggleSavedPhrase,
   updateSavedPhraseNote,
 } from './engine/storage';
+import { buildPhraseBankLesson } from './engine/phraseDrill';
 import type { TrainerState } from './engine/storage';
 import {
   loadGistConfig,
@@ -165,7 +168,17 @@ export function App() {
     window.scrollTo({ top: 0 });
   };
 
+  const handleStartPhraseDrill = () => {
+    const drillLesson = buildPhraseBankLesson(state.savedPhrases);
+    if (!drillLesson) return;
+    setHistoryOpen(false);
+    setIsMistakeMode(true);
+    setActiveLesson(drillLesson);
+    window.scrollTo({ top: 0 });
+  };
+
   if (activeLesson) {
+    const completedIds = getEffectiveCompletedExerciseIds(state, activeLesson);
     return (
       <LessonRunner
         key={`${activeLesson.id}-${initialLessonPhase}`}
@@ -173,7 +186,11 @@ export function App() {
         initialPhase={initialLessonPhase}
         isMistakeMode={isMistakeMode}
         hasNextLesson={Boolean(nextLessonAfterActive)}
+        completedExerciseIds={completedIds}
         savedPhraseKeys={savedPhraseKeys}
+        onPassExercise={(exerciseId) => {
+          setState((prev) => recordExercisePass(prev, exerciseId));
+        }}
         onTogglePhrase={handleTogglePhrase}
         onSaveWriting={(entry) => {
           setState((prev) => saveWritingEntry(prev, entry));
@@ -313,6 +330,9 @@ export function App() {
           }
           onUpdatePhraseNote={(phraseId, note) =>
             setState((prev) => updateSavedPhraseNote(prev, phraseId, note))
+          }
+          onStartPhraseDrill={
+            state.savedPhrases.length > 0 ? handleStartPhraseDrill : undefined
           }
           onClose={() => setHistoryOpen(false)}
         />

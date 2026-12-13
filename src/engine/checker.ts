@@ -45,13 +45,111 @@ export function checkMultipleChoice(
   };
 }
 
+export interface ErrorSpotterWordToken {
+  text: string;
+  segmentIndex: number;
+  isErrorWord: boolean;
+}
+
+export function splitErrorSpotterToWords(
+  segments: string[],
+  errorIndex: number,
+): ErrorSpotterWordToken[] {
+  const tokens: ErrorSpotterWordToken[] = [];
+  segments.forEach((seg, segmentIndex) => {
+    const words = seg.trim().split(/\s+/).filter(Boolean);
+    for (const word of words) {
+      tokens.push({
+        text: word,
+        segmentIndex,
+        isErrorWord: segmentIndex === errorIndex,
+      });
+    }
+  });
+  return tokens;
+}
+
+export function needsErrorSpotterTypedCorrection(
+  exercise: ErrorSpotterExercise,
+): boolean {
+  if (exercise.requireTypedCorrection === false) return false;
+  const wrongSeg = exercise.segments[exercise.errorIndex] ?? '';
+  const hasLatin = /[A-Za-z]/.test(wrongSeg);
+  const hasCyrillic = /[\u0400-\u04FF]/.test(wrongSeg);
+  return hasLatin && !hasCyrillic;
+}
+
+function extractAcceptedCorrections(exercise: ErrorSpotterExercise): string[] {
+  const candidates = new Set<string>();
+  const add = (val: string) => {
+    const norm = normalizeAnswer(val);
+    if (norm) candidates.add(norm);
+  };
+
+  if (exercise.acceptedCorrections) {
+    for (const c of exercise.acceptedCorrections) add(c);
+  }
+
+  // Split correctedSegment by "(или ...)" and "/"
+  const raw = exercise.correctedSegment;
+  const withoutParens = raw.replace(/\([^)]*\)/g, ' ');
+  for (const part of withoutParens.split('/')) {
+    add(part);
+  }
+  const parenMatches = raw.match(/\((?:или\s+)?([^)]+)\)/gi) ?? [];
+  for (const m of parenMatches) {
+    const inner = m.replace(/^\((?:или\s+)?/i, '').replace(/\)$/, '');
+    for (const part of inner.split('/')) {
+      add(part);
+    }
+  }
+
+  // Also accept just the changed words between wrong segment and corrected segment
+  const wrongWords = normalizeAnswer(
+    exercise.segments[exercise.errorIndex] ?? '',
+  ).split(' ');
+  for (const cand of Array.from(candidates)) {
+    const candWords = cand.split(' ');
+    const diffWords = candWords.filter((w) => !wrongWords.includes(w));
+    if (diffWords.length > 0 && diffWords.length < candWords.length) {
+      add(diffWords.join(' '));
+    }
+  }
+
+  return Array.from(candidates);
+}
+
 export function checkErrorSpotter(
   exercise: ErrorSpotterExercise,
   selectedIndex: number,
+  typedCorrection?: string,
 ): CheckResult {
   const wrongSegment = exercise.segments[exercise.errorIndex] ?? '';
+  const foundError = selectedIndex === exercise.errorIndex;
+  const requiresTyped = needsErrorSpotterTypedCorrection(exercise);
+
+  if (!foundError) {
+    return {
+      isCorrect: false,
+      correctDisplay: `«${wrongSegment}» заменяем на «${exercise.correctedSegment}»`,
+      feedback: `Не то слово. Ошибка в фрагменте «${wrongSegment}».`,
+    };
+  }
+
+  if (requiresTyped) {
+    const accepted = extractAcceptedCorrections(exercise);
+    const userNorm = normalizeAnswer(typedCorrection ?? '');
+    if (!userNorm || !accepted.includes(userNorm)) {
+      return {
+        isCorrect: false,
+        correctDisplay: exercise.correctedSegment,
+        feedback: `Ошибка найдена верно, но исправление неточное.`,
+      };
+    }
+  }
+
   return {
-    isCorrect: selectedIndex === exercise.errorIndex,
+    isCorrect: true,
     correctDisplay: `«${wrongSegment}» заменяем на «${exercise.correctedSegment}»`,
   };
 }

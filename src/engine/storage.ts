@@ -34,11 +34,17 @@ export interface SavedPhrase {
   savedAt: string;
 }
 
+export interface ExerciseProgress {
+  lastPassedAt: string;
+  attempts: number;
+}
+
 export interface TrainerState {
   version: 1;
   updatedAt?: string;
   lessons: Record<string, LessonProgress>;
   mistakes: Record<string, MistakeItem>;
+  completedExercises: Record<string, ExerciseProgress>;
   writingHistory: WritingEntry[];
   savedPhrases: SavedPhrase[];
   totalSessions: number;
@@ -52,6 +58,7 @@ export function createEmptyState(): TrainerState {
     version: 1,
     lessons: {},
     mistakes: {},
+    completedExercises: {},
     writingHistory: [],
     savedPhrases: [],
     totalSessions: 0,
@@ -98,6 +105,12 @@ export function loadState(): TrainerState {
         typeof parsed.updatedAt === 'string' ? parsed.updatedAt : undefined,
       lessons: parsed.lessons,
       mistakes: parsed.mistakes,
+      completedExercises:
+        typeof parsed.completedExercises === 'object' &&
+        parsed.completedExercises !== null &&
+        !Array.isArray(parsed.completedExercises)
+          ? parsed.completedExercises
+          : {},
       writingHistory: sanitizeWritingHistory(parsed.writingHistory),
       savedPhrases: sanitizeSavedPhrases(parsed.savedPhrases),
       totalSessions:
@@ -154,6 +167,39 @@ export function clearMistake(
     updatedAt: new Date().toISOString(),
     mistakes: nextMistakes,
   };
+}
+
+export function recordExercisePass(
+  state: TrainerState,
+  exerciseId: string,
+): TrainerState {
+  const prev = state.completedExercises[exerciseId];
+  const now = new Date().toISOString();
+  return {
+    ...state,
+    updatedAt: now,
+    completedExercises: {
+      ...state.completedExercises,
+      [exerciseId]: {
+        lastPassedAt: now,
+        attempts: (prev?.attempts ?? 0) + 1,
+      },
+    },
+  };
+}
+
+export function getEffectiveCompletedExerciseIds(
+  state: TrainerState,
+  lesson: { id: string; exercises: { id: string; isNew?: boolean }[] },
+): Set<string> {
+  const done = new Set<string>();
+  const lessonCompleted = Boolean(state.lessons[lesson.id]?.completed);
+  for (const ex of lesson.exercises) {
+    if (state.completedExercises[ex.id] || (lessonCompleted && !ex.isNew)) {
+      done.add(ex.id);
+    }
+  }
+  return done;
 }
 
 export function completeLesson(
@@ -369,11 +415,27 @@ export function mergeTrainerStates(
     a.savedAt < b.savedAt ? 1 : -1,
   );
 
+  const completedExercises: Record<string, ExerciseProgress> = {
+    ...remote.completedExercises,
+  };
+  for (const [id, lEx] of Object.entries(local.completedExercises)) {
+    const rEx = completedExercises[id];
+    if (!rEx) {
+      completedExercises[id] = lEx;
+    } else {
+      completedExercises[id] = {
+        lastPassedAt: latestIso(lEx.lastPassedAt, rEx.lastPassedAt) ?? lEx.lastPassedAt,
+        attempts: Math.max(lEx.attempts, rEx.attempts),
+      };
+    }
+  }
+
   return {
     version: 1,
     updatedAt: latestIso(local.updatedAt, remote.updatedAt),
     lessons,
     mistakes,
+    completedExercises,
     writingHistory,
     savedPhrases,
     totalSessions: Math.max(local.totalSessions, remote.totalSessions),
@@ -404,6 +466,12 @@ export function parseImportedState(jsonText: string): TrainerState | null {
         typeof parsed.updatedAt === 'string' ? parsed.updatedAt : undefined,
       lessons: parsed.lessons,
       mistakes: parsed.mistakes,
+      completedExercises:
+        typeof parsed.completedExercises === 'object' &&
+        parsed.completedExercises !== null &&
+        !Array.isArray(parsed.completedExercises)
+          ? parsed.completedExercises
+          : {},
       writingHistory: sanitizeWritingHistory(parsed.writingHistory),
       savedPhrases: sanitizeSavedPhrases(parsed.savedPhrases),
       totalSessions:

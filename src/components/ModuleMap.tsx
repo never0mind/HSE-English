@@ -7,6 +7,7 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import type { Lesson, LessonStageGroup, Module } from '../types/curriculum';
+import { getEffectiveCompletedExerciseIds } from '../engine/storage';
 import type { TrainerState } from '../engine/storage';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -180,7 +181,14 @@ export function ModuleMap({
               {group.lessons.map((lesson) => {
                 const prog = state.lessons[lesson.id];
                 const isDone = Boolean(prog?.completed);
-                const isNext = nextLesson?.id === lesson.id && !isDone;
+                const effectiveDone = getEffectiveCompletedExerciseIds(state, lesson);
+                const newLeftCount = isDone
+                  ? lesson.exercises.filter(
+                      (ex) => ex.isNew && !effectiveDone.has(ex.id),
+                    ).length
+                  : 0;
+                const isNext =
+                  (nextLesson?.id === lesson.id && !isDone) || newLeftCount > 0;
 
                 return (
                   <div
@@ -219,10 +227,17 @@ export function ModuleMap({
                         </div>
                       </div>
 
-                      {isDone && prog && (
-                        <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-lg tabular-nums shrink-0">
-                          {prog.bestAccuracy}%
+                      {newLeftCount > 0 ? (
+                        <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-1 rounded-lg tabular-nums shrink-0">
+                          +{newLeftCount} новых
                         </span>
+                      ) : (
+                        isDone &&
+                        prog && (
+                          <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-lg tabular-nums shrink-0">
+                            {prog.bestAccuracy}%
+                          </span>
+                        )
                       )}
                     </button>
 

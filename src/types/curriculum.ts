@@ -27,6 +27,7 @@ export interface BarChartData {
   subtitle?: string;
   unit: string;
   items: { label: string; value: number; highlight?: boolean }[];
+  hideValueLabels?: boolean;
 }
 
 export interface LineChartSeries {
@@ -69,6 +70,7 @@ export type ChartSpec =
 interface BaseExercise {
   id: string;
   stage?: 1 | 2 | 3;
+  isNew?: boolean;
   source: SourceTag;
   sourceRef?: string;
   prompt: string;
@@ -91,6 +93,10 @@ export interface ErrorSpotterExercise extends BaseExercise {
   /** Index of the erroneous segment */
   errorIndex: number;
   correctedSegment: string;
+  /** Optional explicit accepted typed corrections */
+  acceptedCorrections?: string[];
+  /** Whether typing the correction is required (defaults to true for English segments) */
+  requireTypedCorrection?: boolean;
 }
 
 export interface ChipBuilderExercise extends BaseExercise {

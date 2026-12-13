@@ -163,6 +163,7 @@ export const M1_PART2_LESSONS: Lesson[] = [
             subtitle: 'Measured in thousands of users',
             unit: 'k',
             xLabels: ['08:00', '11:00', '14:00', '17:00', '20:00', '23:00'],
+            hidePointLabels: true,
             series: [
               { name: 'Wildberries', color: '#B45309', values: [18, 31, 43, 48, 72, 46] },
               { name: 'Ozon', color: '#1D4ED8', values: [15, 27, 37, 41, 67, 35] },
@@ -420,6 +421,7 @@ export const M1_PART2_LESSONS: Lesson[] = [
           'was',
           'around 30,000.',
           'of Yandex Market',
+          'were',
         ],
         acceptedSentences: ['The corresponding figure for Yandex Market was around 30,000.'],
         explanation:
@@ -573,12 +575,73 @@ export const M1_PART2_LESSONS: Lesson[] = [
           'than that for',
           'Yandex Market.',
           'than Yandex Market.',
+          'was higher',
         ],
         acceptedSentences: [
           'At 20:00, the figure for Ozon is higher than that for Yandex Market.',
         ],
         explanation:
           'Сравниваем показатель с показателем («than that for Yandex Market»), а для типичного дня берём Present Simple (is).',
+      },
+      {
+        id: 'm1-l4-e19',
+        stage: 2,
+        isNew: true,
+        type: 'error_spotter',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 7',
+        prompt: 'Найди неточный предлог после слова visitors',
+        segments: [
+          'At 08:00,',
+          'the number of visitors for Wildberries',
+          'stood at',
+          '18,000.',
+        ],
+        errorIndex: 1,
+        correctedSegment: 'the number of visitors to Wildberries',
+        acceptedCorrections: ['to', 'visitors to', 'the number of visitors to Wildberries'],
+        explanation:
+          'После слова visitors всегда ставится предлог TO («посетители куда?» -> visitors to Wildberries), а предлог FOR идёт после numbers («visitor numbers for Wildberries»).',
+      },
+      {
+        id: 'm1-l4-e20',
+        stage: 2,
+        isNew: true,
+        type: 'gap_fill',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 7',
+        prompt: 'Впиши 3 слова с предлогом for («показатели посещаемости»)',
+        hint: 'v... n... f... (мн. ч. + предлог)',
+        sentenceWithGap:
+          'At 08:00, ___ Wildberries stand at just under 20,000.',
+        inputMode: 'type',
+        placeholder: '3 слова на английском...',
+        acceptedAnswers: ['visitor numbers for'],
+        explanation:
+          '«visitor numbers for Wildberries» требует глагол во множественном числе (stand at) и предлог for.',
+      },
+      {
+        id: 'm1-l4-e21',
+        stage: 3,
+        isNew: true,
+        type: 'open_write',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 5-7',
+        prompt: 'Переведи 2 предложения без повторов: Wildberries, Ozon и Яндекс Маркет в 08:00',
+        taskInstruction:
+          'Переведи (типичный день = Present Simple): «В 08:00 число посетителей Ozon составляет около 15 тысяч. Соответствующий показатель Яндекс Маркета ниже показателя Ozon и равняется примерно 9 тысячам.»',
+        minWords: 16,
+        modelAnswer:
+          'At 08:00, the number of visitors to Ozon stands at around 15,000. The corresponding figure for Yandex Market is lower than that for Ozon, at around 9,000.',
+        alternativeAnswer:
+          'At 08:00, visitor numbers for Ozon stand at roughly 15,000, while the corresponding figure for Yandex Market is lower than that for Ozon, at about 9,000.',
+        checklist: [
+          'Использовано Present Simple (stands at / is), так как лет нет',
+          'Правильный предлог: visitors TO Ozon (или visitor numbers FOR Ozon)',
+          'Использовано «the corresponding figure for» и «that for»',
+        ],
+        explanation:
+          'Отлично закрепляет разницу между visitors to, numbers for и that for.',
       },
     ],
   },
@@ -1108,6 +1171,66 @@ export const M1_PART2_LESSONS: Lesson[] = [
         explanation:
           'Только account берёт предлог for; у constitute предлога нет.',
       },
+      {
+        id: 'm1-l5-e18',
+        stage: 2,
+        isNew: true,
+        type: 'error_spotter',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 8-9',
+        prompt: 'Найди частую ошибку в придаточном предложении после запятой (what vs which)',
+        segments: [
+          'Writing accounted for 42%,',
+          'what was',
+          'the largest share',
+          'of total study time.',
+        ],
+        errorIndex: 1,
+        correctedSegment: 'which was',
+        acceptedCorrections: ['which', 'which was'],
+        explanation:
+          'В английском языке после запятой для пояснения всего факта («что являлось наибольшей долей») ставится только WHICH (никогда не what).',
+      },
+      {
+        id: 'm1-l5-e19',
+        stage: 2,
+        isNew: true,
+        type: 'gap_fill',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 8-9',
+        prompt: 'Впиши 3 слова для дроби 48% («чуть меньше половины»)',
+        hint: 'j... u... h... (или a... h...)',
+        sentenceWithGap:
+          'Together, pets (27%) and food (21%) represented ___ of all posts.',
+        inputMode: 'type',
+        placeholder: '3 слова на английском...',
+        acceptedAnswers: ['just under half', 'slightly under half'],
+        explanation:
+          '48% - это «just under half» (или «almost half»). Никогда не называй 48% просто «half».',
+      },
+      {
+        id: 'm1-l5-e20',
+        stage: 3,
+        isNew: true,
+        type: 'open_write',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 8-9',
+        prompt: 'Переведи с русского на английский: доли с «which was» и «the corresponding figure for»',
+        taskInstruction:
+          'Переведи: «В 2024 году на Writing приходилось 42% времени подготовки, что являлось наибольшей долей. Соответствующий показатель для Reading составлял чуть больше четверти (28%).»',
+        minWords: 18,
+        modelAnswer:
+          'In 2024, Writing accounted for 42% of preparation time, which was the largest share. The corresponding figure for Reading made up just over a quarter, at 28%.',
+        alternativeAnswer:
+          'In 2024, Writing represented 42% of study time, which was the largest proportion, while the corresponding figure for Reading constituted just over a quarter (28%).',
+        checklist: [
+          'Использовано «, which was» (без what)',
+          'Использовано «The corresponding figure for Reading» (с предлогом for)',
+          '28% передано как «just over a quarter» или другим глаголом доли',
+        ],
+        explanation:
+          'Идеальная тренировка связки двух предложений без повтора глаголов и без кальки «what is».',
+      },
     ],
   },
   {
@@ -1569,6 +1692,66 @@ export const M1_PART2_LESSONS: Lesson[] = [
         ],
         explanation:
           'Связка «represent the largest / smallest category» чётко выделяет крайние позиции списка без повтора слова was.',
+      },
+      {
+        id: 'm1-l6-e16',
+        stage: 2,
+        isNew: true,
+        type: 'error_spotter',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 10-12',
+        prompt: 'Найди ошибку в сочетании «figure + least» (вместо lowest)',
+        segments: [
+          'Python ranked first at 58%,',
+          'whereas the figure for Ruby',
+          'was by far the least',
+          'at just 6%.',
+        ],
+        errorIndex: 2,
+        correctedSegment: 'was by far the lowest',
+        acceptedCorrections: ['lowest', 'the lowest', 'was by far the lowest'],
+        explanation:
+          'Про показатель (figure) всегда говорят lowest / highest («самый низкий / высокий»). Слово the least используется с неисчисляемыми (the least money) или после spend (spent the least).',
+      },
+      {
+        id: 'm1-l6-e17',
+        stage: 2,
+        isNew: true,
+        type: 'gap_fill',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 12',
+        prompt: 'Впиши 2 слова для исчисляемого слова visitors («меньше всего»)',
+        hint: 't... f... (артикль + превосходная степень от few)',
+        sentenceWithGap:
+          'Yandex Market attracted ___ visitors of the three platforms.',
+        inputMode: 'type',
+        placeholder: '2 слова на английском...',
+        acceptedAnswers: ['the fewest'],
+        explanation:
+          'Visitors можно посчитать поштучно, поэтому ставим «the fewest visitors».',
+      },
+      {
+        id: 'm1-l6-e18',
+        stage: 3,
+        isNew: true,
+        type: 'open_write',
+        source: 'tutor_pdf',
+        sourceRef: 'стр. 10-12',
+        prompt: 'Переведи рейтинг языков без ошибок со скобками и союзом whereas',
+        taskInstruction:
+          'Переведи: «Python занимал первое место с показателем 58%, за ним следовал JavaScript на уровне 24%, тогда как показатель Ruby был с большим отрывом самым низким и составлял всего 6%.» (Совет: ставь запятую перед whereas, не начинай с него новое предложение!)',
+        minWords: 18,
+        modelAnswer:
+          'Python ranked first at 58%, followed by JavaScript at 24%, whereas the figure for Ruby was by far the lowest, at just 6%.',
+        alternativeAnswer:
+          'Python had the highest figure at 58%, followed by JavaScript (24%), while Ruby ranked last at only 6%.',
+        checklist: [
+          'Перед whereas стоит запятая внутри одного предложения (не точка)',
+          'Для показателя Ruby выбрано «the lowest» (не least)',
+          'Число в скобках (24%) или через запятую «, at just 6%» оформлено чисто',
+        ],
+        explanation:
+          'Совет про скобки: писать цифру в скобках вроде «JavaScript (24%)» в Task 1 можно и это абсолютно нормально, но важно не злоупотреблять скобками в каждом слове - чередуй их с «at 24%».',
       },
     ],
   },

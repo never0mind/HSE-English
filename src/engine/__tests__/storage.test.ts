@@ -5,8 +5,10 @@ import {
   createEmptyState,
   deleteWritingEntry,
   exportStateJson,
+  getEffectiveCompletedExerciseIds,
   mergeTrainerStates,
   parseImportedState,
+  recordExercisePass,
   recordMistake,
   saveWritingEntry,
   toggleSavedPhrase,
@@ -106,11 +108,34 @@ describe('storage engine', () => {
     const afterDelete = deleteWritingEntry(merged, merged.writingHistory[0].id);
     expect(afterDelete.writingHistory).toHaveLength(0);
 
-    // Backward compatibility with legacy backups missing writingHistory / savedPhrases
+    // Backward compatibility with legacy backups missing writingHistory / savedPhrases / completedExercises
     const legacy = parseImportedState(
-      JSON.stringify({ version: 1, lessons: {}, mistakes: {}, totalSessions: 2 }),
+      JSON.stringify({ version: 1, lessons: { l1: { completed: true, bestAccuracy: 100, attempts: 1 } }, mistakes: {}, totalSessions: 2 }),
     );
     expect(legacy?.writingHistory).toEqual([]);
     expect(legacy?.savedPhrases).toEqual([]);
+    expect(legacy?.completedExercises).toEqual({});
+
+    if (legacy) {
+      const doneIds = getEffectiveCompletedExerciseIds(legacy, {
+        id: 'l1',
+        exercises: [
+          { id: 'old-1', isNew: false },
+          { id: 'new-1', isNew: true },
+        ],
+      });
+      expect(doneIds.has('old-1')).toBe(true);
+      expect(doneIds.has('new-1')).toBe(false);
+
+      const passed = recordExercisePass(legacy, 'new-1');
+      const doneAfter = getEffectiveCompletedExerciseIds(passed, {
+        id: 'l1',
+        exercises: [
+          { id: 'old-1', isNew: false },
+          { id: 'new-1', isNew: true },
+        ],
+      });
+      expect(doneAfter.has('new-1')).toBe(true);
+    }
   });
 });

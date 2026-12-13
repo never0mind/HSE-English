@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { RotateCcw } from 'lucide-react';
 import type { ChipBuilderExercise } from '../../types/curriculum';
 
@@ -8,15 +9,40 @@ interface Props {
   onChange: (indices: number[]) => void;
 }
 
+function hashChipOrder(seed: string, text: string, idx: number): number {
+  const full = `${seed}:${idx}:${text}`;
+  let h = 2166136261;
+  for (let i = 0; i < full.length; i++) {
+    h ^= full.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
 export function ChipBuilder({
   exercise,
   selectedIndices,
   locked,
   onChange,
 }: Props) {
-  const handleAdd = (idx: number) => {
-    if (locked || selectedIndices.includes(idx)) return;
-    onChange([...selectedIndices, idx]);
+  const shuffledBank = useMemo(() => {
+    const items = exercise.chips.map((chip, origIdx) => ({
+      chip,
+      origIdx,
+      sortKey: hashChipOrder(exercise.id, chip, origIdx),
+    }));
+    items.sort((a, b) => a.sortKey - b.sortKey);
+    const sameOrder = items.every((it, idx) => it.origIdx === idx);
+    if (sameOrder && items.length > 1) {
+      const first = items.shift();
+      if (first) items.push(first);
+    }
+    return items;
+  }, [exercise.id, exercise.chips]);
+
+  const handleAdd = (origIdx: number) => {
+    if (locked || selectedIndices.includes(origIdx)) return;
+    onChange([...selectedIndices, origIdx]);
   };
 
   const handleRemove = (pos: number) => {
@@ -62,16 +88,16 @@ export function ChipBuilder({
         )}
       </div>
 
-      {/* Word Bank */}
+      {/* Shuffled Word Bank */}
       <div className="flex flex-wrap gap-2">
-        {exercise.chips.map((chip, idx) => {
-          const used = selectedIndices.includes(idx);
+        {shuffledBank.map(({ chip, origIdx }) => {
+          const used = selectedIndices.includes(origIdx);
           return (
             <button
-              key={`${chip}-${idx}`}
+              key={`${chip}-${origIdx}`}
               type="button"
               disabled={locked || used}
-              onClick={() => handleAdd(idx)}
+              onClick={() => handleAdd(origIdx)}
               className={`px-3.5 py-2.5 min-h-11 rounded-xl border text-sm font-medium transition-all ${
                 used
                   ? 'bg-slate-100 border-slate-200 text-transparent select-none'

@@ -1,24 +1,43 @@
+import { useMemo } from 'react';
 import type { ErrorSpotterExercise } from '../../types/curriculum';
+import {
+  needsErrorSpotterTypedCorrection,
+  splitErrorSpotterToWords,
+} from '../../engine/checker';
 
 interface Props {
   exercise: ErrorSpotterExercise;
-  selectedIndex: number | null;
+  selectedWordIndex: number | null;
+  correctionValue: string;
   locked: boolean;
-  onSelect: (index: number) => void;
+  onSelectWord: (wordIndex: number, segmentIndex: number) => void;
+  onChangeCorrection: (val: string) => void;
+  onGiveUpCorrection?: () => void;
+  onSubmit?: () => void;
 }
 
 export function ErrorSpotter({
   exercise,
-  selectedIndex,
+  selectedWordIndex,
+  correctionValue,
   locked,
-  onSelect,
+  onSelectWord,
+  onChangeCorrection,
+  onGiveUpCorrection,
+  onSubmit,
 }: Props) {
+  const tokens = useMemo(
+    () => splitErrorSpotterToWords(exercise.segments, exercise.errorIndex),
+    [exercise.segments, exercise.errorIndex],
+  );
+  const needsTyped = needsErrorSpotterTypedCorrection(exercise);
+
   return (
     <div className="space-y-3">
-      <div className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap gap-2 leading-relaxed tactile-card">
-        {exercise.segments.map((seg, idx) => {
-          const isSelected = selectedIndex === idx;
-          const isError = idx === exercise.errorIndex;
+      <div className="bg-white border border-slate-200 rounded-2xl p-4 flex flex-wrap gap-1.5 leading-relaxed tactile-card">
+        {tokens.map((tok, wIdx) => {
+          const isSelected = selectedWordIndex === wIdx;
+          const isError = tok.isErrorWord;
 
           let chipClass =
             'bg-slate-50 border-slate-200 text-slate-800 hover:border-blue-400';
@@ -38,17 +57,53 @@ export function ErrorSpotter({
 
           return (
             <button
-              key={idx}
+              key={wIdx}
               type="button"
               disabled={locked}
-              onClick={() => onSelect(idx)}
-              className={`tactile-btn px-3 py-2.5 min-h-11 rounded-xl border text-[15px] ${chipClass}`}
+              onClick={() => onSelectWord(wIdx, tok.segmentIndex)}
+              className={`tactile-btn px-2.5 py-2 min-h-10 rounded-xl border text-[15px] ${chipClass}`}
             >
-              {seg}
+              {tok.text}
             </button>
           );
         })}
       </div>
+
+      {!locked && selectedWordIndex !== null && needsTyped && (
+        <div className="bg-blue-50/60 border border-blue-200 rounded-2xl p-3.5 space-y-2 animate-fadeIn">
+          <div className="flex items-center justify-between gap-2">
+            <label className="text-xs font-bold text-blue-900">
+              Впиши правильный вариант:
+            </label>
+            {onGiveUpCorrection && (
+              <button
+                type="button"
+                onClick={onGiveUpCorrection}
+                className="text-[11px] font-semibold text-slate-600 hover:text-slate-900 underline"
+              >
+                Не знаю, показать ответ
+              </button>
+            )}
+          </div>
+          <input
+            type="text"
+            value={correctionValue}
+            onChange={(e) => onChangeCorrection(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && correctionValue.trim() && onSubmit) {
+                e.preventDefault();
+                onSubmit();
+              }
+            }}
+            enterKeyHint="done"
+            placeholder="Исправленное слово или фраза..."
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-base text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-500/25"
+          />
+        </div>
+      )}
 
       {locked && (
         <div className="text-sm bg-emerald-50/80 border border-emerald-200 rounded-xl px-3.5 py-2.5 text-emerald-950 animate-fadeIn">
