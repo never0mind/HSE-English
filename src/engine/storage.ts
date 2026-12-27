@@ -31,6 +31,7 @@ export interface SavedPhrase {
   meaning: string;
   lessonTitle: string;
   note?: string;
+  starred?: boolean;
   savedAt: string;
 }
 
@@ -322,6 +323,27 @@ export function toggleSavedPhrase(
   };
 }
 
+export function togglePhraseStar(
+  state: TrainerState,
+  phraseId: string,
+): TrainerState {
+  let changed = false;
+  const next = state.savedPhrases.map((p) => {
+    if (p.id !== phraseId) return p;
+    changed = true;
+    return {
+      ...p,
+      starred: !p.starred,
+    };
+  });
+  if (!changed) return state;
+  return {
+    ...state,
+    updatedAt: new Date().toISOString(),
+    savedPhrases: next,
+  };
+}
+
 export function updateSavedPhraseNote(
   state: TrainerState,
   phraseId: string,
@@ -408,6 +430,7 @@ export function mergeTrainerStates(
       phraseMap.set(key, {
         ...newer,
         note: newer.note || prev.note || item.note,
+        starred: Boolean(newer.starred || prev.starred || item.starred),
       });
     }
   }

@@ -13,10 +13,14 @@ import {
   recordMistake,
   saveState,
   saveWritingEntry,
+  togglePhraseStar,
   toggleSavedPhrase,
   updateSavedPhraseNote,
 } from './engine/storage';
-import { buildPhraseBankLesson } from './engine/phraseDrill';
+import {
+  buildCorePhrasesLesson,
+  buildPhraseBankLesson,
+} from './engine/phraseDrill';
 import type { TrainerState } from './engine/storage';
 import {
   loadGistConfig,
@@ -165,6 +169,26 @@ export function App() {
 
     setIsMistakeMode(true);
     setActiveLesson(virtualLesson);
+    window.scrollTo({ top: 0 });
+  };
+
+  const handleStartCorePhraseDrill = () => {
+    setHistoryOpen(false);
+    setIsMistakeMode(true);
+    setActiveLesson(buildCorePhrasesLesson());
+    window.scrollTo({ top: 0 });
+  };
+
+  const handleStartStarredPhraseDrill = () => {
+    const starred = state.savedPhrases.filter((p) => p.starred);
+    const drillLesson = buildPhraseBankLesson(
+      starred,
+      'Тренировка избранных фраз',
+    );
+    if (!drillLesson) return;
+    setHistoryOpen(false);
+    setIsMistakeMode(true);
+    setActiveLesson(drillLesson);
     window.scrollTo({ top: 0 });
   };
 
@@ -331,6 +355,11 @@ export function App() {
           onUpdatePhraseNote={(phraseId, note) =>
             setState((prev) => updateSavedPhraseNote(prev, phraseId, note))
           }
+          onToggleStarPhrase={(phraseId) =>
+            setState((prev) => togglePhraseStar(prev, phraseId))
+          }
+          onStartCorePhraseDrill={handleStartCorePhraseDrill}
+          onStartStarredPhraseDrill={handleStartStarredPhraseDrill}
           onStartPhraseDrill={
             state.savedPhrases.length > 0 ? handleStartPhraseDrill : undefined
           }

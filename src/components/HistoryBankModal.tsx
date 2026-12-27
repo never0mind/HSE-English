@@ -6,6 +6,8 @@ import {
   FileText,
   Play,
   Plus,
+  Sparkles,
+  Star,
   Trash2,
   X,
 } from 'lucide-react';
@@ -22,6 +24,9 @@ interface Props {
   onAddPhrase: (phrase: string, meaning: string, note?: string) => void;
   onRemovePhrase: (phrase: SavedPhrase) => void;
   onUpdatePhraseNote: (phraseId: string, note: string) => void;
+  onToggleStarPhrase?: (phraseId: string) => void;
+  onStartCorePhraseDrill?: () => void;
+  onStartStarredPhraseDrill?: () => void;
   onStartPhraseDrill?: () => void;
   onClose: () => void;
 }
@@ -33,6 +38,9 @@ export function HistoryBankModal({
   onAddPhrase,
   onRemovePhrase,
   onUpdatePhraseNote,
+  onToggleStarPhrase,
+  onStartCorePhraseDrill,
+  onStartStarredPhraseDrill,
   onStartPhraseDrill,
   onClose,
 }: Props) {
@@ -69,6 +77,8 @@ export function HistoryBankModal({
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
     );
   };
+
+  const starredCount = savedPhrases.filter((p) => p.starred).length;
 
   const selectedEntries =
     selectedIds.length > 0
@@ -304,6 +314,28 @@ export function HistoryBankModal({
                 </button>
               </form>
 
+              {onStartCorePhraseDrill && (
+                <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-blue-950 flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                      Золотой минимум (20 универсальных фраз)
+                    </div>
+                    <p className="text-[11px] text-blue-900/80 leading-snug mt-0.5">
+                      Хватает для Line, Bar, Pie, Table и прогнозов без зубрёжки 70+ фраз.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onStartCorePhraseDrill}
+                    className="tactile-btn px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    Тренировать 20 фраз
+                  </button>
+                </div>
+              )}
+
               {savedPhrases.length === 0 ? (
                 <div className="rounded-2xl bg-slate-50 border border-slate-200 p-5 text-center space-y-1.5">
                   <p className="text-sm font-semibold text-slate-800">
@@ -316,14 +348,24 @@ export function HistoryBankModal({
               ) : (
                 <>
                   <div className="flex flex-wrap items-center justify-end gap-2">
+                    {starredCount > 0 && onStartStarredPhraseDrill && (
+                      <button
+                        type="button"
+                        onClick={onStartStarredPhraseDrill}
+                        className="tactile-btn px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                      >
+                        <Star className="w-3.5 h-3.5 fill-current" />
+                        Избранное ({starredCount})
+                      </button>
+                    )}
                     {onStartPhraseDrill && (
                       <button
                         type="button"
                         onClick={onStartPhraseDrill}
-                        className="tactile-btn px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                        className="tactile-btn px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
-                        Потренировать фразы
+                        Все мои ({savedPhrases.length})
                       </button>
                     )}
                     <button
@@ -334,7 +376,7 @@ export function HistoryBankModal({
                           formatSavedPhrasesForChat(savedPhrases),
                         )
                       }
-                      className="tactile-btn px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                      className="tactile-btn px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"
                     >
                       {copiedKey === 'all-phrases' ? (
                         <>
@@ -344,7 +386,7 @@ export function HistoryBankModal({
                       ) : (
                         <>
                           <Copy className="w-3.5 h-3.5" />
-                          Скопировать фразы для разбора в чате
+                          В чат
                         </>
                       )}
                     </button>
@@ -368,15 +410,38 @@ export function HistoryBankModal({
                               {item.lessonTitle}
                             </div>
                           </div>
-                          <button
-                            type="button"
-                            onClick={() => onRemovePhrase(item)}
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 shrink-0"
-                            title="Убрать из банка"
-                            aria-label="Убрать фразу"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                          <div className="flex items-center gap-1 shrink-0">
+                            {onToggleStarPhrase && (
+                              <button
+                                type="button"
+                                onClick={() => onToggleStarPhrase(item.id)}
+                                className={`p-1.5 rounded-lg transition-colors ${
+                                  item.starred
+                                    ? 'text-amber-500 bg-amber-50'
+                                    : 'text-slate-400 hover:text-amber-500 hover:bg-amber-50'
+                                }`}
+                                title={
+                                  item.starred
+                                    ? 'Убрать из избранного'
+                                    : 'Отметить как главное'
+                                }
+                                aria-label="Избранное"
+                              >
+                                <Star
+                                  className={`w-3.5 h-3.5 ${item.starred ? 'fill-current' : ''}`}
+                                />
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => onRemovePhrase(item)}
+                              className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50"
+                              title="Убрать из банка"
+                              aria-label="Убрать фразу"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
                         </div>
 
                         {editingNoteId === item.id ? (

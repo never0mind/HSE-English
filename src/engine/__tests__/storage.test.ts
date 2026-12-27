@@ -11,9 +11,11 @@ import {
   recordExercisePass,
   recordMistake,
   saveWritingEntry,
+  togglePhraseStar,
   toggleSavedPhrase,
   updateSavedPhraseNote,
 } from '../storage';
+import { buildCorePhrasesLesson } from '../phraseDrill';
 
 describe('storage engine', () => {
   it('records and clears mistakes cleanly', () => {
@@ -137,5 +139,11 @@ describe('storage engine', () => {
       });
       expect(doneAfter.has('new-1')).toBe(true);
     }
+
+    const starredState = togglePhraseStar(local, local.savedPhrases[0].id);
+    expect(starredState.savedPhrases[0].starred).toBe(true);
+
+    const coreLesson = buildCorePhrasesLesson();
+    expect(coreLesson.exercises).toHaveLength(20);
   });
 });
