@@ -16,6 +16,7 @@ import {
   updateSavedPhraseNote,
 } from '../storage';
 import { buildCorePhrasesLesson } from '../phraseDrill';
+import { formatWritingHistoryForChat } from '../checker';
 
 describe('storage engine', () => {
   it('records and clears mistakes cleanly', () => {
@@ -145,5 +146,29 @@ describe('storage engine', () => {
 
     const coreLesson = buildCorePhrasesLesson();
     expect(coreLesson.exercises).toHaveLength(20);
+
+    const coreT2Lesson = buildCorePhrasesLesson('module-2-task2');
+    expect(coreT2Lesson.exercises).toHaveLength(20);
+    expect(
+      new Set(coreT2Lesson.exercises.map((e) => e.id)).size,
+    ).toBe(20);
+
+    const t2Chat = formatWritingHistoryForChat([
+      {
+        id: 'w2',
+        moduleId: 'module-2-task2',
+        lessonId: 'm2-l7',
+        lessonTitle: 'Боевой минимум Task 2',
+        exerciseId: 'm2-l7-e18',
+        prompt: 'Full essay',
+        taskInstruction: 'Write 250+ words',
+        userText: 'It is widely believed that...',
+        modelAnswer: 'It is widely believed that...',
+        savedAt: '2026-12-27T12:00:00Z',
+        markedForRetry: false,
+      },
+    ]);
+    expect(t2Chat).toContain('Task Response');
+    expect(t2Chat).not.toContain('Task Achievement');
   });
 });

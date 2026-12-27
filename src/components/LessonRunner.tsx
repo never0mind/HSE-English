@@ -691,6 +691,9 @@ export function LessonRunner({
             correctionValue={errCorrection}
             locked={checkResult !== null}
             onSelectWord={(wordIdx, segIdx) => {
+              if (wordIdx !== errWordSelected) {
+                setErrCorrection('');
+              }
               setErrWordSelected(wordIdx);
               setErrSelected(segIdx);
             }}
@@ -738,6 +741,7 @@ export function LessonRunner({
           <OpenWrite
             key={exercise.id}
             exercise={exercise}
+            moduleId={lesson.moduleId}
             lessonTitle={lesson.title}
             text={openText}
             revealed={openRevealed}
@@ -856,28 +860,30 @@ export function LessonRunner({
           onClick={() => setTheorySheetOpen(false)}
         >
           <div
-            className="bg-paper rounded-t-3xl sm:rounded-2xl w-full max-w-2xl p-5 space-y-4 shadow-xl safe-bottom max-h-[88dvh] overflow-y-auto"
+            className="bg-paper rounded-t-3xl sm:rounded-2xl w-full max-w-2xl max-h-[88dvh] flex flex-col overflow-hidden shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-base font-bold text-slate-900">
+            <div className="px-5 pt-4 pb-3 border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
+              <h3 className="text-base font-bold text-slate-900 min-w-0 truncate">
                 {lesson.title}
               </h3>
               <button
                 type="button"
                 onClick={() => setTheorySheetOpen(false)}
-                className="min-w-11 min-h-11 rounded-xl bg-slate-200/70 text-slate-700 flex items-center justify-center"
+                className="min-w-11 min-h-11 rounded-xl bg-slate-200/70 text-slate-700 flex items-center justify-center shrink-0"
                 aria-label="Закрыть"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <TheoryView
-            theory={lesson.theory}
-            lessonTitle={lesson.title}
-            savedPhraseKeys={savedPhraseKeys}
-            onTogglePhrase={onTogglePhrase}
-          />
+            <div className="px-5 py-4 overflow-y-auto flex-1 min-h-0 overscroll-contain safe-bottom">
+              <TheoryView
+                theory={lesson.theory}
+                lessonTitle={lesson.title}
+                savedPhraseKeys={savedPhraseKeys}
+                onTogglePhrase={onTogglePhrase}
+              />
+            </div>
           </div>
         </div>
       )}

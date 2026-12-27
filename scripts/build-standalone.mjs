@@ -69,7 +69,7 @@ const html = `<!doctype html>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="HSE English" />
-    <title>HSE English Trainer — Writing Task 1</title>
+    <title>HSE English Trainer — Writing Task 1 & 2</title>
     <style>${css}</style>
   </head>
   <body class="bg-paper text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">

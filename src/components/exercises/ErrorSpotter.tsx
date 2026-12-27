@@ -30,6 +30,11 @@ export function ErrorSpotter({
     () => splitErrorSpotterToWords(exercise.segments, exercise.errorIndex),
     [exercise.segments, exercise.errorIndex],
   );
+  const selectedSegmentText =
+    selectedWordIndex !== null && tokens[selectedWordIndex]
+      ? exercise.segments[tokens[selectedWordIndex].segmentIndex]
+      : '';
+
   const needsTyped = needsErrorSpotterTypedCorrection(exercise);
 
   return (
@@ -73,7 +78,9 @@ export function ErrorSpotter({
         <div className="bg-blue-50/60 border border-blue-200 rounded-2xl p-3.5 space-y-2 animate-fadeIn">
           <div className="flex items-center justify-between gap-2">
             <label className="text-xs font-bold text-blue-900">
-              Впиши правильный вариант:
+              {selectedSegmentText
+                ? `Замени «${selectedSegmentText}» на:`
+                : 'Впиши правильный вариант:'}
             </label>
             {onGiveUpCorrection && (
               <button

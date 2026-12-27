@@ -6,7 +6,7 @@ export const SOURCE_LABELS: Record<
 > = {
   tutor_pdf: {
     short: 'Памятка репетитора',
-    full: 'IELTS_Task 1.pdf (материал личной репетиторши)',
+    full: 'Памятка личного репетитора (Task 1 и Task 2)',
     badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
   },
   sorokina_course: {
@@ -158,7 +158,14 @@ export type TheoryVisualKind =
   | 'intensity_scale'
   | 'timeline_map'
   | 'comparison_bridge'
-  | 'checklist_pillars';
+  | 'checklist_pillars'
+  | 't2_essay_skeleton'
+  | 't2_six_types_map'
+  | 't2_intro_formula'
+  | 't2_peel_vs_solution'
+  | 't2_linkers_bridge'
+  | 't2_hedging_scale'
+  | 't2_checklist_pillars';
 
 export interface TheoryRoadmapBlock {
   type: 'roadmap';
@@ -288,6 +295,7 @@ export interface Lesson {
 export interface Module {
   id: string;
   title: string;
+  shortTitle?: string;
   description: string;
   source: SourceTag;
   lessons: Lesson[];

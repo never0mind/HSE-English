@@ -5,6 +5,7 @@ import type {
   MatchingExercise,
   MultipleChoiceExercise,
 } from '../types/curriculum';
+import { inferModuleId } from './storage';
 import type { SavedPhrase, WritingEntry } from './storage';
 
 /**
@@ -207,14 +208,19 @@ export function checkMatching(
 }
 
 export function formatOpenWriteForChat(params: {
+  moduleId?: string;
   lessonTitle: string;
   prompt: string;
   taskInstruction: string;
   userText: string;
   modelAnswer: string;
 }): string {
+  const isTask2 = params.moduleId === 'module-2-task2';
+  const taskLabel = isTask2
+    ? 'Writing Task 2 (Task Response, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy)'
+    : 'Writing Task 1 (Task Achievement, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy)';
   return [
-    `Проверь, пожалуйста, мой ответ из тренажёра (${params.lessonTitle}):`,
+    `Проверь, пожалуйста, мой ответ из тренажёра (${params.lessonTitle}) по 4 критериям ${taskLabel}:`,
     ``,
     `Задание: ${params.prompt}`,
     `Условие: ${params.taskInstruction}`,
@@ -222,17 +228,30 @@ export function formatOpenWriteForChat(params: {
     `Мой ответ:`,
     params.userText.trim() || '(пусто)',
     ``,
-    `Эталон из памятки:`,
+    `Эталон:`,
     params.modelAnswer,
   ].join('\n');
 }
 
 export function formatWritingHistoryForChat(entries: WritingEntry[]): string {
   if (entries.length === 0) return '';
+  const hasT1 = entries.some(
+    (e) => inferModuleId(e.lessonId, e.moduleId) === 'module-1-task1',
+  );
+  const hasT2 = entries.some(
+    (e) => inferModuleId(e.lessonId, e.moduleId) === 'module-2-task2',
+  );
+
   const blocks = entries.map((e, idx) => {
     const date = e.savedAt.slice(0, 10);
+    const modTag =
+      hasT1 && hasT2
+        ? inferModuleId(e.lessonId, e.moduleId) === 'module-2-task2'
+          ? '[Task 2] '
+          : '[Task 1] '
+        : '';
     return [
-      `--- Ответ ${idx + 1} (${e.lessonTitle}, ${date}) ---`,
+      `--- ${modTag}Ответ ${idx + 1} (${e.lessonTitle}, ${date}) ---`,
       `Задание: ${e.prompt}`,
       `Условие: ${e.taskInstruction}`,
       `Мой текст:`,
@@ -242,8 +261,15 @@ export function formatWritingHistoryForChat(entries: WritingEntry[]): string {
     ].join('\n');
   });
 
+  const criteriaHeader =
+    hasT1 && hasT2
+      ? 'по 4 критериям Writing Task 1 (Task Achievement) и Writing Task 2 (Task Response), а также Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy.'
+      : hasT2
+        ? 'по 4 критериям Writing Task 2 (Task Response, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy).'
+        : 'по 4 критериям Writing Task 1 (Task Achievement, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy).';
+
   return [
-    `Проверь, пожалуйста, мои письменные ответы из тренажёра по 4 критериям Writing Task 1 (Task Achievement, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy).`,
+    `Проверь, пожалуйста, мои письменные ответы из тренажёра ${criteriaHeader}`,
     `Объясни каждую ошибку: почему нужна другая конструкция, слово или время, и покажи улучшенный вариант.`,
     ``,
     ...blocks,

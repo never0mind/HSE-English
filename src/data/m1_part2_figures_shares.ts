@@ -601,7 +601,7 @@ export const M1_PART2_LESSONS: Lesson[] = [
         correctedSegment: 'the number of visitors to Wildberries',
         acceptedCorrections: ['to', 'visitors to', 'the number of visitors to Wildberries'],
         explanation:
-          'После слова visitors всегда ставится предлог TO («посетители куда?» -> visitors to Wildberries), а предлог FOR идёт после numbers («visitor numbers for Wildberries»).',
+          'После слова visitors всегда ставится предлог TO («посетители куда?»: visitors to Wildberries), а предлог FOR идёт после numbers («visitor numbers for Wildberries»).',
       },
       {
         id: 'm1-l4-e20',

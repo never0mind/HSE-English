@@ -13,6 +13,8 @@ import { ThemeToggle } from './ThemeToggle';
 
 interface Props {
   modules: Module[];
+  activeModuleId: string;
+  onSelectModule: (moduleId: string) => void;
   state: TrainerState;
   validMistakeCount: number;
   historyBadgeCount: number;
@@ -46,6 +48,8 @@ function groupByStage(lessons: Lesson[]): GroupedLessons[] {
 
 export function ModuleMap({
   modules,
+  activeModuleId,
+  onSelectModule,
   state,
   validMistakeCount,
   historyBadgeCount,
@@ -55,7 +59,9 @@ export function ModuleMap({
   onOpenHistory,
   onOpenBackup,
 }: Props) {
-  const allLessons = modules.flatMap((m) => m.lessons);
+  const activeModule =
+    modules.find((m) => m.id === activeModuleId) ?? modules[0];
+  const allLessons = activeModule ? activeModule.lessons : [];
   const totalLessons = allLessons.length;
   const completedLessons = allLessons.filter(
     (l) => state.lessons[l.id]?.completed,
@@ -73,10 +79,11 @@ export function ModuleMap({
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-xl font-bold text-slate-900 tracking-tight">
-              Writing Task 1
+              {activeModule?.title ?? 'Writing'}
             </h1>
             <p className="text-xs text-slate-600 mt-0.5">
-              Пошаговый маршрут: от пустого листа до готового описания графика
+              {activeModule?.description ??
+                'Пошаговый маршрут подготовки к экзамену'}
             </p>
           </div>
           <div className="flex items-center -mr-2">
@@ -91,6 +98,28 @@ export function ModuleMap({
           </button>
           </div>
         </div>
+
+        {modules.length > 1 && (
+          <div className="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl mt-3">
+            {modules.map((m) => {
+              const isSelected = m.id === activeModule?.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => onSelectModule(m.id)}
+                  className={`py-2 px-3 rounded-lg text-xs font-bold transition-colors ${
+                    isSelected
+                      ? 'bg-white text-slate-900 shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {m.shortTitle ?? m.title}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         <div className="h-1.5 bg-slate-200/80 rounded-full overflow-hidden mt-2.5">
           <div

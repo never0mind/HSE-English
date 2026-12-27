@@ -33,8 +33,21 @@ import { BackupModal } from './components/BackupModal';
 import { HistoryBankModal } from './components/HistoryBankModal';
 import { TheoryView } from './components/TheoryView';
 
+const ACTIVE_MODULE_KEY = 'hse_english_active_module';
+
 export function App() {
   const [state, setState] = useState<TrainerState>(() => loadState());
+  const [activeModuleId, setActiveModuleId] = useState<string>(() => {
+    try {
+      const saved = window.localStorage.getItem(ACTIVE_MODULE_KEY);
+      if (saved && ALL_MODULES.some((m) => m.id === saved)) {
+        return saved;
+      }
+    } catch {
+      // Ignore storage read errors
+    }
+    return ALL_MODULES[0]?.id ?? 'module-1-task1';
+  });
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
   const [initialLessonPhase, setInitialLessonPhase] = useState<
     'theory' | 'practice'
@@ -102,9 +115,30 @@ export function App() {
     return () => window.clearTimeout(timer);
   }, [state.updatedAt]);
 
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(ACTIVE_MODULE_KEY, activeModuleId);
+    } catch {
+      // Ignore storage write errors
+    }
+  }, [activeModuleId]);
+
   const allLessons = useMemo(
     () => ALL_MODULES.flatMap((m) => m.lessons),
     [],
+  );
+
+  const activeModuleLessons = useMemo(
+    () =>
+      ALL_MODULES.find((m) => m.id === activeModuleId)?.lessons ??
+      ALL_MODULES[0]?.lessons ??
+      [],
+    [activeModuleId],
+  );
+
+  const activeExerciseIds = useMemo(
+    () => new Set(activeModuleLessons.flatMap((l) => l.exercises.map((e) => e.id))),
+    [activeModuleLessons],
   );
 
   const exerciseById = useMemo(() => {
@@ -119,9 +153,10 @@ export function App() {
 
   const validMistakeExercises = useMemo(() => {
     return Object.values(state.mistakes)
+      .filter((m) => activeExerciseIds.has(m.exerciseId))
       .map((m) => exerciseById.get(m.exerciseId))
       .filter((e): e is Exercise => Boolean(e));
-  }, [state.mistakes, exerciseById]);
+  }, [state.mistakes, activeExerciseIds, exerciseById]);
 
   const savedPhraseKeys = useMemo(
     () =>
@@ -133,18 +168,26 @@ export function App() {
 
   const nextLessonAfterActive = useMemo(() => {
     if (!activeLesson || isMistakeMode) return null;
-    const idx = allLessons.findIndex((l) => l.id === activeLesson.id);
-    if (idx < 0 || idx + 1 >= allLessons.length) return null;
-    return allLessons[idx + 1];
-  }, [activeLesson, isMistakeMode, allLessons]);
+    const modLessons =
+      ALL_MODULES.find((m) => m.id === activeLesson.moduleId)?.lessons ?? [];
+    const idx = modLessons.findIndex((l) => l.id === activeLesson.id);
+    if (idx < 0 || idx + 1 >= modLessons.length) return null;
+    return modLessons[idx + 1];
+  }, [activeLesson, isMistakeMode]);
 
   const handleTogglePhrase = (
     phrase: string,
     meaning: string,
     lessonTitle: string,
+    moduleId?: string,
   ) => {
     setState((prev) =>
-      toggleSavedPhrase(prev, { phrase, meaning, lessonTitle }),
+      toggleSavedPhrase(prev, {
+        phrase,
+        meaning,
+        lessonTitle,
+        moduleId: moduleId ?? activeModuleId,
+      }),
     );
   };
 
@@ -172,15 +215,19 @@ export function App() {
     window.scrollTo({ top: 0 });
   };
 
-  const handleStartCorePhraseDrill = () => {
+  const handleStartCorePhraseDrill = (moduleId: string = activeModuleId) => {
     setHistoryOpen(false);
     setIsMistakeMode(true);
-    setActiveLesson(buildCorePhrasesLesson());
+    setActiveLesson(buildCorePhrasesLesson(moduleId));
     window.scrollTo({ top: 0 });
   };
 
-  const handleStartStarredPhraseDrill = () => {
-    const starred = state.savedPhrases.filter((p) => p.starred);
+  const handleStartStarredPhraseDrill = (moduleFilter?: string) => {
+    const starred = state.savedPhrases.filter((p) => {
+      if (!p.starred) return false;
+      if (!moduleFilter || moduleFilter === 'all') return true;
+      return (p.moduleId ?? 'module-1-task1') === moduleFilter;
+    });
     const drillLesson = buildPhraseBankLesson(
       starred,
       'Тренировка избранных фраз',
@@ -192,8 +239,12 @@ export function App() {
     window.scrollTo({ top: 0 });
   };
 
-  const handleStartPhraseDrill = () => {
-    const drillLesson = buildPhraseBankLesson(state.savedPhrases);
+  const handleStartPhraseDrill = (moduleFilter?: string) => {
+    const filtered = state.savedPhrases.filter((p) => {
+      if (!moduleFilter || moduleFilter === 'all') return true;
+      return (p.moduleId ?? 'module-1-task1') === moduleFilter;
+    });
+    const drillLesson = buildPhraseBankLesson(filtered);
     if (!drillLesson) return;
     setHistoryOpen(false);
     setIsMistakeMode(true);
@@ -215,9 +266,16 @@ export function App() {
         onPassExercise={(exerciseId) => {
           setState((prev) => recordExercisePass(prev, exerciseId));
         }}
-        onTogglePhrase={handleTogglePhrase}
+        onTogglePhrase={(phrase, meaning, lessonTitle) =>
+          handleTogglePhrase(phrase, meaning, lessonTitle, activeLesson.moduleId)
+        }
         onSaveWriting={(entry) => {
-          setState((prev) => saveWritingEntry(prev, entry));
+          setState((prev) =>
+            saveWritingEntry(prev, {
+              ...entry,
+              moduleId: activeLesson.moduleId,
+            }),
+          );
         }}
         onRecordMistake={(lessonId, exerciseId) => {
           setState((prev) => recordMistake(prev, lessonId, exerciseId));
@@ -275,7 +333,14 @@ export function App() {
             theory={theoryOnlyLesson.theory}
             lessonTitle={theoryOnlyLesson.title}
             savedPhraseKeys={savedPhraseKeys}
-            onTogglePhrase={handleTogglePhrase}
+            onTogglePhrase={(phrase, meaning, lessonTitle) =>
+              handleTogglePhrase(
+                phrase,
+                meaning,
+                lessonTitle,
+                theoryOnlyLesson.moduleId,
+              )
+            }
           />
         </main>
 
@@ -306,6 +371,8 @@ export function App() {
     <>
       <ModuleMap
         modules={ALL_MODULES}
+        activeModuleId={activeModuleId}
+        onSelectModule={setActiveModuleId}
         state={state}
         validMistakeCount={validMistakeExercises.length}
         historyBadgeCount={
@@ -328,18 +395,20 @@ export function App() {
 
       {historyOpen && (
         <HistoryBankModal
+          activeModuleId={activeModuleId}
           writingHistory={state.writingHistory}
           savedPhrases={state.savedPhrases}
           onDeleteWriting={(entryId) =>
             setState((prev) => deleteWritingEntry(prev, entryId))
           }
-          onAddPhrase={(phrase, meaning, note) =>
+          onAddPhrase={(phrase, meaning, note, moduleId) =>
             setState((prev) =>
               toggleSavedPhrase(prev, {
                 phrase,
                 meaning,
                 lessonTitle: 'Личная заметка',
                 note,
+                moduleId: moduleId ?? activeModuleId,
               }),
             )
           }

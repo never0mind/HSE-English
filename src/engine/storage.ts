@@ -14,6 +14,7 @@ export interface MistakeItem {
 
 export interface WritingEntry {
   id: string;
+  moduleId?: string;
   lessonId: string;
   lessonTitle: string;
   exerciseId: string;
@@ -27,12 +28,23 @@ export interface WritingEntry {
 
 export interface SavedPhrase {
   id: string;
+  moduleId?: string;
   phrase: string;
   meaning: string;
   lessonTitle: string;
   note?: string;
   starred?: boolean;
   savedAt: string;
+}
+
+export function inferModuleId(
+  lessonId?: string,
+  explicitModuleId?: string,
+): 'module-1-task1' | 'module-2-task2' {
+  if (explicitModuleId === 'module-2-task2' || lessonId?.startsWith('m2-')) {
+    return 'module-2-task2';
+  }
+  return 'module-1-task1';
 }
 
 export interface ExerciseProgress {
@@ -289,7 +301,13 @@ export function deleteWritingEntry(
 
 export function toggleSavedPhrase(
   state: TrainerState,
-  input: { phrase: string; meaning: string; lessonTitle: string; note?: string },
+  input: {
+    phrase: string;
+    meaning: string;
+    lessonTitle: string;
+    note?: string;
+    moduleId?: string;
+  },
 ): TrainerState {
   const cleanPhrase = input.phrase.trim();
   if (!cleanPhrase) return state;
@@ -309,6 +327,7 @@ export function toggleSavedPhrase(
 
   const created: SavedPhrase = {
     id: `p-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    moduleId: input.moduleId,
     phrase: cleanPhrase,
     meaning: input.meaning.trim(),
     lessonTitle: input.lessonTitle.trim() || 'Личная заметка',
@@ -429,6 +448,7 @@ export function mergeTrainerStates(
       const newer = item.savedAt >= prev.savedAt ? item : prev;
       phraseMap.set(key, {
         ...newer,
+        moduleId: newer.moduleId || prev.moduleId || item.moduleId,
         note: newer.note || prev.note || item.note,
         starred: Boolean(newer.starred || prev.starred || item.starred),
       });

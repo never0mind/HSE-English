@@ -8,6 +8,7 @@ export const CURRICULUM_MODULES: Module[] = [
   {
     id: 'module-1-task1',
     title: 'Writing Task 1',
+    shortTitle: 'Task 1: Графики',
     description:
       'Пошаговый учебник и тренажёр по всем материалам Task 1: от пустого листа до готового описания графика.',
     source: 'tutor_pdf',

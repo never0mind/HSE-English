@@ -5,6 +5,7 @@ import { formatOpenWriteForChat } from '../../engine/checker';
 
 interface Props {
   exercise: OpenWriteExercise;
+  moduleId?: string;
   lessonTitle: string;
   text: string;
   revealed: boolean;
@@ -19,6 +20,7 @@ interface Props {
 
 export function OpenWrite({
   exercise,
+  moduleId,
   lessonTitle,
   text,
   revealed,
@@ -39,6 +41,7 @@ export function OpenWrite({
 
   const handleCopyForChat = async () => {
     const formatted = formatOpenWriteForChat({
+      moduleId,
       lessonTitle,
       prompt: exercise.prompt,
       taskInstruction: exercise.taskInstruction,
@@ -54,6 +57,13 @@ export function OpenWrite({
     }
   };
 
+  const rows =
+    exercise.minWords && exercise.minWords >= 180
+      ? 10
+      : exercise.minWords && exercise.minWords >= 60
+        ? 6
+        : 4;
+
   return (
     <div className="space-y-3.5">
       <p className="text-[14px] text-slate-700 leading-snug">
@@ -62,7 +72,7 @@ export function OpenWrite({
 
       <div className="space-y-1.5">
         <textarea
-          rows={4}
+          rows={rows}
           disabled={locked}
           value={text}
           onChange={(e) => onChangeText(e.target.value)}

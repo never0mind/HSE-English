@@ -28,6 +28,20 @@ export function TheoryVisual({ kind }: { kind: TheoryVisualKind }) {
       return <ComparisonBridgeVisual />;
     case 'checklist_pillars':
       return <ChecklistPillarsVisual />;
+    case 't2_essay_skeleton':
+      return <T2EssaySkeletonVisual />;
+    case 't2_six_types_map':
+      return <T2SixTypesMapVisual />;
+    case 't2_intro_formula':
+      return <T2IntroFormulaVisual />;
+    case 't2_peel_vs_solution':
+      return <T2PeelVsSolutionVisual />;
+    case 't2_linkers_bridge':
+      return <T2LinkersBridgeVisual />;
+    case 't2_hedging_scale':
+      return <T2HedgingScaleVisual />;
+    case 't2_checklist_pillars':
+      return <T2ChecklistPillarsVisual />;
   }
 }
 
@@ -571,6 +585,323 @@ function ChecklistPillarsVisual() {
           </ul>
         </div>
       ))}
+    </div>
+  );
+}
+
+function T2EssaySkeletonVisual() {
+  const parts = [
+    {
+      num: '1',
+      name: 'Introduction',
+      words: '35-50 слов',
+      width: 'w-[18%]',
+      color: 'bg-blue-600',
+      bg: 'bg-blue-50 border-blue-200 text-blue-950',
+      desc: 'Перефраз темы своими словами + чёткий Thesis (позиция или ответ на оба вопроса).',
+    },
+    {
+      num: '2',
+      name: 'Body Paragraph 1',
+      words: '90-110 слов',
+      width: 'w-[34%]',
+      color: 'bg-emerald-600',
+      bg: 'bg-emerald-50 border-emerald-200 text-emerald-950',
+      desc: '1-2 сильные идеи (PEEL: тезис, объяснение, реальный пример, итог). Без списка на 5 пунктов.',
+    },
+    {
+      num: '3',
+      name: 'Body Paragraph 2',
+      words: '90-110 слов',
+      width: 'w-[34%]',
+      color: 'bg-indigo-600',
+      bg: 'bg-indigo-50 border-indigo-200 text-indigo-950',
+      desc: 'Вторая сторона, минусы или решения (для Solution: кто действует, мера, механизм, эффект).',
+    },
+    {
+      num: '4',
+      name: 'Conclusion',
+      words: '30-40 слов',
+      width: 'w-[14%]',
+      color: 'bg-amber-500',
+      bg: 'bg-amber-50 border-amber-200 text-amber-950',
+      desc: 'Краткий итог обоих Body + подтверждение позиции. Новые аргументы и примеры запрещены.',
+    },
+  ];
+
+  return (
+    <div className="space-y-3">
+      <div className="flex h-3 rounded-full overflow-hidden gap-0.5 bg-slate-100">
+        {parts.map((p) => (
+          <div key={p.num} className={`${p.width} ${p.color}`} />
+        ))}
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        {parts.map((p) => (
+          <div
+            key={p.num}
+            className={`rounded-xl border p-3 space-y-1 ${p.bg}`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-bold text-xs">
+                {p.num}. {p.name}
+              </span>
+              <span className="text-[11px] font-semibold opacity-80">
+                {p.words}
+              </span>
+            </div>
+            <p className="text-xs leading-snug opacity-90">{p.desc}</p>
+          </div>
+        ))}
+      </div>
+      <div className="rounded-xl bg-blue-50 border border-blue-200 px-3 py-2 text-xs text-blue-950 font-medium">
+        Итого: 270-310 слов (минимум 250) за 40 минут. Вес Task 2 в 2 раза выше Task 1.
+      </div>
+    </div>
+  );
+}
+
+function T2SixTypesMapVisual() {
+  const types = [
+    {
+      name: '1. Opinion (Agree / Disagree)',
+      body1: 'Body 1: Главная причина твоей позиции',
+      body2: 'Body 2: Вторая причина (или уступка + опровержение)',
+      cls: 'bg-blue-50 border-blue-200 text-blue-950',
+    },
+    {
+      name: '2. Discussion (Both views + opinion)',
+      body1: 'Body 1: Сторона А (Proponents argue...)',
+      body2: 'Body 2: Сторона Б + твоя оценка',
+      cls: 'bg-indigo-50 border-indigo-200 text-indigo-950',
+    },
+    {
+      name: '3. Adv / Disadv (Outweigh / Neutral)',
+      body1: 'Body 1: Плюсы (1-2 идеи по PEEL)',
+      body2: 'Body 2: Минусы + перевес, если есть «outweigh»',
+      cls: 'bg-emerald-50 border-emerald-200 text-emerald-950',
+    },
+    {
+      name: '4. Cause & Solution',
+      body1: 'Body 1: 1-2 главные причины проблемы',
+      body2: 'Body 2: 1-2 конкретных решения (Actor + Measure)',
+      cls: 'bg-amber-50 border-amber-200 text-amber-950',
+    },
+    {
+      name: '5. Problem & Solution',
+      body1: 'Body 1: 1-2 последствия / проблемы',
+      body2: 'Body 2: Реальные шаги по исправлению',
+      cls: 'bg-rose-50 border-rose-200 text-rose-950',
+    },
+    {
+      name: '6. Double / Mixed Question',
+      body1: 'Body 1: Прямой ответ на Вопрос 1',
+      body2: 'Body 2: Прямой ответ на Вопрос 2',
+      cls: 'bg-slate-100 border-slate-200 text-slate-900',
+    },
+  ];
+
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      {types.map((t) => (
+        <div key={t.name} className={`rounded-xl border p-3 space-y-1 ${t.cls}`}>
+          <div className="text-xs font-bold">{t.name}</div>
+          <div className="text-xs leading-snug opacity-90">{t.body1}</div>
+          <div className="text-xs leading-snug opacity-90">{t.body2}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function T2IntroFormulaVisual() {
+  return (
+    <div className="space-y-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div className="rounded-xl bg-blue-50 border border-blue-200 p-3.5 space-y-1">
+          <div className="text-[11px] font-bold text-blue-800">
+            Предложение 1: Перефраз темы и охвата
+          </div>
+          <div className="text-xs font-bold text-blue-950">
+            It is widely believed that an atmosphere with a high level of competition benefits both academic and professional life.
+          </div>
+          <p className="text-[11px] text-blue-900/90 leading-snug">
+            Меняем слова темы (studying и working на academic and professional life), но не теряем ни одну часть вопроса.
+          </p>
+        </div>
+        <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 space-y-1">
+          <div className="text-[11px] font-bold text-emerald-800">
+            Предложение 2: Чёткий Thesis (позиция)
+          </div>
+          <div className="text-xs font-bold text-emerald-950">
+            While I acknowledge that excessive pressure causes stress, I believe that the benefits outweigh the drawbacks.
+          </div>
+          <p className="text-[11px] text-emerald-900/90 leading-snug">
+            Сразу даём прямой ответ на вопрос задания. Механическая фраза «This essay will discuss...» без позиции снижает оценку.
+          </p>
+        </div>
+      </div>
+      <div className="rounded-xl bg-slate-100 px-3 py-2 text-xs text-slate-800">
+        Цель для Introduction: <span className="font-semibold">35-50 слов, 2 точных предложения.</span> Если тип эссе нейтральный (без вопроса о мнении), во 2-м предложении коротко назови обе стороны плана.
+      </div>
+    </div>
+  );
+}
+
+function T2PeelVsSolutionVisual() {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      <div className="rounded-xl bg-blue-50 border border-blue-200 p-3.5 space-y-2">
+        <div className="text-xs font-bold text-blue-950">
+          Модель PEEL (плюсы, минусы, причины, проблемы)
+        </div>
+        <ul className="space-y-1.5 text-xs text-blue-950/90 leading-snug">
+          <li><span className="font-bold">1. Point (What?):</span> Главная мысль абзаца в одном предложении.</li>
+          <li><span className="font-bold">2. Explanation (Why?):</span> Механизм: почему это происходит (This is because...).</li>
+          <li><span className="font-bold">3. Example (For example?):</span> Правдоподобный жизненный пример без выдуманных %.</li>
+          <li><span className="font-bold">4. Link / Result:</span> Итоговый эффект для темы (As a result, ...).</li>
+        </ul>
+      </div>
+      <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 space-y-2">
+        <div className="text-xs font-bold text-emerald-950">
+          Схема решений (для Body 2 в Cause/Problem-Solution)
+        </div>
+        <ul className="space-y-1.5 text-xs text-emerald-950/90 leading-snug">
+          <li><span className="font-bold">1. Actor (Кто):</span> Правительство, компании или университеты (To address this issue, employers should...).</li>
+          <li><span className="font-bold">2. Measure (Мера):</span> Конкретное действие, а не пустое «повышать осознанность».</li>
+          <li><span className="font-bold">3. Mechanism (Как):</span> За счёт чего это поможет (For example, ...).</li>
+          <li><span className="font-bold">4. Outcome (Эффект):</span> Какой результат даст (which can reduce...).</li>
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function T2LinkersBridgeVisual() {
+  const buckets = [
+    {
+      title: '1. Союз + полная основа (S + V)',
+      phrases: 'because, since, although, whereas, while, provided that, unless',
+      example: 'Although competition boosts effort, it can also raise anxiety.',
+      cls: 'bg-blue-50 border-blue-200 text-blue-950',
+    },
+    {
+      title: '2. Предлог + сущ. / V-ing',
+      phrases: 'because of, due to, despite, in spite of, such as',
+      example: 'Despite these advantages, excessive rivalry may cause burnout.',
+      cls: 'bg-emerald-50 border-emerald-200 text-emerald-950',
+    },
+    {
+      title: '3. Вводное слово (новое предложение!)',
+      phrases: 'However, / Therefore, / As a result, / Furthermore, / For example,',
+      example: 'Competition motivates staff. However, it can damage teamwork.',
+      cls: 'bg-amber-50 border-amber-200 text-amber-950',
+    },
+  ];
+
+  return (
+    <div className="space-y-2">
+      {buckets.map((b) => (
+        <div key={b.title} className={`rounded-xl border p-3 space-y-1 ${b.cls}`}>
+          <div className="text-xs font-bold">{b.title}</div>
+          <div className="text-xs font-semibold opacity-90">{b.phrases}</div>
+          <div className="text-xs opacity-85">{b.example}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function T2HedgingScaleVisual() {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      <div className="rounded-xl bg-rose-50 border border-rose-200 p-3.5 space-y-2">
+        <div className="text-xs font-bold text-rose-900">
+          Категорично (риск потери балла)
+        </div>
+        <ul className="space-y-1.5 text-xs text-rose-950 leading-snug">
+          <li>Competition <span className="font-bold">causes</span> burnout.</li>
+          <li>People <span className="font-bold">always lose</span> motivation.</li>
+          <li><span className="font-bold">Everyone agrees</span> that grades improve.</li>
+          <li>This <span className="font-bold">will definitely ruin</span> teamwork.</li>
+        </ul>
+      </div>
+      <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 space-y-2">
+        <div className="text-xs font-bold text-emerald-900">
+          Академичный Hedging (Band 7+)
+        </div>
+        <ul className="space-y-1.5 text-xs text-emerald-950 leading-snug">
+          <li>Excessive competition <span className="font-bold">can cause</span> burnout.</li>
+          <li>Employees <span className="font-bold">tend to lose</span> motivation.</li>
+          <li>Students <span className="font-bold">are more likely to</span> improve grades.</li>
+          <li>This <span className="font-bold">may negatively affect</span> teamwork.</li>
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function T2ChecklistPillarsVisual() {
+  const pillars = [
+    {
+      title: 'Task Response (25%)',
+      cls: 'bg-blue-50 border-blue-200 text-blue-950',
+      items: [
+        '270-310 слов (строго не меньше 250)',
+        'Затронуты все части вопроса (Scope check)',
+        'Чёткая позиция во вступлении и выводе',
+        '1-2 идеи на абзац, раскрыты по PEEL / Solution',
+      ],
+    },
+    {
+      title: 'Coherence & Cohesion (25%)',
+      cls: 'bg-emerald-50 border-emerald-200 text-emerald-950',
+      items: [
+        '4 чётких абзаца: Intro, Body 1, Body 2, Conclusion',
+        'Логичные связки без перегруза и шаблонных списков',
+        'Нет comma splice перед However / Therefore',
+        'Связность через this issue, such measures, those who',
+      ],
+    },
+    {
+      title: 'Lexical Resource (25%)',
+      cls: 'bg-indigo-50 border-indigo-200 text-indigo-950',
+      items: [
+        'Перефраз темы без искажения смысла',
+        'Устойчивые коллокации (have an impact on, address an issue)',
+        'Нейтрально-академический тон без I reckon / nowadays',
+        'Нет повторов одного и того же слова в соседних фразах',
+      ],
+    },
+    {
+      title: 'Grammatical Range & Accuracy (25%)',
+      cls: 'bg-amber-50 border-amber-200 text-amber-950',
+      items: [
+        'Точные модели глаголов (encourage to, prevent from V-ing)',
+        'Предлог to + V-ing после lead to / contribute to',
+        'Придаточные с , which (никогда , that после запятой)',
+        'Осторожность (can, may, tend to, are likely to)',
+      ],
+    },
+  ];
+
+  return (
+    <div className="space-y-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {pillars.map((p) => (
+          <div key={p.title} className={`rounded-xl border p-3 space-y-1.5 ${p.cls}`}>
+            <div className="text-xs font-bold">{p.title}</div>
+            <ul className="space-y-1 text-xs leading-snug opacity-95">
+              {p.items.map((item) => (
+                <li key={item}>- {item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="rounded-xl bg-slate-100 px-3 py-2 text-xs text-slate-800 font-medium">
+        Тайминг 40 минут: 5 мин план (тип + 2+2 идеи) / 30 мин письмо (4 абзаца) / 5 мин вычитка (артикли, предлоги, орфография, запятые, повторы).
+      </div>
     </div>
   );
 }
