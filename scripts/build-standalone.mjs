@@ -39,6 +39,9 @@ const js = readFileSync(resolve(outTmpDir, 'bundle.js'), 'utf8').replace(
   '<\\/script>',
 );
 const css = readFileSync(resolve(outTmpDir, 'bundle.css'), 'utf8');
+const faviconBase64 = readFileSync(
+  resolve(rootDir, 'public/favicon.png'),
+).toString('base64');
 
 const html = `<!doctype html>
 <html lang="ru">
@@ -69,6 +72,9 @@ const html = `<!doctype html>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="HSE English" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,${faviconBase64}" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <title>HSE English Trainer — Writing Task 1 & 2</title>
     <style>${css}</style>
   </head>
