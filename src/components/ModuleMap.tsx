@@ -3,6 +3,7 @@ import {
   BookOpen,
   Check,
   FileText,
+  Library,
   Play,
   SlidersHorizontal,
 } from 'lucide-react';
@@ -22,6 +23,7 @@ interface Props {
   onOpenTheory: (lesson: Lesson) => void;
   onStartMistakes: () => void;
   onOpenHistory: () => void;
+  onOpenTask1Sources?: () => void;
   onOpenBackup: () => void;
 }
 
@@ -57,6 +59,7 @@ export function ModuleMap({
   onOpenTheory,
   onStartMistakes,
   onOpenHistory,
+  onOpenTask1Sources,
   onOpenBackup,
 }: Props) {
   const activeModule =
@@ -174,7 +177,7 @@ export function ModuleMap({
       <button
         type="button"
         onClick={onOpenHistory}
-        className="tactile-btn w-full mb-4 bg-white border border-slate-200 hover:border-blue-300 rounded-2xl px-4 py-3 flex items-center justify-between text-left"
+        className="tactile-btn w-full mb-3 bg-white border border-slate-200 hover:border-blue-300 rounded-2xl px-4 py-3 flex items-center justify-between text-left"
       >
         <div className="flex items-center gap-3">
           <FileText className="w-5 h-5 text-indigo-600 shrink-0" />
@@ -186,6 +189,29 @@ export function ModuleMap({
           {historyBadgeCount}
         </span>
       </button>
+
+      {activeModule?.id === 'module-1-task1' && onOpenTask1Sources && (
+        <button
+          type="button"
+          onClick={onOpenTask1Sources}
+          className="tactile-btn w-full mb-4 bg-white border border-slate-200 hover:border-emerald-300 rounded-2xl px-4 py-3 flex items-center justify-between text-left"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <Library className="w-5 h-5 text-emerald-600 shrink-0" />
+            <div className="min-w-0">
+              <div className="text-[14px] font-semibold text-slate-900">
+                Банк графиков и источники
+              </div>
+              <div className="text-[11px] text-slate-600 truncate">
+                Ссылки ВШЭ, базы графиков IELTS и навигация по PDF
+              </div>
+            </div>
+          </div>
+          <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full shrink-0">
+            Ссылки
+          </span>
+        </button>
+      )}
 
       <main className="space-y-6 pb-8 flex-1">
         {grouped.map((group, gIdx) => (

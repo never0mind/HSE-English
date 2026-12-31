@@ -92,7 +92,9 @@ describe('curriculum integrity', () => {
         expect(lessonIds.has(lesson.id)).toBe(false);
         lessonIds.add(lesson.id);
         expect(lesson.stageGroup).toBeDefined();
-        expect(lesson.exercises.length).toBeGreaterThanOrEqual(12);
+        expect(lesson.exercises.length).toBeGreaterThanOrEqual(
+          mod.id === 'module-2-task2' ? 15 : 12,
+        );
         expect(lesson.theory).toBeDefined();
         expect(lesson.theory?.summary.trim().length).toBeGreaterThan(50);
 
@@ -207,6 +209,10 @@ describe('curriculum integrity', () => {
               expect(ex.taskInstruction).not.toMatch(/[—–→·]|->/);
               for (const item of ex.checklist) {
                 expect(item).not.toMatch(/[—–→·]|->/);
+              }
+              if (ex.minWords) {
+                const wc = ex.modelAnswer.trim().split(/\s+/).filter(Boolean).length;
+                expect(wc).toBeGreaterThanOrEqual(ex.minWords);
               }
             }
           }

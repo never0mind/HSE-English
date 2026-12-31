@@ -31,6 +31,7 @@ import { ModuleMap } from './components/ModuleMap';
 import { LessonRunner } from './components/LessonRunner';
 import { BackupModal } from './components/BackupModal';
 import { HistoryBankModal } from './components/HistoryBankModal';
+import { Task1SourcesModal } from './components/Task1SourcesModal';
 import { TheoryView } from './components/TheoryView';
 
 const ACTIVE_MODULE_KEY = 'hse_english_active_module';
@@ -56,6 +57,7 @@ export function App() {
   const [isMistakeMode, setIsMistakeMode] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [task1SourcesOpen, setTask1SourcesOpen] = useState(false);
 
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -390,6 +392,7 @@ export function App() {
         }}
         onStartMistakes={handleStartMistakes}
         onOpenHistory={() => setHistoryOpen(true)}
+        onOpenTask1Sources={() => setTask1SourcesOpen(true)}
         onOpenBackup={() => setBackupOpen(true)}
       />
 
@@ -434,6 +437,10 @@ export function App() {
           }
           onClose={() => setHistoryOpen(false)}
         />
+      )}
+
+      {task1SourcesOpen && (
+        <Task1SourcesModal onClose={() => setTask1SourcesOpen(false)} />
       )}
 
       {backupOpen && (

@@ -14,6 +14,10 @@ import {
 import { inferModuleId } from '../engine/storage';
 import type { SavedPhrase, WritingEntry } from '../engine/storage';
 import {
+  CORE_EXAM_PHRASES,
+  CORE_TASK2_PHRASES,
+} from '../engine/phraseDrill';
+import {
   formatSavedPhrasesForChat,
   formatWritingHistoryForChat,
 } from '../engine/checker';
@@ -389,7 +393,7 @@ export function HistoryBankModal({
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-blue-950 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                      Золотой минимум (по 20 универсальных фраз)
+                      Золотой минимум (базовые фразы экзамена)
                     </div>
                     <p className="text-[11px] text-blue-900/80 leading-snug mt-0.5">
                       Хватает для всех графиков (Task 1) и всех 6 типов эссе (Task 2).
@@ -402,7 +406,7 @@ export function HistoryBankModal({
                       className="tactile-btn px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
-                      Ядро Task 1 (20)
+                      Ядро Task 1 ({CORE_EXAM_PHRASES.length})
                     </button>
                     <button
                       type="button"
@@ -410,7 +414,7 @@ export function HistoryBankModal({
                       className="tactile-btn px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
-                      Ядро Task 2 (20)
+                      Ядро Task 2 ({CORE_TASK2_PHRASES.length})
                     </button>
                   </div>
                 </div>

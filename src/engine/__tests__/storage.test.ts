@@ -148,10 +148,10 @@ describe('storage engine', () => {
     expect(coreLesson.exercises).toHaveLength(20);
 
     const coreT2Lesson = buildCorePhrasesLesson('module-2-task2');
-    expect(coreT2Lesson.exercises).toHaveLength(20);
+    expect(coreT2Lesson.exercises).toHaveLength(26);
     expect(
       new Set(coreT2Lesson.exercises.map((e) => e.id)).size,
-    ).toBe(20);
+    ).toBe(26);
 
     const t2Chat = formatWritingHistoryForChat([
       {

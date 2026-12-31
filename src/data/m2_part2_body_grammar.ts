@@ -2,304 +2,1202 @@ import type { Lesson, LessonStageGroup } from '../types/curriculum';
 
 const STAGE_2_GROUP: LessonStageGroup = {
   number: 2,
-  title: 'Основная часть: логика, связки и грамматика',
+  title: 'Все 6 типов эссе: 20%, которые меняются под вопрос',
   description:
-    'Как разворачивать идеи в Body 1 и Body 2 по PEEL и схеме решений, связывать предложения без ошибок пунктуации и писать осторожно на Band 7+.',
+    'Движок из Уроков 1-3 остаётся тем же. Здесь мы разбираем ровно те 2-3 строки в Intro, Body и Conclusion, которые отличаются в каждом из 6 форматов экзамена.',
 };
 
 export const M2_PART2_LESSONS: Lesson[] = [
   {
-    id: 'm2-l3',
+    id: 'm2-l4',
     moduleId: 'module-2-task2',
-    order: 3,
+    order: 4,
     stageGroup: STAGE_2_GROUP,
-    title: 'Body 1 и Body 2: PEEL для аргументов и схема решений',
-    subtitle: 'Как разделить 2 абзаца под любой из 6 типов эссе и не выдумывать статистику',
-    estimatedMinutes: 13,
+    title: 'Тип 1. Opinion Essay (полное согласие, несогласие и «to some extent»)',
+    subtitle: '3-шаговое вступление из памятки репетитора, раскладка Body и честный разбор стиля',
+    estimatedMinutes: 14,
     source: 'tutor_pdf',
-    sourcePages: 'Памятка репетитора стр. 2, 4-5, 11-15; How to write an Essay стр. 10-13',
+    sourcePages: 'Opinion Essay PDF стр. 1-6',
     theory: {
       summary:
-        'Самая частая потеря баллов в основной части - это «список из пяти мыслей без доказательства». В каждом Body-абзаце (90-110 слов) нужна строгая опора: для аргументов и причин работает цепочка PEEL, а для решений проблемы используется схема Actor, Measure, Mechanism, Outcome.',
+        'В заданиях «To what extent do you agree or disagree?» или «Do you agree?» у тебя есть 3 варианта позиции: полностью согласен, полностью не согласен или согласен частично (to some extent). Внутри Body работает уже знакомый тебе PEEL на 100 слов, а меняются только 3 шага вступления, переходы между Body и финал.',
       blocks: [
         {
           type: 'roadmap',
-          stageLabel: 'Этап 2, Урок 3 из 7',
-          whereInEssay: 'Абзацы 2 и 3 из 4: Body 1 и Body 2 (по 90-110 слов)',
-          prevLink: 'Из Урока 2 берём тезис и план двух сторон.',
+          stageLabel: 'Этап 2, Урок 4 из 7',
+          whereInEssay: 'Адаптация 4 абзацев под Тип 1: Opinion Essay',
+          prevLink: 'Из Этапа 1 берём PEEL на 100 слов, пунктуацию и Hedging.',
           currentGoal:
-            'Выбрать правильную схему деления Body 1 / Body 2 и развернуть 1-2 идеи через PEEL или Solution Frame.',
-          nextLink: 'В Уроке 4 соединим части абзацев точными связками без ошибок запятых.',
+            'Выбирать одну из 3 позиций, строить 3-шаговое Intro по новой памятке репетитора и не путать полное согласие с частичным.',
+          nextLink: 'В Уроке 5 разберём двусторонние типы: Adv/Disadv и Discussion.',
         },
         {
           type: 'visual',
-          kind: 't2_peel_vs_solution',
-          title: 'Два движка основной части: PEEL и Solution Frame',
+          kind: 't2_intro_formula',
+          title: 'Отличие Opinion Intro: 3 шага (40-50 слов)',
           caption:
-            'PEEL отвечает на вопросы What? Why? For example? What is the result? Для абзаца с решениями задавай вопросы: Кто действует? Какая мера? Как сработает? Какой эффект?',
+            'В Opinion-эссе мало просто перефразировать вопрос: нужно чётко назвать степень согласия и коротко перечислить 2 главных аргумента.',
         },
         {
           type: 'table',
-          title: '4 схемы деления Body 1 и Body 2 под все 6 типов эссе',
+          title: '3-шаговое вступление Opinion Essay (по новому PDF репетитора)',
           intro:
-            'Не ставь «On the other hand» автоматически в начале каждого Body 2. Переход зависит от логики твоего эссе.',
-          headers: ['Тип эссе', 'Как начинать Body 1', 'Как начинать Body 2'],
+            'Сравни оба допустимых способа выразить позицию на Шаге 2: вариант из памятки репетитора и классический академический стандарт IELTS.',
+          headers: ['Шаг Intro', 'Фразы из памятки репетитора', 'Как писать увереннее на Band 7+'],
           rows: [
             [
-              '1. Adv / Disadv (или сбалансированное Opinion)',
-              'One major benefit of ... is that ... (Ядро-20)',
-              'Despite these advantages, ... / A major drawback of ... is that ... (Ядро-20)',
+              'Шаг 1. Перефраз темы',
+              'It is stated that ... / It is often argued that ... / Some people believe that ...',
+              'It is widely believed that ... (Ядро-26). Не копируй слова условия.',
             ],
             [
-              '2. Discussion (Both views + opinion)',
-              'Proponents of this view argue that ... (Ядро-20: чужая позиция)',
-              'However, critics / opponents believe that ... + твоя оценка',
+              'Шаг 2. Степень согласия',
+              'This essay totally agrees / disagrees with this statement. / I agree with this statement to some extent.',
+              'В строгом IELTS лучше писать от «I»: I strongly agree / disagree that ... (Ядро-26), хотя фраза репетитора тоже понятна.',
             ],
             [
-              '3. Сильное 100% Agree Opinion или уступка',
-              'One major benefit of ... (или уступка: Admittedly, ... в Body 1)',
-              'Another key reason is that ... (при 100% согласии) / Despite this, ... (после уступки)',
-            ],
-            [
-              '4. Cause / Problem & Solution',
-              'One primary factor leading to this issue is that ... (Cause) / One major problem associated with this trend is that ... (Problem)',
-              'To address this issue, ... should ... (Ядро-20: никогда On the contrary!)',
+              'Шаг 3. Превью 2 аргументов',
+              'I truly / firmly / strongly believe that [аргумент 1] and [аргумент 2].',
+              'Назови две главные мысли сразу, чтобы проверяющий видел план Body 1 и Body 2.',
             ],
           ],
           footnote:
-            'Приём «Admittedly, ...» (Эссе 3 памятки репетитора, стр. 13) используется в Body 1 для краткого признания слабой стороны, чтобы потом убедительно разгромить её в Body 2.',
+            'Важно: «there is no doubt that» из памятки (стр. 3) задаёт твёрдую позицию автора в начале Body 2 (можно заменить на Another compelling reason is that...). Но внутри самого доказательства и последствий всё равно сохраняй Hedging (can, may, tend to).',
+        },
+        {
+          type: 'compare_grid',
+          title: 'Полная позиция (100% Agree/Disagree) vs Частичное согласие (to some extent)',
+          pairs: [
+            {
+              heading: 'Как меняются переходы Body 1 и Body 2',
+              leftLabel: '100% Agree или 100% Disagree',
+              leftRule: 'Оба абзаца доказывают ОДНУ и ту же сторону (два разных аргумента).',
+              leftExampleEn:
+                'Body 1: First and foremost, ... Body 2: Secondly, there is no doubt that ... (плюс уступка Admittedly, ... в конце Body 2).',
+              leftExampleRu:
+                'Оба абзаца бьют в одну цель. Уступка Admittedly в Эссе 2 лишь показывает объективность и сразу опровергается.',
+              rightLabel: 'Частичное согласие (to some extent)',
+              rightRule: 'Показываешь правду в первой стороне, но затем объясняешь своё ограничение.',
+              rightExampleEn:
+                'Body 1: On the one hand, ... Body 2: On the other hand, ...',
+              rightExampleRu:
+                'Пара On the one hand / On the other hand работает только вместе и отлично подходит для частичного согласия.',
+              takeaway:
+                'Если в Intro ты выбрал 100% Agree, не ставь «On the other hand» в начале Body 2, иначе абзац пойдёт против твоего тезиса.',
+            },
+          ],
         },
         {
           type: 'annotated_example',
-          title: 'Живой разбор Body 1 по модели PEEL (конкуренция в учёбе и работе)',
-          intro: 'Пример из памятки репетитора (стр. 2 и 4), где все 4 шага PEEL видны по очереди.',
+          title: 'Сквозной каркас Opinion Essay (по Образцу 1 и 2 репетитора)',
+          intro: 'Тема: «Most people do not care enough about environmental issues. To what extent do you agree or disagree?»',
           segments: [
             {
-              en: 'One major benefit of a competitive environment is that it encourages individuals to work harder and improve their performance.',
-              tag: 'Point (What?)',
-              note: 'Чёткий тезис абзаца в 1 предложении (Ядро-20).',
+              en: 'It is often argued that most people show too little concern for environmental problems. I strongly agree with this statement. I firmly believe that personal convenience and a lack of individual responsibility are the main reasons why many fail to protect nature.',
+              tag: 'Introduction (3 шага)',
+              note: 'Перефраз + твёрдое согласие (Ядро-26) + анонс двух причин.',
               color: 'blue',
             },
             {
-              en: 'This is because people are more motivated when they strive to outperform others or achieve clear goals.',
-              tag: 'Explanation (Why?)',
-              note: 'Объяснение механизма через «This is because» (Ядро-20).',
+              en: 'First and foremost, many individuals prioritise convenience over environmental protection. In other words, they choose the easiest option even when it harms nature, such as driving private cars instead of taking public transport.',
+              tag: 'Body 1 (First and foremost)',
+              note: 'Раскрывает первую причину из Intro (удобство).',
               color: 'emerald',
             },
             {
-              en: 'For example, university students competing for scholarships often manage their time more effectively, while employees aiming for promotions tend to develop stronger professional skills.',
-              tag: 'Example (For example?)',
-              note: 'Реалистичный пример сразу по ОБЕИМ сферам (учёба + работа), без выдуманной статистики!',
+              en: 'Secondly, there is no doubt that individual actions matter, yet some people leave protection entirely to governments. Admittedly, financial limits can restrict major lifestyle changes, but everyday habits like sorting waste remain realistic for most citizens.',
+              tag: 'Body 2 (Secondly + Admittedly)',
+              note: 'Второй аргумент (ответственность) + короткая уступка Admittedly с опровержением (как в Эссе 2).',
               color: 'indigo',
             },
             {
-              en: 'As a result, both academic results and workplace productivity can rise.',
-              tag: 'Link / Result',
-              note: 'Возврат к теме задания с осторожным модальным can.',
+              en: 'In conclusion, I firmly believe that most people do not care enough about the environment, as they prioritise comfort and underestimate personal responsibility.',
+              tag: 'Conclusion (подтверждение позиции)',
+              note: 'Фиксирует ту же степень согласия и оба аргумента в 1 предложении.',
               color: 'amber',
             },
           ],
           fullRu:
-            'Одно из главных преимуществ конкурентной среды заключается в том, что она побуждает людей работать усерднее и улучшать результаты. Это объясняется тем, что люди более мотивированы, когда стремятся превзойти других или достичь чётких целей. Например, студенты, борющиеся за стипендии, часто эффективнее распределяют время, а сотрудники, нацеленные на повышение, развивают более сильные профессиональные навыки. В результате могут расти как учебные показатели, так и производительность на работе.',
-        },
-        {
-          type: 'compare_grid',
-          title: 'Какой пример засчитают на экзамене, а за какой снизят балл',
-          pairs: [
-            {
-              heading: 'Правдоподобный пример vs Выдуманная статистика',
-              leftLabel: 'Ловушка из шаблонов курса (НЕЛЬЗЯ)',
-              leftRule: 'Выдуманные опросы Forbes, HSE и точные проценты из головы.',
-              leftExampleEn:
-                'According to a study conducted by HSE in 2022, 78% of employees feel stressed.',
-              leftExampleRu: 'По исследованию ВШЭ 2022 года 78% сотрудников испытывают стресс.',
-              rightLabel: 'Стандарт памятки репетитора (ВЕРНО)',
-              rightRule: 'Общеизвестная жизненная ситуация, понятная любому экзаменатору.',
-              rightExampleEn:
-                'For instance, employees in high-pressure sales teams may regularly work overtime to meet targets, which can lead to burnout.',
-              rightExampleRu:
-                'Например, сотрудники отделов продаж в условиях высокого давления могут регулярно перерабатывать ради планов, что способно привести к выгоранию.',
-              takeaway:
-                'Никогда не придумывай названия исследований, годы и точные % в Task 2: проверяющие видят шаблонную фальсификацию.',
-            },
-            {
-              heading: 'Переход к решениям в Cause/Problem-Solution',
-              leftLabel: 'Логическая ошибка',
-              leftRule: 'Использовать On the contrary или On the other hand перед решением.',
-              leftExampleEn: 'On the contrary, governments should ban plastic bags.',
-              leftExampleRu: 'Напротив, правительствам следует запретить пластиковые пакеты.',
-              rightLabel: 'Точная логика (Ядро-20)',
-              rightRule: 'Решение продолжает тему, а не спорит с ней.',
-              rightExampleEn:
-                'To address this issue, governments should introduce stricter packaging regulations.',
-              rightExampleRu:
-                'Чтобы решить эту проблему, правительствам следует ввести более строгие правила для упаковки.',
-              takeaway:
-                'On the contrary означает «вовсе нет, всё наоборот». Для решений пиши «To address this issue, ...».',
-            },
-          ],
+            'Обрати внимание, как чётко связаны 3-е предложение Intro, начала Body 1/Body 2 и Conclusion.',
         },
         {
           type: 'traps',
-          title: 'Типичные ошибки в Body 1 и Body 2',
+          title: '5 ловушек в Opinion Essay',
           items: [
             {
-              wrong: 'Писать 4-5 разных причин в одном абзаце по одной строчке на каждую',
-              right: 'Взять 1-2 идеи и провести каждую через Point, Explanation, Example, Result',
-              why: 'Нераскрытые идеи выглядят как конспект и не дают подняться выше Band 6 по Task Response.',
+              wrong: 'В задании «To what extent do you agree?» написать «This essay will discuss both sides» без мнения',
+              right: 'Сразу выбрать полное или частичное согласие и назвать 2 причины во вступлении',
+              why: 'Если позиция не заявлена в Intro, балл по Task Response ограничивается Band 5-6.',
             },
             {
-              wrong: 'Придумывать статистику («As Forbes showed in 2022, 90% of...»)',
-              right: 'Опираться на реалистичные обобщённые примеры («For example, students aiming for...»)',
-              why: 'Памятка репетитора прямо запрещает фальшивые исследования.',
+              wrong: 'При 100% согласии начать Body 2 словами «On the other hand, ...»',
+              right: 'Использовать «Secondly, there is no doubt that...» или «Another compelling reason is that...»',
+              why: 'On the other hand обещает противоположный лагерь, а при 100% согласии оба Body за одну сторону.',
             },
             {
-              wrong: 'В Discussion Body 1 писать от первого лица без атрибуции («One benefit is...»)',
-              right: 'Указать, что это точка зрения сторонников («Proponents of this view argue that...»)',
-              why: 'Без атрибуции непонятно, где чужое мнение, а где твоё собственное.',
+              wrong: 'В частичном согласии написать только «On the other hand» без «On the one hand» в Body 1',
+              right: 'Всегда использовать эти связки только парой: Body 1 = On the one hand, Body 2 = On the other hand',
+              why: 'Одинокое «On the other hand» без первой руки звучит грамматически неполно.',
             },
             {
-              wrong: 'При 100% Agree начинать Body 2 словами «On the other hand»',
-              right: 'Использовать «Another major benefit is that...» или «Furthermore, ...»',
-              why: 'On the other hand вводит противоположную сторону, а не второй аргумент в пользу той же позиции.',
+              wrong: 'Писать разговорное «I reckon» или «I totally believe»',
+              right: 'Использовать «I strongly agree», «I firmly believe», «I truly believe»',
+              why: 'Выражения с firmly/strongly/truly звучат естественно и академично.',
             },
             {
-              wrong: 'В Solution-абзаце писать абстрактно («People should care more»)',
-              right: 'Назвать субъекта и конкретную меру (Actor + Measure + Mechanism + Outcome)',
-              why: 'Экзаменатор ждёт реалистичного механизма, а не лозунга.',
+              wrong: 'Забыть повторить свою позицию в Conclusion или передумать в конце',
+              right: 'Завершить теми же рамками («In conclusion, I firmly believe / partly agree...»)',
+              why: 'Противоречие между началом и концом разрушает логику ответа.',
             },
           ],
         },
       ],
     },
     keyTakeaway:
-      'В Body 1 и Body 2 раскрывай 1-2 идеи по цепочке PEEL (или по схеме Actor-Measure-Mechanism-Outcome для решений), приводи реальные примеры без выдуманной статистики и подбирай переход под тип эссе.',
+      'В Opinion Essay главное: выбрать одну из 3 степеней согласия в Intro + назвать 2 аргумента, согласовать переходы Body (First and foremost + Secondly для 100%, On the one hand + On the other hand для частичного) и подтвердить позицию в Conclusion.',
     exercises: [
       {
-        id: 'm2-l3-e1',
+        id: 'm2-l4-e1',
         type: 'multiple_choice',
         stage: 1,
         source: 'tutor_pdf',
-        prompt: 'Что означает буква E (Explanation) в модели абзаца PEEL?',
+        contextSentence:
+          'Prompt: Universities should spend the same amount of money on sports facilities as on libraries. To what extent do you agree or disagree?',
+        prompt: 'Какой вариант Intro лучше всего отвечает на формат Opinion Essay?',
         options: [
-          { id: 'a', text: 'Конкретный пример из жизни с выдуманными процентами' },
-          { id: 'b', text: 'Объяснение причины: почему или как работает заявленный тезис' },
-          { id: 'c', text: 'Переход к противоположной точке зрения в заключении' },
-        ],
-        correctOptionId: 'b',
-        explanation:
-          'PEEL расшифровывается как Point (что?), Explanation (почему?), Example (пример?), Link/Result (итог?).',
-      },
-      {
-        id: 'm2-l3-e2',
-        type: 'multiple_choice',
-        stage: 1,
-        source: 'tutor_pdf',
-        prompt: 'Какой пример в эссе НЕ соответствует стандарту памятки репетитора?',
-        options: [
-          { id: 'a', text: 'For example, students competing for scholarships often manage their time better.' },
-          { id: 'b', text: 'According to a 2022 Forbes survey, 84% of managers prefer competitive candidates.' },
-          { id: 'c', text: 'For instance, excessive overtime in sales teams can result in chronic fatigue.' },
-        ],
-        correctOptionId: 'b',
-        explanation:
-          'Выдуманная статистика (84%, Forbes 2022) запрещена памяткой репетитора. Реальные обобщённые примеры без фальшивых цифр работают надёжнее.',
-      },
-      {
-        id: 'm2-l3-e3',
-        type: 'multiple_choice',
-        stage: 1,
-        source: 'sorokina_course',
-        prompt: 'Ты пишешь эссе «Discuss both views and give your own opinion». Как лучше открыть Body 1 со сторонней точкой зрения?',
-        options: [
-          { id: 'a', text: 'Proponents of this view argue that a high salary ensures stability.' },
-          { id: 'b', text: 'To address this issue, salaries should be raised.' },
-          { id: 'c', text: 'On the contrary, a high salary is always the best choice.' },
+          { id: 'a', text: 'It is often argued that universities ought to fund sports and libraries equally. I agree with this statement to some extent: while physical health matters, academic libraries deserve higher priority.' },
+          { id: 'b', text: 'Nowadays universities have sports and libraries. This essay will discuss both sides of this topic.' },
+          { id: 'c', text: 'I reckon sports are fun, however, libraries are also good for reading books.' },
         ],
         correctOptionId: 'a',
         explanation:
-          'Конструкция «Proponents of this view argue that...» чётко отделяет описываемую позицию сторонников от твоего собственного мнения.',
+          'Вариант A перефразирует тему, задаёт степень согласия (to some extent) и сразу показывает 2 аргумента. Вариант B прячет мнение, C содержит разговорное I reckon и comma splice.',
       },
       {
-        id: 'm2-l3-e4',
+        id: 'm2-l4-e2',
+        type: 'multiple_choice',
+        stage: 1,
+        source: 'tutor_pdf',
+        contextSentence:
+          'В Образце 2 репетитора (Полностью не согласен) внутри Body 2 написано: «Admittedly, financial limitations may prevent some individuals from making major lifestyle changes, but limited ability should not be interpreted as a lack of concern.»',
+        prompt: 'Зачем в эссе «100% не согласен» вставили эту уступку с «Admittedly,»?',
+        options: [
+          { id: 'a', text: 'Чтобы показать объективность (признать реальное ограничение), но сразу отбить его в пользу своей позиции' },
+          { id: 'b', text: 'Чтобы передумать в конце и перейти на противоположную сторону' },
+          { id: 'c', text: 'Чтобы просто добавить лишние 20 слов без связи с темой' },
+        ],
+        correctOptionId: 'a',
+        explanation:
+          'Уступка «Admittedly, ... but ...» показывает, что ты видишь контраргумент и умеешь его опровергнуть: это признак уровня Band 7.5+.',
+      },
+      {
+        id: 'm2-l4-e3',
         type: 'matching',
         stage: 1,
         source: 'tutor_pdf',
-        prompt: 'Сопоставь элементы абзаца с решениями (Solution Frame) с их примерами',
+        prompt: 'Сопоставь каждый из 3 шагов Opinion Introduction с его примером',
         pairs: [
-          { id: 's1', left: '1. Actor (Кто)', right: 'Governments and corporations' },
-          { id: 's2', left: '2. Measure (Мера)', right: 'should introduce stricter rules on disposable packaging' },
-          { id: 's3', left: '3. Mechanism (Как)', right: 'by offering tax incentives for recyclable materials' },
-          { id: 's4', left: '4. Outcome (Результат)', right: 'which can significantly reduce plastic waste' },
+          { id: 'i1', left: 'Шаг 1: Перефраз утверждения', right: 'It is stated that most individuals pay too little attention to nature.' },
+          { id: 'i2', left: 'Шаг 2: Степень согласия', right: 'I strongly agree with this statement.' },
+          { id: 'i3', left: 'Шаг 3: Анонс 2 аргументов', right: 'I firmly believe that convenience and low personal responsibility explain this trend.' },
         ],
         explanation:
-          'Четыре шага (Actor, Measure, Mechanism, Outcome) превращают пустой лозунг «надо беречь природу» в сильный абзац Band 7+.',
+          'Чёткая 3-шаговая формула из нового PDF репетитора задаёт структуру всего эссе за 40-50 слов.',
       },
       {
-        id: 'm2-l3-e5',
+        id: 'm2-l4-e4',
         type: 'error_spotter',
         stage: 1,
         source: 'tutor_pdf',
-        prompt: 'Найди 1 ошибочное слово перед именной группой «these advantages» (союз вместо предлога)',
+        prompt: 'Найди 1 слишком разговорное слово в формулировке позиции и замени на академическое',
         segments: [
-          'Although',
-          'these',
-          'advantages,',
-          'excessive',
-          'competition',
-          'can',
-          'create',
-          'unnecessary',
-          'pressure.',
+          'In',
+          'conclusion,',
+          'although',
+          'changing',
+          'habits',
+          'takes',
+          'effort,',
+          'I',
+          'reckon',
+          'that',
+          'personal',
+          'choices',
+          'matter',
+          'greatly.',
         ],
-        errorIndex: 0,
-        correctedSegment: 'Despite',
-        acceptedCorrections: ['Despite', 'In spite of'],
+        errorIndex: 8,
+        correctedSegment: 'believe',
+        acceptedCorrections: ['believe', 'think', 'argue', 'consider', 'maintain', 'feel'],
         explanation:
-          'Перед существительным без глагола («these advantages») нужен предлог «Despite» (или «In spite of»), а не союз «Although».',
+          'Слово «reckon» слишком разговорное для Task 2. В академическом стиле ставь «believe», «argue» или «consider».',
       },
       {
-        id: 'm2-l3-e6',
+        id: 'm2-l4-e5',
+        type: 'error_spotter',
+        stage: 1,
+        source: 'tutor_pdf',
+        prompt: 'Найди 1 ошибочное слово перед полной грамматической основой (предлог вместо союза)',
+        segments: [
+          'Many',
+          'consumers',
+          'still',
+          'buy',
+          'plastic',
+          'bottles',
+          'despite',
+          'they',
+          'understand',
+          'the',
+          'environmental',
+          'damage.',
+        ],
+        errorIndex: 6,
+        correctedSegment: 'although',
+        acceptedCorrections: ['although', 'though', 'even though'],
+        explanation:
+          'Перед полной основой (they understand) нужен союз «although», тогда как «despite» используется только перед существительным или V-ing.',
+      },
+      {
+        id: 'm2-l4-e6',
+        type: 'gap_fill',
+        stage: 2,
+        source: 'tutor_pdf',
+        prompt: 'Выбери правильную связку для Body 2 при частичном согласии (после On the one hand в Body 1)',
+        sentenceWithGap:
+          '___, awareness alone cannot replace consistent everyday action.',
+        inputMode: 'choice',
+        options: [
+          'On the other hand',
+          'First and foremost',
+          'To address this issue',
+          'In conclusion',
+        ],
+        acceptedAnswers: ['On the other hand'],
+        explanation:
+          'При частичном согласии («to some extent») пара «On the one hand, ... / On the other hand, ...» логично разводит две стороны.',
+      },
+      {
+        id: 'm2-l4-e7',
+        type: 'gap_fill',
+        stage: 2,
+        source: 'tutor_pdf',
+        prompt: 'Выбери верный перевод «Пользуясь общественным транспортом» (из памятки репетитора)',
+        sentenceWithGap:
+          '___ public transport more frequently, citizens could cut carbon emissions.',
+        inputMode: 'choice',
+        options: ['By using', 'Using by', 'To using', 'For use'],
+        acceptedAnswers: ['By using'],
+        explanation:
+          'Способ действия выражается оборотом «By + V-ing»: By using, By repairing, By taking part.',
+      },
+      {
+        id: 'm2-l4-e8',
+        type: 'gap_fill',
+        stage: 2,
+        source: 'tutor_pdf',
+        prompt: 'Впиши 4 слова прямой позиции полного согласия (Ядро-26)',
+        hint: 'I s... a... t...',
+        sentenceWithGap:
+          '___ personal convenience prevents many individuals from acting responsibly.',
+        inputMode: 'type',
+        placeholder: 'Впиши 4 слова...',
+        acceptedAnswers: [
+          'I strongly agree that',
+          'I firmly believe that',
+          'I truly believe that',
+        ],
+        explanation:
+          '«I strongly agree that...» или «I firmly believe that...» дают твёрдую, естественную позицию без неловкого клише.',
+      },
+      {
+        id: 'm2-l4-e9',
+        type: 'gap_fill',
+        stage: 2,
+        source: 'tutor_pdf',
+        prompt: 'Впиши 3 слова для старта Body 1 в Opinion Essay (Ядро-26)',
+        hint: 'F... a... f...',
+        sentenceWithGap:
+          '___, many people prioritise comfort over environmental protection.',
+        inputMode: 'type',
+        placeholder: 'Впиши 3 слова...',
+        acceptedAnswers: ['First and foremost', 'First and foremost,'],
+        explanation:
+          '«First and foremost,» (прежде всего) уверенно открывает первый аргумент.',
+      },
+      {
+        id: 'm2-l4-e10',
+        type: 'gap_fill',
+        stage: 2,
+        source: 'tutor_pdf',
+        prompt: 'Впиши 1 слово уступки перед признанием ограничения (Ядро-26)',
+        hint: 'A... (Следует признать)',
+        sentenceWithGap:
+          '___, financial constraints may limit major changes, yet small daily habits still matter.',
+        inputMode: 'type',
+        placeholder: 'Впиши 1 слово...',
+        acceptedAnswers: ['Admittedly', 'Admittedly,'],
+        explanation:
+          '«Admittedly,» показывает, что ты учёл встречный аргумент, прежде чем его опровергнуть.',
+      },
+      {
+        id: 'm2-l4-e11',
+        type: 'gap_fill',
+        stage: 2,
+        source: 'tutor_pdf',
+        prompt: 'Впиши 4 слова связки второй стороны в частичном согласии (Ядро-26)',
+        hint: 'O... t... o... h...',
+        sentenceWithGap:
+          '___, caring about nature is insufficient if it rarely shapes real purchases.',
+        inputMode: 'type',
+        placeholder: 'Впиши 4 слова...',
+        acceptedAnswers: ['On the other hand', 'On the other hand,'],
+        explanation:
+          'Парный переход к Body 2 в эссе формата «to some extent».',
+      },
+      {
+        id: 'm2-l4-e12',
         type: 'chip_builder',
         stage: 2,
         source: 'tutor_pdf',
-        prompt: 'Расставь 4 предложения в правильном порядке PEEL (Point, Explanation, Example, Result)',
-        cue: 'Собери логичный абзац Body 1 про мотивацию на учёбе.',
+        prompt: 'Собери 3-шаговое вступление Opinion Essay про экологию',
+        cue: 'Утверждается, что люди недостаточно заботятся о природе. Я твёрдо согласен, что удобство и безответственность являются главными причинами.',
         chips: [
-          'One major benefit of competition is that it motivates learners to reach higher goals.',
-          'This is because clear targets encourage students to stay focused and disciplined.',
-          'For example, undergraduates aiming for scholarships often prepare more thoroughly for exams.',
-          'As a result, their overall academic performance improves steadily.',
+          'It is stated that',
+          'most people neglect environmental issues.',
+          'I strongly agree that',
+          'personal convenience and low responsibility',
+          'are the main reasons.',
+          'I reckon',
         ],
         acceptedSentences: [
-          'One major benefit of competition is that it motivates learners to reach higher goals. This is because clear targets encourage students to stay focused and disciplined. For example, undergraduates aiming for scholarships often prepare more thoroughly for exams. As a result, their overall academic performance improves steadily.',
+          'It is stated that most people neglect environmental issues. I strongly agree that personal convenience and low responsibility are the main reasons.',
         ],
         explanation:
-          'Классическая цепочка PEEL: тезис (Point), причина (This is because), пример (For example), итог (As a result).',
+          'Короткое ёмкое вступление, которое сразу даёт перефраз, позицию и 2 аргумента.',
       },
       {
-        id: 'm2-l3-e7',
+        id: 'm2-l4-e13',
+        type: 'chip_builder',
+        stage: 2,
+        source: 'tutor_pdf',
+        prompt: 'Собери начало и итог Body 2 с «Secondly, there is no doubt that» и «Therefore,»',
+        cue: 'Во-вторых, нет сомнений, что личные действия важны. Поэтому недостаток ответственности остаётся барьером.',
+        chips: [
+          'Secondly, there is no doubt that',
+          'individual actions matter,',
+          'yet many leave protection to governments.',
+          'Therefore, a lack of personal responsibility',
+          'remains a major obstacle.',
+        ],
+        acceptedSentences: [
+          'Secondly, there is no doubt that individual actions matter, yet many leave protection to governments. Therefore, a lack of personal responsibility remains a major obstacle.',
+        ],
+        explanation:
+          'Точная рамка Body 2 из нового PDF репетитора (стр. 3).',
+      },
+      {
+        id: 'm2-l4-e14',
+        type: 'matching',
+        stage: 2,
+        source: 'tutor_pdf',
+        prompt: 'Сопоставь выбранную позицию Opinion с правильным началом Conclusion',
+        pairs: [
+          { id: 'c1', left: '100% согласен', right: 'In conclusion, I firmly believe that convenience explains this neglect.' },
+          { id: 'c2', left: '100% не согласен', right: 'In conclusion, I disagree with the claim that people ignore nature.' },
+          { id: 'c3', left: 'Частично согласен (to some extent)', right: 'In conclusion, I partly agree: awareness exists, yet practical action is weak.' },
+        ],
+        explanation:
+          'Conclusion всегда должен точно повторять ту же степень согласия, что была заявлена в Intro.',
+      },
+      {
+        id: 'm2-l4-e15',
+        type: 'open_write',
+        stage: 3,
+        source: 'tutor_pdf',
+        prompt: 'Напиши 3-шаговое Opinion Intro (40+ слов) про общественный транспорт или экологию',
+        taskInstruction:
+          'Тема: «The best way to reduce traffic pollution is to raise fuel prices. To what extent do you agree or disagree?» Напиши: 1) перефраз, 2) степень согласия (полностью или to some extent), 3) два главных аргумента.',
+        minWords: 40,
+        modelAnswer:
+          'It is often argued that increasing the cost of fuel is the most effective method to curb traffic-related pollution. I agree with this statement to some extent. While higher fuel taxes can encourage commuters to use public transport, I firmly believe that improving transit quality and offering affordable electric options are equally essential.',
+        checklist: [
+          'Есть перефраз темы без копирования слов',
+          'Чётко обозначена степень согласия (полное или to some extent)',
+          'Названы 2 аргумента, которые лягут в Body 1 и Body 2',
+        ],
+        explanation:
+          'Такое вступление задаёт прямой маршрут для всего эссе.',
+      },
+      {
+        id: 'm2-l4-e16',
+        type: 'open_write',
+        stage: 3,
+        source: 'tutor_pdf',
+        prompt: 'Напиши Body 2 для Opinion Essay (85+ слов) с уступкой «Admittedly,» или «On the other hand,»',
+        taskInstruction:
+          'Выбери вариант под свою позицию: либо 100% позиция («Secondly, there is no doubt that...» + короткая уступка «Admittedly, ... However, ...»), либо частичное согласие («On the other hand, ...»). Раскрой мысль с жизненным примером.',
+        minWords: 85,
+        modelAnswer:
+          'Secondly, there is no doubt that individual habits play a vital role in protecting the environment, yet many citizens leave this duty entirely to governments. This is because people often assume their personal choices cannot make a meaningful difference on a global scale. For instance, some residents avoid separating household waste or reducing electricity use because they view these steps as insignificant. Admittedly, financial limitations may prevent low-income families from buying expensive eco-friendly products. However, everyday actions such as reusing shopping bags and saving water require almost no extra cost and collectively create substantial benefits.',
+        checklist: [
+          'Набрано 85-110 слов',
+          'Выдержана связка для выбранного варианта позиции',
+          'Есть реальный пример без выдуманной статистики',
+          'Использован Hedging внутри объяснения (can, may, often)',
+        ],
+        explanation:
+          'Использование «Admittedly, ... However, ...» показывает зрелую аргументацию даже при 100% согласии или несогласии.',
+      },
+      {
+        id: 'm2-l4-e17',
+        type: 'open_write',
+        stage: 3,
+        source: 'tutor_pdf',
+        prompt: 'Напиши Opinion Conclusion (35+ слов), сохранив позицию из темы экологии',
+        taskInstruction:
+          'Сделай вывод для эссе, где ты частично согласен («I partly agree»): люди искренне заботятся о природе (Body 1), но удобство часто мешает ежедневным действиям (Body 2). Уложись в 1-2 предложения без новых примеров.',
+        minWords: 35,
+        modelAnswer:
+          'In conclusion, I partly agree with the claim that people pay too little attention to environmental issues. While many individuals genuinely care about protecting nature, everyday convenience often prevents their good intentions from turning into consistent practical action.',
+        checklist: [
+          'Начато с In conclusion, (или To sum up,)',
+          'Отражены обе части (забота + удобство) без новых аргументов',
+          'Позиция чётко сформулирована',
+        ],
+        explanation:
+          'Короткий, плотный и логичный финал эссе.',
+      },
+    ],
+  },
+  {
+    id: 'm2-l5',
+    moduleId: 'module-2-task2',
+    order: 5,
+    stageGroup: STAGE_2_GROUP,
+    title: 'Типы 2 и 3. Advantages & Disadvantages и Discussion (Both views)',
+    subtitle: 'Как не перепутать плюсы-минусы одного явления с двумя спорящими лагерями',
+    estimatedMinutes: 14,
+    source: 'tutor_pdf',
+    sourcePages: 'Памятка репетитора 1 стр. 1, 11-15; Essay Overview стр. 11',
+    theory: {
+      summary:
+        'Студенты постоянно путают эти два типа: оба требуют двух сторон, но логика у них разная. В Adv/Disadv ты оцениваешь плюсы и минусы ОДНОГО явления, а в Discussion пересказываешь ДВЕ спорящие группы людей (чужие позиции через нейтральную атрибуцию) и добавляешь собственную оценку.',
+      blocks: [
+        {
+          type: 'roadmap',
+          stageLabel: 'Этап 2, Урок 5 из 7',
+          whereInEssay: 'Адаптация 4 абзацев под Типы 2 и 3 (Adv/Disadv и Discussion)',
+          prevLink: 'В Уроке 4 освоили Opinion Essay.',
+          currentGoal:
+            'Чётко различать Neutral Adv/Disadv, Outweigh Adv/Disadv и Discussion, использовать 5 позиций и не терять атрибуцию чужой стороны.',
+          nextLink: 'В Уроке 6 разберём Cause, Problem & Solution и Double Question.',
+        },
+        {
+          type: 'visual',
+          kind: 't2_six_types_map',
+          title: 'Сравнение двусторонних форматов на общей карте',
+          caption:
+            'Смотри на вопрос в конце задания: «outweigh?» требует выбрать победителя; «Discuss both views and give your opinion» требует сначала нейтрально объяснить обе стороны.',
+        },
+        {
+          type: 'compare_grid',
+          title: 'Три разных эссе на ОДНУ тему (удалённая работа / конкуренция)',
+          pairs: [
+            {
+              heading: 'Neutral Adv/Disadv vs Outweigh vs Discussion',
+              leftLabel: 'Adv/Disadv: Нейтральный vs Outweigh',
+              leftRule:
+                'На «What are the advantages and disadvantages?» мнение не навязываем. На «Do the advantages outweigh...» обязательно выбираем сторону в Intro и Conclusion.',
+              leftExampleEn:
+                'Outweigh Intro: While I acknowledge that remote work reduces live contact, I believe the benefits outweigh the drawbacks.',
+              leftExampleRu:
+                'Обязательный выбор перевеса (или любая из 5 рамок памятки).',
+              rightLabel: 'Discussion: Discuss both views + opinion',
+              rightRule:
+                'В Body 1 нельзя писать от себя: покажи, что это аргумент сторонников («Proponents of this view argue that...»).',
+              rightExampleEn:
+                'Discussion Body 1: Proponents of this view argue that working in an office builds stronger team cohesion.',
+              rightExampleRu:
+                'Чёткая атрибуция чужой позиции отделяет её от твоего мнения в Body 2.',
+              takeaway:
+                'Если в Discussion Body 1 просто написать «One benefit of office work is...», проверяющий не поймёт, это твой взгляд или чужой.',
+            },
+          ],
+        },
+        {
+          type: 'decision',
+          title: '5 готовых стратегий позиции для Outweigh / Adv & Disadv (из памятки 1)',
+          intro:
+            'Выбирай ту формулу, которую проще доказать на твоих двух идеях:',
+          cases: [
+            {
+              condition: 'Плюсы сильнее',
+              choice: 'the benefits outweigh the drawbacks',
+              why: 'Прямой ответ на слово outweigh (Ядро-26).',
+              exampleEn: 'In my opinion, the benefits of healthy competition outweigh the drawbacks.',
+              exampleRu: 'По моему мнению, преимущества здоровой конкуренции перевешивают недостатки.',
+            },
+            {
+              condition: 'Минусы сильнее',
+              choice: 'the drawbacks outweigh the benefits',
+              why: 'Если аргументы вреда (стресс, выгорание) убедительнее.',
+              exampleEn: 'In my view, the drawbacks of intense workplace rivalry outweigh the benefits.',
+              exampleRu: 'На мой взгляд, недостатки жёсткого соперничества перевешивают плюсы.',
+            },
+            {
+              condition: 'Условный перевес пользы',
+              choice: 'beneficial provided that / as long as it remains healthy',
+              why: 'Показывает точное условие успеха (Ядро-26).',
+              exampleEn: 'Competition is beneficial provided that fair rules are maintained.',
+              exampleRu: 'Конкуренция полезна при условии соблюдения честных правил.',
+            },
+            {
+              condition: 'Критическая оценка перегиба',
+              choice: 'excessive ... does more harm than good',
+              why: 'Отделяет норму от вредной крайности.',
+              exampleEn: 'Excessive competition does more harm than good in schools.',
+              exampleRu: 'Чрезмерная конкуренция в школах приносит больше вреда, чем пользы.',
+            },
+            {
+              condition: 'Компромисс и баланс',
+              choice: 'a balance between X and Y is essential',
+              why: 'Подходит для тем про конкуренцию и сотрудничество или работу и дом.',
+              exampleEn: 'A balance between competition and cooperation is essential for lasting success.',
+              exampleRu: 'Для устойчивого успеха необходим баланс между конкуренцией и сотрудничеством.',
+            },
+          ],
+        },
+        {
+          type: 'table',
+          title: 'Опорные фразы из Ядра-26 для Body 1 и Body 2',
+          headers: ['Формат', 'Вход в Body 1', 'Переход в Body 2'],
+          rows: [
+            [
+              'Adv / Disadv',
+              'One major benefit of ... is that ...',
+              'Despite these advantages, ... / A major drawback of ... is that ...',
+            ],
+            [
+              'Discussion (Both views)',
+              'Proponents of this view argue that ...',
+              'On the other hand, critics / opponents believe that ... (или However, + твоя позиция)',
+            ],
+          ],
+        },
+        {
+          type: 'traps',
+          title: '5 ловушек в Adv/Disadv и Discussion',
+          items: [
+            {
+              wrong: 'В Discussion Body 1 писать без атрибуции («Office work is good because...»)',
+              right: 'Вводить через «Proponents of this view argue that...» или «Supporters believe that...»',
+              why: 'Без атрибуции обе половины эссе сливаются в кашу без чёткой позиции автора.',
+            },
+            {
+              wrong: 'На вопрос «Do the advantages outweigh...» ответить «There are both pros and cons»',
+              right: 'Прямо сказать, что именно перевешивает (и убрать неформальное pros and cons)',
+              why: 'Невыбранная сторона на вопрос outweigh снижает Task Response.',
+            },
+            {
+              wrong: 'Смешивать плюсы и минусы вперемешку внутри одного Body 1',
+              right: 'Чёткое разделение: в Body 1 только плюсы (или Взгляд А), в Body 2 только минусы (или Взгляд Б)',
+              why: 'Смешение нарушает принцип «один абзац, одна центральная тема».',
+            },
+            {
+              wrong: 'Начинать Body 2 фразой «To address this issue,» в Adv/Disadv',
+              right: 'Использовать «Despite these advantages,» или «A major drawback of...»',
+              why: '«To address this issue» предназначено для эссе с решениями (Cause/Problem-Solution), а не для плюсов и минусов.',
+            },
+            {
+              wrong: 'Забыть своё мнение в Discussion, где написано «and give your own opinion»',
+              right: 'Обозначить мнение в Intro, поддержать его в Body 2 и подтвердить в Conclusion',
+              why: 'Если просто пересказать два лагеря без личного вывода, потеряешь балл за Task Response.',
+            },
+          ],
+        },
+      ],
+    },
+    keyTakeaway:
+      'В Adv/Disadv держи плюсы в Body 1 и минусы в Body 2 (с чётким ответом на outweigh). В Discussion в Body 1 обязательно ссылайся на сторонников (Proponents of this view argue that...), а своё мнение явно проводи через Intro, Body 2 и Conclusion.',
+    exercises: [
+      {
+        id: 'm2-l5-e1',
+        type: 'multiple_choice',
+        stage: 1,
+        source: 'tutor_pdf',
+        contextSentence:
+          'Prompt: Many employees now work remotely from home. Do the advantages of this trend outweigh the disadvantages?',
+        prompt: 'Какой вариант Intro полностью соответствует формату «outweigh»?',
+        options: [
+          { id: 'a', text: 'While remote work can reduce spontaneous team contact, I believe that its benefits for flexibility and efficiency outweigh the drawbacks.' },
+          { id: 'b', text: 'Remote work has both pros and cons. This essay will list all of them.' },
+          { id: 'c', text: 'Some people argue that remote work is good, whereas others hate it. To address this issue, companies should build offices.' },
+        ],
+        correctOptionId: 'a',
+        explanation:
+          'Вариант A сразу отвечает на вопрос outweigh чёткой позицией. B не даёт ответа и использует разговорное pros and cons, C уводит в решения.',
+      },
+      {
+        id: 'm2-l5-e2',
+        type: 'multiple_choice',
+        stage: 1,
+        source: 'sorokina_course',
+        contextSentence:
+          'Prompt: Some people believe universities should teach practical job skills, while others think they should focus on academic theory. Discuss both views and give your own opinion.',
+        prompt: 'Какой недостаток допущен в начале Body 1 ученика: «Practical job skills are essential because graduates find jobs faster...»?',
+        options: [
+          { id: 'a', text: 'Нет нейтральной атрибуции («Proponents of this view argue that...»), поэтому неясно, чья это позиция' },
+          { id: 'b', text: 'Нужно было сначала предложить решения проблемы безработицы' },
+          { id: 'c', text: 'Не указаны точные проценты трудоустройства выпускников' },
+        ],
+        correctOptionId: 'a',
+        explanation:
+          'В Discussion Body 1 нужно явно обозначить, что ты раскрываешь аргумент сторонников этой точки зрения.',
+      },
+      {
+        id: 'm2-l5-e3',
+        type: 'matching',
+        stage: 1,
+        source: 'tutor_pdf',
+        prompt: 'Подбери точную стратегию позиции к каждой ситуации в Adv/Disadv',
+        pairs: [
+          { id: 'p1', left: 'Пользы заметно больше, чем вреда', right: 'the benefits outweigh the drawbacks' },
+          { id: 'p2', left: 'Хорошо только при наличии разумных границ', right: 'beneficial provided that fair rules exist' },
+          { id: 'p3', left: 'Перегиб приносит вред', right: 'excessive rivalry does more harm than good' },
+          { id: 'p4', left: 'Нужно сочетать оба подхода', right: 'a balance between X and Y is essential' },
+        ],
+        explanation:
+          'Эти 4 рамки позволяют гибко занять точную позицию под любую тему.',
+      },
+      {
+        id: 'm2-l5-e4',
+        type: 'error_spotter',
+        stage: 1,
+        source: 'tutor_pdf',
+        prompt: 'Найди 1 грамматическую ошибку согласования подлежащего и глагола',
+        segments: [
+          'In',
+          'my',
+          'opinion,',
+          'the',
+          'benefits',
+          'of',
+          'flexible',
+          'schedules',
+          'outweighs',
+          'the',
+          'drawbacks.',
+        ],
+        errorIndex: 8,
+        correctedSegment: 'outweigh',
+        acceptedCorrections: ['outweigh'],
+        explanation:
+          'Главное подлежащее «the benefits» стоит во множественном числе, поэтому глагол используется без -s: outweigh.',
+      },
+      {
+        id: 'm2-l5-e5',
+        type: 'error_spotter',
+        stage: 1,
+        source: 'sorokina_course',
+        prompt: 'Найди 1 грамматическую ошибку согласования в рамке Discussion',
+        segments: [
+          'Proponents',
+          'of',
+          'this',
+          'view',
+          'argues',
+          'that',
+          'theoretical',
+          'knowledge',
+          'builds',
+          'analytical',
+          'thinking.',
+        ],
+        errorIndex: 4,
+        correctedSegment: 'argue',
+        acceptedCorrections: ['argue', 'claim', 'believe', 'suggest', 'maintain', 'state', 'contend'],
+        explanation:
+          '«Proponents» (сторонники) стоит во множественном числе, поэтому ставим «argue» (без -s).',
+      },
+      {
+        id: 'm2-l5-e6',
         type: 'gap_fill',
         stage: 2,
         source: 'tutor_pdf',
-        prompt: 'Вставь 3 слова для шага Explanation в PEEL (Ядро-20)',
-        hint: 'Th... is b... (Это объясняется тем, что)',
+        prompt: 'Выбери правильный переход к Body 2 с недостатками после плюсов Body 1',
         sentenceWithGap:
-          'Healthy rivalry raises productivity. ___ employees try to deliver stronger results.',
-        inputMode: 'type',
-        placeholder: 'Впиши 3 слова...',
-        acceptedAnswers: ['This is because', 'That is because'],
+          '___, excessive pressure at work can lead to burnout and lower trust.',
+        inputMode: 'choice',
+        options: [
+          'Despite these advantages',
+          'To address this issue',
+          'Proponents of this view argue',
+          'First and foremost',
+        ],
+        acceptedAnswers: ['Despite these advantages'],
         explanation:
-          '«This is because + подлежащее + глагол» сразу раскрывает механизм того, о чём ты сказал в Point.',
+          '«Despite these advantages,» плавно переносит фокус от преимуществ Body 1 к минусам Body 2.',
       },
       {
-        id: 'm2-l3-e8',
+        id: 'm2-l5-e7',
         type: 'gap_fill',
         stage: 2,
         source: 'sorokina_course',
-        prompt: 'Выбери правильный переход к абзацу с решениями (Body 2 в Cause & Solution)',
+        prompt: 'Впиши 4 слова для перефраза двух спорящих лагерей в Discussion Intro (Ядро-26)',
+        hint: 'S... p... a... t...',
         sentenceWithGap:
-          '___, authorities should encourage companies to switch to biodegradable materials.',
+          '___ career success depends on passion, while others believe that financial stability matters more.',
+        inputMode: 'type',
+        placeholder: 'Впиши 4 слова...',
+        acceptedAnswers: ['Some people argue that', 'Some people believe that'],
+        explanation:
+          '«Some people argue that ..., while others believe that ...» задаёт чистую структуру Discussion Intro.',
+      },
+      {
+        id: 'm2-l5-e8',
+        type: 'gap_fill',
+        stage: 2,
+        source: 'sorokina_course',
+        prompt: 'Впиши 4 слова нейтральной атрибуции для Body 1 в Discussion (Ядро-26)',
+        hint: 'P... o... t... v...',
+        sentenceWithGap:
+          '___ argue that pursuing one\'s passion leads to greater daily motivation.',
+        inputMode: 'type',
+        placeholder: 'Впиши 4 слова...',
+        acceptedAnswers: ['Proponents of this view', 'Supporters of this view'],
+        explanation:
+          'Эта фраза чётко отделяет описываемый взгляд сторонников от твоей позиции.',
+      },
+      {
+        id: 'm2-l5-e9',
+        type: 'gap_fill',
+        stage: 2,
+        source: 'tutor_pdf',
+        prompt: 'Впиши 4 слова открытия преимуществ в Adv/Disadv (Ядро-26)',
+        hint: 'O... m... b... o...',
+        sentenceWithGap:
+          '___ remote work is that it eliminates long daily commutes.',
+        inputMode: 'type',
+        placeholder: 'Впиши 4 слова...',
+        acceptedAnswers: ['One major benefit of', 'One main advantage of', 'One major advantage of'],
+        explanation:
+          'Надёжный Topic sentence для первого Body-абзаца о плюсах.',
+      },
+      {
+        id: 'm2-l5-e10',
+        type: 'gap_fill',
+        stage: 2,
+        source: 'tutor_pdf',
+        prompt: 'Впиши 4 слова открытия недостатков в Adv/Disadv (Ядро-26)',
+        hint: 'A m... d... o...',
+        sentenceWithGap:
+          '___ working solely from home is the risk of social isolation.',
+        inputMode: 'type',
+        placeholder: 'Впиши 4 слова...',
+        acceptedAnswers: ['A major drawback of', 'A major disadvantage of'],
+        explanation:
+          'Точный Topic sentence для абзаца о недостатках.',
+      },
+      {
+        id: 'm2-l5-e11',
+        type: 'chip_builder',
+        stage: 2,
+        source: 'tutor_pdf',
+        prompt: 'Собери взвешенный Thesis для задания типа «outweigh»',
+        cue: 'Хотя я признаю, что сильное давление вызывает стресс, я считаю, что плюсы перевешивают минусы.',
+        chips: [
+          'While I acknowledge that',
+          'intense pressure can cause stress,',
+          'I believe that',
+          'the benefits outweigh the drawbacks.',
+          'Proponents of this view',
+        ],
+        acceptedSentences: [
+          'While I acknowledge that intense pressure can cause stress, I believe that the benefits outweigh the drawbacks.',
+        ],
+        explanation:
+          'Универсальный каркас тезиса с уступкой для Adv/Disadv.',
+      },
+      {
+        id: 'm2-l5-e12',
+        type: 'chip_builder',
+        stage: 2,
+        source: 'sorokina_course',
+        prompt: 'Собери начало Body 1 в Discussion Essay (чужая позиция + объяснение)',
+        cue: 'Сторонники этой точки зрения утверждают, что стабильная зарплата необходима. Это связано с тем, что базовые потребности требуют надёжного дохода.',
+        chips: [
+          'Proponents of this view argue that',
+          'a stable salary is essential.',
+          'This is because basic needs',
+          'require a reliable income.',
+          'Despite these advantages,',
+        ],
+        acceptedSentences: [
+          'Proponents of this view argue that a stable salary is essential. This is because basic needs require a reliable income.',
+        ],
+        explanation:
+          'Сразу видна атрибуция чужого взгляда и логичное объяснение по PEEL.',
+      },
+      {
+        id: 'm2-l5-e13',
+        type: 'matching',
+        stage: 2,
+        source: 'tutor_pdf',
+        prompt: 'Сопоставь формат вопроса с правильной концовкой (Conclusion)',
+        pairs: [
+          { id: 'f1', left: 'Neutral: What are the adv and disadv?', right: 'Итог обеих сторон без навязанного перевеса' },
+          { id: 'f2', left: 'Evaluative: Do the adv outweigh disadv?', right: 'Итог обеих сторон + чёткий перевес одной из них' },
+          { id: 'f3', left: 'Discussion: Discuss both views + opinion', right: 'Учёт обоих лагерей + подтверждение своего выбора' },
+        ],
+        explanation:
+          'Заключение всегда точно отражает формулировку вопроса.',
+      },
+      {
+        id: 'm2-l5-e14',
+        type: 'multiple_choice',
+        stage: 2,
+        source: 'tutor_pdf',
+        prompt: 'Какая фраза лучше заменяет неформальное «Remote work has pros and cons» в Neutral Adv/Disadv?',
+        options: [
+          { id: 'a', text: 'Working from home offers notable advantages, yet it also presents several drawbacks.' },
+          { id: 'b', text: 'I reckon remote work has good and bad stuff.' },
+          { id: 'c', text: 'In my opinion, the benefits completely crush the bad sides.' },
+        ],
+        correctOptionId: 'a',
+        explanation:
+          'Вариант A нейтральный и академичный, без разговорных слов pros/cons и stuff.',
+      },
+      {
+        id: 'm2-l5-e15',
+        type: 'open_write',
+        stage: 3,
+        source: 'tutor_pdf',
+        prompt: 'Сравнительное письмо на ОДНОЙ теме: Neutral Intro vs Outweigh Intro (70+ слов)',
+        taskInstruction:
+          'Тема: «Working remotely is becoming widespread.» Напиши 2 разных вступления по 2 предложения: 1) под вопрос «What are the advantages and disadvantages?» (нейтрально), 2) под вопрос «Do the advantages outweigh the disadvantages?» (с чёткой позицией).',
+        minWords: 70,
+        modelAnswer:
+          '1. Neutral: It is widely believed that working from home has become increasingly common in modern companies. This trend offers clear advantages in terms of schedule flexibility, while also introducing challenges related to communication.\n\n2. Outweigh: It is widely believed that working from home has become increasingly common in modern companies. While I acknowledge that remote work can reduce informal team interaction, I believe that the benefits of flexibility and saved commuting time outweigh the drawbacks.',
+        checklist: [
+          'В 1-м вступлении тема подана нейтрально без навязанного перевеса',
+          'Во 2-м вступлении дан прямой ответ на слово outweigh',
+          'Нет разговорного «pros and cons» и списывания слов задания',
+        ],
+        explanation:
+          'Умение мгновенно перестраивать 2-е предложение под вопрос страхует критерий Task Response.',
+      },
+      {
+        id: 'm2-l5-e16',
+        type: 'open_write',
+        stage: 3,
+        source: 'sorokina_course',
+        prompt: 'Напиши Body 1 для Discussion Essay (85+ слов) с нейтральной атрибуцией',
+        taskInstruction:
+          'Тема: «Some argue that a career should follow personal passion, while others view it mainly as a way to earn money. Discuss both views and give your opinion.» Раскрой Взгляд 2 (заработок важен) в Body 1 через «Proponents of this view argue that...» + PEEL.',
+        minWords: 85,
+        modelAnswer:
+          'Proponents of the view that a career is primarily a source of income argue that financial stability is essential for a secure life. This is because individuals must cover basic necessities such as housing, healthcare, and family expenses before pursuing personal hobbies. For example, young graduates who choose well-paid roles in engineering or finance can quickly become independent and support relatives if needed. Moreover, steady earnings can reduce everyday financial anxiety, allowing workers to enjoy greater peace of mind outside the office. As a result, prioritising salary is often seen as a practical and responsible choice.',
+        checklist: [
+          'Начато с нейтральной атрибуции (Proponents of this view argue that...)',
+          'Идея доведена по PEEL (причина, жизненный пример, 2-й слой, итог)',
+          'Нет выдуманной статистики',
+        ],
+        explanation:
+          'Здесь чужая сторона показана убедительно и объективно, что открывает путь для твоего мнения в Body 2.',
+      },
+      {
+        id: 'm2-l5-e17',
+        type: 'open_write',
+        stage: 3,
+        source: 'sorokina_course',
+        prompt: 'Напиши Conclusion (35+ слов) для Discussion Essay про карьеру',
+        taskInstruction:
+          'Подведи итог: одна сторона ценит финансовую безопасность, другая - самореализацию и интерес к делу. Зафиксируй выбор (например, баланс или перевес смысла работы) за 1-2 предложения.',
+        minWords: 35,
+        modelAnswer:
+          'In conclusion, while earning a stable salary is vital for meeting everyday needs, I believe that choosing a career aligned with personal interest leads to greater long-term motivation and professional fulfilment, provided that basic financial security is maintained.',
+        checklist: [
+          'Учтены оба взгляда из Body 1 и Body 2',
+          'Чётко подтверждена собственная позиция',
+          'Нет новых аргументов и примеров',
+        ],
+        explanation:
+          'Чистое завершение Discussion Essay с элегантным условием provided that.',
+      },
+    ],
+  },
+  {
+    id: 'm2-l6',
+    moduleId: 'module-2-task2',
+    order: 6,
+    stageGroup: STAGE_2_GROUP,
+    title: 'Типы 4, 5 и 6. Cause & Solution, Problem & Solution и Double Question',
+    subtitle: 'Единое правило «Вопрос 1 в Body 1, Вопрос 2 в Body 2» и конкретная схема решений',
+    estimatedMinutes: 14,
+    source: 'sorokina_course',
+    sourcePages: 'Essay Templates стр. 2; Essays стр. 2-3; Памятка 1 стр. 12',
+    theory: {
+      summary:
+        'Три остальных формата (Cause & Solution, Problem & Solution и Double Question) объединяет одно простое правило: в задании есть два вопроса, где Вопрос 1 полностью разбирается в Body 1, а Вопрос 2 в Body 2. Главное здесь не путать причины (Cause) с последствиями (Problem) и писать конкретные решения вместо пустых лозунгов.',
+      blocks: [
+        {
+          type: 'roadmap',
+          stageLabel: 'Этап 2, Урок 6 из 7',
+          whereInEssay: 'Абзацы 1-4 для Типов 4, 5 и 6 (Cause, Problem, Double Q)',
+          prevLink: 'В Уроках 4-5 закрыли Opinion, Adv/Disadv и Discussion.',
+          currentGoal:
+            'Различать причины и проблемы, строить убедительные решения по схеме Actor-Measure-Mechanism-Outcome и отвечать на оба вопроса Double Question.',
+          nextLink: 'В финальном Уроке 7 сведём все 6 типов в единую матрицу и соберём целое эссе.',
+        },
+        {
+          type: 'visual',
+          kind: 't2_peel_vs_solution',
+          title: 'PEEL (Body 1) + Схема решений (Body 2)',
+          caption:
+            'Для причин, проблем и первого вопроса работает PEEL. Для абзаца с решениями называй кто действует (Actor), какую конкретную меру вводит (Measure), как она сработает (Mechanism) и какой эффект даст (Outcome).',
+        },
+        {
+          type: 'table',
+          title: 'Единое правило: Вопрос 1 в Body 1, Вопрос 2 в Body 2',
+          intro:
+            'Сразу отвечай на оба вопроса кратко в Intro, затем по абзацу в Body, и оба сжимай в Conclusion.',
+          headers: ['Формат', 'Body 1 (Вопрос 1)', 'Body 2 (Вопрос 2)'],
+          rows: [
+            [
+              '4. Cause & Solution',
+              'Почему это происходит? Пишем: One primary factor leading to this issue is that ... (Ядро-26)',
+              'Как решить? Пишем: To address this issue, [Actor] should ... (Ядро-26)',
+            ],
+            [
+              '5. Problem & Solution',
+              'Какие последствия/вред? Пишем: One major problem associated with ... is that ... (Ядро-26)',
+              'Как решить? Пишем: To address this issue, [Actor] should ... (Ядро-26)',
+            ],
+            [
+              '6. Double / Mixed Question',
+              'Прямой ответ на 1-й вопрос задания (например, Why are people self-employed?)',
+              'Прямой ответ на 2-й вопрос (например, What are the disadvantages?)',
+            ],
+          ],
+        },
+        {
+          type: 'compare_grid',
+          title: 'Cause vs Problem и Конкретное решение vs Пустой лозунг',
+          pairs: [
+            {
+              heading: 'Не путай причину (Why?) и проблему (Harm?)',
+              leftLabel: 'Cause (почему возникло)',
+              leftRule: 'Отвечает на вопрос «из-за чего началось явление?».',
+              leftExampleEn:
+                'One primary factor leading to plastic waste is that disposable packaging is cheap and convenient for producers.',
+              leftExampleRu: 'Главная причина пластикового мусора: дешевизна и удобство упаковки.',
+              rightLabel: 'Problem (к чему плохому ведёт)',
+              rightRule: 'Отвечает на вопрос «какой вред это создаёт людям или природе?».',
+              rightExampleEn:
+                'One major problem associated with excessive smartphone use is a decline in teenagers\' sleep quality.',
+              rightExampleRu: 'Серьёзная проблема из-за смартфонов: ухудшение сна у подростков.',
+              takeaway:
+                'Если в вопросе спрашивают «What problems does this cause?», нельзя весь Body 1 рассказывать, почему люди покупают смартфоны.',
+            },
+            {
+              heading: 'Сильное решение (4 звена) vs Лозунг Band 5',
+              leftLabel: 'Пустой лозунг (Band 5)',
+              leftRule: 'Нет ни конкретного шага, ни объяснения, как это сработает.',
+              leftExampleEn:
+                'People should be more aware of pollution and stop wasting plastic.',
+              leftExampleRu: 'Люди должны лучше осознавать загрязнение и прекратить тратить пластик.',
+              rightLabel: 'Solution Frame: Actor + Measure + Mechanism + Outcome',
+              rightRule: 'Чёткий исполнитель, реальная мера, механизм и ожидаемый результат.',
+              rightExampleEn:
+                'To address this issue, governments should tax single-use packaging and fund recycling centres, thereby encouraging companies to adopt reusable materials.',
+              rightExampleRu:
+                'Правительствам стоит обложить налогом одноразовую упаковку и профинансировать переработку, тем самым побуждая компании менять материалы.',
+              takeaway:
+                'Используй конструкцию «, thereby + V-ing» (тем самым делая что-то), чтобы показать механизм работы меры.',
+            },
+          ],
+        },
+        {
+          type: 'annotated_example',
+          title: 'Разбор Cause & Solution без ошибок шаблонов курса (пластиковые отходы)',
+          intro: 'Здесь убраны выдуманные цифры UNEP из курса Сорокиной и ошибочное «On the other hand» перед решением.',
+          segments: [
+            {
+              en: 'One primary factor leading to environmental damage is the widespread use of single-use plastic packaging. This is because plastic is lightweight and inexpensive, which encourages manufacturers to rely on it instead of sustainable alternatives. As a result, huge volumes of waste accumulate in landfills.',
+              tag: 'Body 1: Причина (PEEL)',
+              note: 'Точный старт из Ядра-26 + причина + «, which» + итог без фейковых 20 млн тонн.',
+              color: 'blue',
+            },
+            {
+              en: 'To address this issue, authorities should introduce financial incentives for businesses that switch to biodegradable or refillable containers. For example, supermarkets can charge a small fee for disposable bags, thereby motivating shoppers to bring reusable ones. Consequently, non-recyclable waste would decline steadily.',
+              tag: 'Body 2: Решение (Actor + Measure + Mechanism + Outcome)',
+              note: 'Старт с «To address this issue,» (без On the contrary), конкретные меры и «, thereby + V-ing».',
+              color: 'emerald',
+            },
+          ],
+          fullRu:
+            'Все элементы логично вытекают один из другого и не содержат ни одной выдуманной ссылки на исследования.',
+        },
+        {
+          type: 'traps',
+          title: '5 ловушек в проблемных и двойных эссе',
+          items: [
+            {
+              wrong: 'Ставить «On the contrary,» или «On the other hand,» перед абзацем решений',
+              right: 'Всегда начинать решения с «To address this issue,» или «To tackle this problem,»',
+              why: 'Решения не спорят с причинами, а отвечают на них.',
+            },
+            {
+              wrong: 'На вопрос «What are the problems?» писать о причинах появления явления',
+              right: 'Чётко различать Cause (One primary factor leading to...) и Problem (One major problem associated with...)',
+              why: 'Ответ не на тот вопрос обрушивает оценку Task Response.',
+            },
+            {
+              wrong: 'В Double Question раскрыть Вопрос 1 в обоих Body и забыть Вопрос 2',
+              right: 'Отдавать Body 1 строго под Вопрос 1, а Body 2 строго под Вопрос 2',
+              why: 'Оба вопроса равноправны; пропуск второго ограничивает балл на уровне Band 5.',
+            },
+            {
+              wrong: 'Писать в решениях «Companies should be forced...» без объяснения как',
+              right: 'Добавить механизм (For example, ... / , thereby + V-ing) и результат',
+              why: 'Нераскрытое решение выглядит как лозунг.',
+            },
+            {
+              wrong: 'Ссылаться на выдуманные отчёты («According to Forbes 2022...»)',
+              right: 'Использовать реалистичные примеры мер (залог за бутылки, плата за пакеты)',
+              why: 'Фейковая статистика запрещена правилами памятки репетитора.',
+            },
+          ],
+        },
+      ],
+    },
+    keyTakeaway:
+      'В Cause, Problem и Double Question держи правило «Вопрос 1 в Body 1, Вопрос 2 в Body 2». Не путай причину с проблемой, а в решениях всегда давай связку Actor + Measure + Mechanism + Outcome начиная с «To address this issue,».',
+    exercises: [
+      {
+        id: 'm2-l6-e1',
+        type: 'multiple_choice',
+        stage: 1,
+        source: 'sorokina_course',
+        contextSentence:
+          'Prompt: Smartphones have caused several problems in schools. What are these problems, and what solutions can you suggest?',
+        prompt: 'Какой тезис для Body 1 подходит именно под слово PROBLEMS (а не Causes)?',
+        options: [
+          { id: 'a', text: 'One major problem associated with constant smartphone use is reduced student concentration during lessons.' },
+          { id: 'b', text: 'One primary factor leading to smartphone ownership is that parents buy phones for safety.' },
+          { id: 'c', text: 'To address this issue, schools should ban phones in classrooms.' },
+        ],
+        correctOptionId: 'a',
+        explanation:
+          'Вариант B объясняет причину покупки телефонов (Cause), вариант C сразу перепрыгивает к решению, и только вариант A называет саму проблему в школе.',
+      },
+      {
+        id: 'm2-l6-e2',
+        type: 'matching',
+        stage: 1,
+        source: 'tutor_pdf',
+        prompt: 'Сопоставь 4 элемента сильного абзаца решений (Solution Frame) с их фразами',
+        pairs: [
+          { id: 'm1', left: '1. Actor (Кто действует)', right: 'Governments and municipal authorities' },
+          { id: 'm2', left: '2. Measure (Конкретная мера)', right: 'should expand dedicated bike lanes and affordable buses' },
+          { id: 'm3', left: '3. Mechanism (Как сработает)', right: 'thereby making public transit faster than private cars' },
+          { id: 'm4', left: '4. Outcome (Результат)', right: 'which can significantly ease rush-hour traffic congestion' },
+        ],
+        explanation:
+          'Эта 4-шаговая схема превращает любую общую идею в конкретное и убедительное решение.',
+      },
+      {
+        id: 'm2-l6-e3',
+        type: 'multiple_choice',
+        stage: 1,
+        source: 'sorokina_course',
+        prompt: 'Какое предложение решений выглядит как пустой лозунг уровня Band 5?',
+        options: [
+          { id: 'a', text: 'Everyone should simply love nature and stop creating any garbage immediately.' },
+          { id: 'b', text: 'Municipalities can place convenient recycling bins near apartment blocks, thereby encouraging residents to sort waste.' },
+          { id: 'c', text: 'Schools may teach practical environmental habits through weekly recycling projects.' },
+        ],
+        correctOptionId: 'a',
+        explanation:
+          '«Everyone should simply love nature» нереалистично и не содержит конкретного механизма.',
+      },
+      {
+        id: 'm2-l6-e4',
+        type: 'multiple_choice',
+        stage: 1,
+        source: 'sorokina_course',
+        contextSentence:
+          'Prompt: Nowadays many people choose to be self-employed rather than work for a company. Why might this be the case? What could be the disadvantages?',
+        prompt: 'Ученик посвятил Body 1 свободе графика фрилансеров, а Body 2 налоговым льготам для самозанятых. Что он потерял?',
+        options: [
+          { id: 'a', text: 'Он забыл ответить на 2-й вопрос (disadvantages / минусы работы на себя)' },
+          { id: 'b', text: 'Он не использовал фразу «Proponents of this view argue that»' },
+          { id: 'c', text: 'Он не придумал исследование Forbes про фриланс' },
+        ],
+        correctOptionId: 'a',
+        explanation:
+          'В Double Question каждый вопрос требует отдельного Body. Здесь Body 2 должен разбирать минусы (например, нестабильный доход или изоляцию).',
+      },
+      {
+        id: 'm2-l6-e5',
+        type: 'error_spotter',
+        stage: 1,
+        source: 'sorokina_course',
+        prompt: 'Найди 1 грамматическую ошибку в форме глагола после «To» в начале решения',
+        segments: [
+          'To',
+          'addressing',
+          'this',
+          'issue,',
+          'local',
+          'councils',
+          'should',
+          'invest',
+          'in',
+          'safer',
+          'cycling',
+          'paths.',
+        ],
+        errorIndex: 1,
+        correctedSegment: 'address',
+        acceptedCorrections: ['address', 'tackle', 'solve'],
+        explanation:
+          'В целевом обороте «Чтобы решить...» после частицы To стоит начальная форма глагола (инфинитив): To address this issue.',
+      },
+      {
+        id: 'm2-l6-e6',
+        type: 'error_spotter',
+        stage: 1,
+        source: 'sorokina_course',
+        prompt: 'Найди 1 слово с неверной формой причастия в открытии причины',
+        segments: [
+          'One',
+          'primary',
+          'factor',
+          'lead',
+          'to',
+          'urban',
+          'congestion',
+          'is',
+          'inadequate',
+          'public',
+          'transport.',
+        ],
+        errorIndex: 3,
+        correctedSegment: 'leading',
+        acceptedCorrections: ['leading', 'contributing'],
+        explanation:
+          '«Фактор, ведущий к чему-то» требует причастия с -ing: One primary factor leading to...',
+      },
+      {
+        id: 'm2-l6-e7',
+        type: 'gap_fill',
+        stage: 2,
+        source: 'sorokina_course',
+        prompt: 'Выбери единственно логичный переход от причин проблемы к решениям в Body 2',
+        sentenceWithGap:
+          '___, authorities should subsidise reusable packaging for small shops.',
         inputMode: 'choice',
         options: [
           'To address this issue',
@@ -309,909 +1207,179 @@ export const M2_PART2_LESSONS: Lesson[] = [
         ],
         acceptedAnswers: ['To address this issue'],
         explanation:
-          'Для перехода от причин или проблем к решениям используй «To address this issue, ...». «On the contrary» и «On the other hand» здесь логически неверны.',
+          'После причин или проблем решения вводятся через «To address this issue,», а не через «On the contrary» или «On the other hand».',
       },
       {
-        id: 'm2-l3-e9',
+        id: 'm2-l6-e8',
         type: 'gap_fill',
         stage: 2,
         source: 'tutor_pdf',
-        prompt: 'Впиши предлог в фразу открытия преимуществ (Ядро-20)',
-        hint: 'o... (из)',
+        prompt: 'Выбери правильную форму глагола после «, thereby» (механизм решения)',
         sentenceWithGap:
-          'One major benefit ___ a competitive atmosphere is stronger self-discipline.',
-        inputMode: 'type',
-        placeholder: 'Впиши 1 слово...',
-        acceptedAnswers: ['of'],
-        explanation:
-          'Конструкция из Ядра-20: One major benefit of ... is (that)...',
-      },
-      {
-        id: 'm2-l3-e10',
-        type: 'gap_fill',
-        stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Впиши слово для начала абзаца о недостатках (Ядро-20)',
-        hint: 'dr... (недостаток)',
-        sentenceWithGap:
-          'A major ___ of intense workplace rivalry is that it reduces trust among colleagues.',
-        inputMode: 'type',
-        placeholder: 'Впиши 1 слово...',
-        acceptedAnswers: ['drawback', 'disadvantage'],
-        explanation:
-          'A major drawback of ... is that ... - это чистый Topic sentence для Body 2 с минусами.',
-      },
-      {
-        id: 'm2-l3-e11',
-        type: 'multiple_choice',
-        stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Для какой стратегии эссе в начале Body 1 уместно вводное слово «Admittedly,»?',
-        options: [
-          { id: 'a', text: 'Когда хочешь кратко признать аргумент другой стороны перед тем, как доказать перевес своей' },
-          { id: 'b', text: 'В самом начале Conclusion вместо In conclusion' },
-          { id: 'c', text: 'Для введения нового примера в конце абзаца' },
-        ],
-        correctOptionId: 'a',
-        explanation:
-          'В Эссе 3 памятки репетитора «Admittedly,» открывает Body 1 как уступка противоположной стороне перед её опровержением.',
-      },
-      {
-        id: 'm2-l3-e12',
-        type: 'gap_fill',
-        stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Выбери правильный переход для 2-й поддерживающей идеи внутри одного абзаца',
-        sentenceWithGap:
-          '___, clear performance targets allow managers to reward top contributors fairly.',
+          'Supermarkets can charge a small fee for plastic bags, thereby ___ shoppers to bring reusable ones.',
         inputMode: 'choice',
-        options: ['Furthermore', 'On the contrary', 'Despite', 'In conclusion'],
-        acceptedAnswers: ['Furthermore'],
+        options: ['encouraging', 'encourage', 'to encourage', 'encouraged'],
+        acceptedAnswers: ['encouraging'],
         explanation:
-          '«Furthermore,» (из Ядра-20) добавляет второй аргумент внутри того же Body-абзаца.',
+          'Конструкция «, thereby + V-ing» показывает, как мера приводит к результату.',
       },
       {
-        id: 'm2-l3-e13',
-        type: 'chip_builder',
+        id: 'm2-l6-e9',
+        type: 'gap_fill',
         stage: 2,
         source: 'sorokina_course',
-        prompt: 'Собери Topic sentence для Body 1 в эссе Cause & Solution',
-        cue: 'Один из главных факторов, ведущих к этой проблеме, это широкое использование одноразового пластика.',
-        chips: [
-          'One primary factor',
-          'leading to this issue',
-          'is the widespread use',
-          'of disposable plastic.',
-          'on the contrary,',
-          'address this problem',
-        ],
-        acceptedSentences: [
-          'One primary factor leading to this issue is the widespread use of disposable plastic.',
-        ],
-        explanation:
-          'Каркас «One primary factor leading to this issue is...» сразу задаёт фокус причинного абзаца.',
-      },
-      {
-        id: 'm2-l3-e14',
-        type: 'open_write',
-        stage: 3,
-        source: 'tutor_pdf',
-        prompt: 'Напиши полный абзац Body 1 (75+ слов) по модели PEEL про пользу конкуренции',
-        taskInstruction:
-          'Раскрой 1-2 преимущества конкуренции (для учёбы и/или работы). Обязательно пройди шаги Point, Explanation (This is because), Example (жизненный, без выдуманных %) и Result (As a result).',
-        minWords: 75,
-        modelAnswer:
-          'One major benefit of a competitive environment is that it encourages both students and employees to perform at their best. This is because clear benchmarks motivate individuals to sharpen their skills and manage their time efficiently. For example, university students aiming for limited scholarships often study more consistently, while professionals striving for promotion tend to develop innovative solutions at work. Furthermore, healthy rivalry helps teams raise overall standards. As a result, productivity and personal achievement can grow significantly.',
-        checklist: [
-          'Есть чёткий Point (One major benefit of...)',
-          'Есть объяснение причины (This is because...)',
-          'Есть реалистичный пример без выдуманной статистики',
-          'Есть итоговый вывод абзаца (As a result...)',
-        ],
-        explanation:
-          'Один полностью раскрытый абзац по PEEL даёт гораздо больший балл, чем перечень из 4-5 тезисов без пояснений.',
-      },
-      {
-        id: 'm2-l3-e15',
-        type: 'open_write',
-        stage: 3,
-        source: 'sorokina_course',
-        prompt: 'Напиши абзац решений Body 2 (70+ слов) для проблемы пластиковых отходов',
-        taskInstruction:
-          'Начни с «To address this issue,». Используй схему Actor (правительства/компании) + Measure (мера) + Mechanism/Example + Outcome (результат). Не выдумывай статистику.',
-        minWords: 70,
-        modelAnswer:
-          'To address this issue, both governments and manufacturers should take coordinated action. First, authorities can introduce financial incentives for companies that switch to biodegradable or recycled packaging. For example, large beverage producers could gradually replace single-use plastic bottles with reusable glass or recycled alternatives. Furthermore, supermarkets may encourage consumers to bring reusable bags by charging a small fee for disposable ones. As a result, the volume of non-recyclable waste entering landfills would decline over time.',
-        checklist: [
-          'Абзац начинается с «To address this issue,» (без On the contrary)',
-          'Названы конкретные исполнители (Actor) и реальные меры (Measure)',
-          'Показано, как мера сработает и к какому результату приведёт',
-        ],
-        explanation:
-          'Такой абзац читается логично и конкретно, без пустых призывов «люди должны стать ответственнее».',
-      },
-    ],
-  },
-  {
-    id: 'm2-l4',
-    moduleId: 'module-2-task2',
-    order: 4,
-    stageGroup: STAGE_2_GROUP,
-    title: '6 семейств связок и грамматика границ предложений',
-    subtitle: 'Причина, следствие, пример, добавление, контраст и условие без ошибок запятых',
-    estimatedMinutes: 13,
-    source: 'tutor_pdf',
-    sourcePages: 'Памятка репетитора стр. 4, 6-8; How to write an Essay стр. 18',
-    theory: {
-      summary:
-        'Связки в Task 2 оценивают не по их количеству, а по точности грамматики и пунктуации. Если запомнить, после какого слова идёт полное предложение, после какого существительное, а какое слово требует новой точки, сразу исчезают две самые частые ошибки на экзамене: comma splice и «, that».',
-      blocks: [
-        {
-          type: 'roadmap',
-          stageLabel: 'Этап 2, Урок 4 из 7',
-          whereInEssay: 'Внутри и между предложениями в Body 1 и Body 2',
-          prevLink: 'В Уроке 3 собрали каркас PEEL и Solution Frame.',
-          currentGoal:
-            'Правильно соединять причины, следствия, примеры, контрасты и условия без запяточных склеек.',
-          nextLink: 'В Уроке 5 добавим глагольные конструкции и осторожный стиль (Hedging).',
-        },
-        {
-          type: 'visual',
-          kind: 't2_linkers_bridge',
-          title: '3 синтаксические полки для всех связок',
-          caption:
-            'Каждая связка жёстко привязана к своей грамматике: союз требует глагол, предлог требует существительное или V-ing, а вводное слово ставится после точки.',
-        },
-        {
-          type: 'table',
-          title: '6 семейств связок (активное ядро vs доп. варианты)',
-          intro:
-            'Выучи по 1-2 базовых инструмента на каждое семейство (отмечены как Ядро-20), а остальные уверенно узнавай.',
-          headers: ['Функция', 'Ядро-20 + грамматика', 'Доп. варианты (узнавать)'],
-          rows: [
-            [
-              '1. Добавление и сходство',
-              'Furthermore, (+ новое предложение)',
-              'Moreover, / In addition, / Similarly, / Not only ... but also ...',
-            ],
-            [
-              '2. Причина',
-              'This is because (+ S + V) / because of (+ сущ.)',
-              'since / as (+ S + V) / due to (+ сущ.)',
-            ],
-            [
-              '3. Следствие',
-              'As a result, (+ S + V) / , which can lead to (+ сущ./V-ing)',
-              'Consequently, / Therefore, / , thereby + V-ing',
-            ],
-            [
-              '4. Пример',
-              'For example, (+ S + V)',
-              'For instance, / such as (+ сущ.) / Consider, for example, ...',
-            ],
-            [
-              '5. Контраст и уступка',
-              'However, (новое предл.) / Although (+ S + V)',
-              'Nevertheless, / whereas (+ S + V) / despite (+ сущ./V-ing)',
-            ],
-            [
-              '6. Условие',
-              'provided that (+ S + V)',
-              'if / as long as / unless (= if not)',
-            ],
-          ],
-        },
-        {
-          type: 'compare_grid',
-          title: 'Главные стыки, на которых теряют баллы в Task 2',
-          pairs: [
-            {
-              heading: 'However (новое предложение) vs Although (внутри одного)',
-              leftLabel: 'Ошибка: comma splice',
-              leftRule: 'Нельзя соединять два полных предложения через запятую и however.',
-              leftExampleEn: 'Competition raises grades, however, it creates stress.',
-              leftExampleRu: 'Ошибочная склейка двух независимых основ.',
-              rightLabel: 'Верно: точка (или точка с запятой)',
-              rightRule: 'Ставь точку перед However и запятую после него.',
-              rightExampleEn: 'Competition raises grades. However, it creates stress.',
-              rightExampleRu: 'Конкуренция повышает оценки. Однако она создаёт стресс.',
-              takeaway:
-                'Если хочешь уложиться в одно предложение, бери союз «although» или «whereas», а не «however».',
-            },
-            {
-              heading: 'because (основа) vs because of / due to (существительное)',
-              leftLabel: 'Ошибка: основа после due to / because of',
-              leftRule: 'После предлогов нельзя сразу ставить подлежащее и глагол.',
-              leftExampleEn: 'Stress rises due to employees work long hours.',
-              leftExampleRu: 'Неверно: после due to пошло полное предложение.',
-              rightLabel: 'Верно: сущ. или V-ing',
-              rightRule: 'Либо свёрни в существительное, либо замени на because.',
-              rightExampleEn: 'Stress rises due to long working hours.',
-              rightExampleRu: 'Стресс растёт из-за длинных рабочих часов.',
-              takeaway:
-                'После because / since / as идёт кто-что-делает; после because of / due to только существительное или V-ing.',
-            },
-            {
-              heading: ', which (придаточное следствия) vs , that',
-              leftLabel: 'Ошибка из шаблонов: запятая перед that',
-              leftRule: 'В английском запрещено писать «, that» для продолжения мысли.',
-              leftExampleEn: 'Staff work overtime, that can lead to burnout.',
-              leftExampleRu: 'Неверно: запятая + that.',
-              rightLabel: 'Верно: только «, which»',
-              rightRule: 'Описывает результат всей предыдущей части предложения.',
-              rightExampleEn: 'Staff work overtime, which can lead to burnout.',
-              rightExampleRu: 'Сотрудники перерабатывают, что может привести к выгоранию.',
-              takeaway:
-                'Видишь запятую перед «что (именно это)» - сразу пиши «, which».',
-            },
-          ],
-        },
-        {
-          type: 'traps',
-          title: '5 частых ловушек со связками и условиями',
-          items: [
-            {
-              wrong: 'Although competition is useful, but it causes stress.',
-              right: 'Although competition is useful, it causes stress.',
-              why: 'В английском «Although» и «but» никогда не ставятся вместе в одном предложении.',
-            },
-            {
-              wrong: 'Despite of the pressure, many students succeed.',
-              right: 'Despite the pressure, many students succeed.',
-              why: 'После despite нет предлога of (of есть только в in spite of).',
-            },
-            {
-              wrong: 'Unless companies do not reduce overtime, burnout will grow.',
-              right: 'Unless companies reduce overtime, burnout will grow.',
-              why: 'Слово unless уже означает «если не», поэтому второе отрицание (do not) не нужно.',
-            },
-            {
-              wrong: 'For example, long hours and tight deadlines.',
-              right: 'Issues such as long hours and tight deadlines raise stress.',
-              why: 'После «For example,» должно идти полное предложение (подлежащее + глагол). Список существительных вводится через «such as».',
-            },
-            {
-              wrong: 'Using «therefore» in every second sentence',
-              right: 'Чередовать As a result, / , which can lead to / , thereby + V-ing',
-              why: 'Повтор одной и той же связки показывает ограниченный диапазон Coherence & Cohesion.',
-            },
-          ],
-        },
-      ],
-    },
-    keyTakeaway:
-      'Запомни три границы: союзы (although, because, provided that) требуют полную основу, предлоги (due to, despite, such as) только существительное или V-ing, а вводные слова (However, As a result,) ставятся после точки.',
-    exercises: [
-      {
-        id: 'm2-l4-e1',
-        type: 'multiple_choice',
-        stage: 1,
-        source: 'tutor_pdf',
-        prompt: 'В каком предложении пунктуация перед «however» оформлена ПРАВИЛЬНО?',
-        options: [
-          { id: 'a', text: 'Competition boosts effort, however, it can increase anxiety.' },
-          { id: 'b', text: 'Competition boosts effort. However, it can increase anxiety.' },
-          { id: 'c', text: 'Competition boosts effort however it can increase anxiety.' },
-        ],
-        correctOptionId: 'b',
-        explanation:
-          'However является вводным словом, а не союзом. Между двумя законченными предложениями нужна точка (или точка с запятой), а не запятая.',
-      },
-      {
-        id: 'm2-l4-e2',
-        type: 'multiple_choice',
-        stage: 1,
-        source: 'tutor_pdf',
-        prompt: 'Какой вариант правильно продолжает мысль после запятой?',
-        options: [
-          { id: 'a', text: 'Many employees work late, that can damage their health.' },
-          { id: 'b', text: 'Many employees work late, which can damage their health.' },
-          { id: 'c', text: 'Many employees work late, what can damage their health.' },
-        ],
-        correctOptionId: 'b',
-        explanation:
-          'Для комментария ко всей предыдущей части предложения после запятой всегда используется «, which», никогда «, that» или «, what».',
-      },
-      {
-        id: 'm2-l4-e3',
-        type: 'matching',
-        stage: 1,
-        source: 'tutor_pdf',
-        prompt: 'Соедини связку с тем, что должно стоять сразу после неё',
-        pairs: [
-          { id: 'l1', left: 'because / since / although', right: 'полное предложение (подлежащее + глагол)' },
-          { id: 'l2', left: 'due to / because of / despite', right: 'существительное или V-ing' },
-          { id: 'l3', left: 'such as', right: 'перечень примеров (существительные)' },
-          { id: 'l4', left: 'However, / As a result,', right: 'новое предложение с заглавной буквы после точки' },
-        ],
-        explanation:
-          'Это правило за 5 секунд убирает большинство грамматических ошибок в связках.',
-      },
-      {
-        id: 'm2-l4-e4',
-        type: 'error_spotter',
-        stage: 1,
-        source: 'tutor_pdf',
-        prompt: 'Найди 1 ошибочное слово в придаточном следствия',
-        segments: [
-          'Excessive',
-          'pressure',
-          'often',
-          'causes',
-          'sleep',
-          'loss,',
-          'that',
-          'can',
-          'reduce',
-          'concentration.',
-        ],
-        errorIndex: 6,
-        correctedSegment: 'which',
-        acceptedCorrections: ['which'],
-        explanation:
-          'После запятой нельзя ставить «that» в значении «что (именно это)». Правильно: «, which can reduce concentration».',
-      },
-      {
-        id: 'm2-l4-e5',
-        type: 'error_spotter',
-        stage: 1,
-        source: 'tutor_pdf',
-        prompt: 'Найди 1 ошибочное слово перед полной грамматической основой (подлежащее + глагол)',
-        segments: [
-          'Workplace',
-          'stress',
-          'increased',
-          'sharply',
-          'despite',
-          'the',
-          'team',
-          'cooperated',
-          'well.',
-        ],
-        errorIndex: 4,
-        correctedSegment: 'although',
-        acceptedCorrections: ['although', 'though', 'even though'],
-        explanation:
-          'Перед полной основой (the team cooperated) нужен союз «although», а предлог «despite» требует существительного или V-ing.',
-      },
-      {
-        id: 'm2-l4-e6',
-        type: 'gap_fill',
-        stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Выбери правильную связку причины перед существительным',
+        prompt: 'Впиши 3 слова для старта Body 1 в Cause & Solution (Ядро-26)',
+        hint: 'f... l... t...',
         sentenceWithGap:
-          'Many talented graduates feel anxious ___ intense academic competition.',
-        inputMode: 'choice',
-        options: ['due to', 'because', 'since', 'as'],
-        acceptedAnswers: ['due to'],
-        explanation:
-          '«Intense academic competition» - это существительное (без глагола), поэтому нужен предлог «due to» (или «because of»).',
-      },
-      {
-        id: 'm2-l4-e7',
-        type: 'gap_fill',
-        stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Выбери правильный способ ввести перечень существительных без глагола',
-        sentenceWithGap:
-          'Workplace stress can trigger physical symptoms, ___ headaches and insomnia.',
-        inputMode: 'choice',
-        options: ['such as', 'for example', 'therefore', 'although'],
-        acceptedAnswers: ['such as'],
-        explanation:
-          'После запятой идёт список существительных (headaches and insomnia) без сказуемого, значит нужен предлог «such as».',
-      },
-      {
-        id: 'm2-l4-e8',
-        type: 'gap_fill',
-        stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Впиши 2 слова условной связки «при условии, что» (Ядро-20)',
-        hint: 'p... t...',
-        sentenceWithGap:
-          'Competition remains productive, ___ fair rules are strictly enforced.',
-        inputMode: 'type',
-        placeholder: 'Впиши 2 слова...',
-        acceptedAnswers: ['provided that'],
-        explanation:
-          '«provided that» (при условии, что) звучит академично и отлично работает в тезисах и решениях.',
-      },
-      {
-        id: 'm2-l4-e9',
-        type: 'gap_fill',
-        stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Впиши связку для шага Result (3 слова, Ядро-20)',
-        hint: 'A... a r...',
-        sentenceWithGap:
-          'Students receive clear feedback. ___, they correct their mistakes faster.',
+          'One primary ___ this problem is the low cost of disposable plastic.',
         inputMode: 'type',
         placeholder: 'Впиши 3 слова...',
-        acceptedAnswers: ['As a result', 'As a result,'],
+        acceptedAnswers: ['factor leading to', 'cause leading to'],
         explanation:
-          '«As a result,» (в результате) подводит итог аргумента в конце абзаца.',
+          'Точный Topic sentence для абзаца о причинах.',
       },
       {
-        id: 'm2-l4-e10',
+        id: 'm2-l6-e10',
         type: 'gap_fill',
         stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Выбери правильную форму глагола после связки «, thereby»',
+        source: 'sorokina_course',
+        prompt: 'Впиши 3 слова для старта Body 1 в Problem & Solution (Ядро-26)',
+        hint: 'p... a... w...',
         sentenceWithGap:
-          'Companies can offer flexible schedules, thereby ___ employee burnout.',
-        inputMode: 'choice',
-        options: ['reducing', 'reduce', 'to reduce', 'reduced'],
-        acceptedAnswers: ['reducing'],
+          'One major ___ heavy traffic is increased air pollution in city centres.',
+        inputMode: 'type',
+        placeholder: 'Впиши 3 слова...',
+        acceptedAnswers: ['problem associated with', 'issue associated with'],
         explanation:
-          'Конструкция результата «, thereby + V-ing» (тем самым снижая...) требует причастия с -ing.',
+          'Открывает абзац последствий и проблем в формате Problem & Solution.',
       },
       {
-        id: 'm2-l4-e11',
+        id: 'm2-l6-e11',
+        type: 'gap_fill',
+        stage: 2,
+        source: 'sorokina_course',
+        prompt: 'Впиши 4 слова старта абзаца решений (Ядро-26)',
+        hint: 'T... a... t... i...',
+        sentenceWithGap:
+          '___, employers could introduce notification-free hours after 19:00.',
+        inputMode: 'type',
+        placeholder: 'Впиши 4 слова...',
+        acceptedAnswers: ['To address this issue', 'To address this issue,'],
+        explanation:
+          'Надёжный универсальный мостик к Body 2 в обоих проблемных типах эссе.',
+      },
+      {
+        id: 'm2-l6-e12',
         type: 'chip_builder',
         stage: 2,
         source: 'tutor_pdf',
-        prompt: 'Собери сложное предложение с уступкой «Although» без лишнего «but»',
-        cue: 'Хотя конкуренция может повышать продуктивность, она нередко снижает командный дух.',
+        prompt: 'Собери 4 звена Solution Frame (Actor, Measure, Mechanism, Outcome)',
+        cue: 'Чтобы решить эту проблему, компании должны ввести гибкие смены, тем самым снижая стресс.',
         chips: [
-          'Although',
-          'competition can raise productivity,',
-          'it often weakens',
-          'team spirit.',
-          'but it often',
-          'despite',
+          'To address this issue,',
+          'companies should introduce',
+          'flexible working hours,',
+          'thereby reducing',
+          'chronic employee stress.',
+          'on the contrary,',
         ],
         acceptedSentences: [
-          'Although competition can raise productivity, it often weakens team spirit.',
+          'To address this issue, companies should introduce flexible working hours, thereby reducing chronic employee stress.',
         ],
         explanation:
-          'После придаточного с «Although» во второй части сразу идёт подлежащее и сказуемое (без «but»).',
+          'Одно плотное предложение уже включает исполнителя, меру, механизм и результат.',
       },
       {
-        id: 'm2-l4-e12',
-        type: 'chip_builder',
-        stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Собери предложение со связкой «, which can lead to»',
-        cue: 'Чрезмерная нагрузка вызывает хроническую усталость, что может привести к выгоранию.',
-        chips: [
-          'Excessive workload',
-          'causes chronic fatigue,',
-          'which can lead to',
-          'severe burnout.',
-          'that can lead',
-        ],
-        acceptedSentences: [
-          'Excessive workload causes chronic fatigue, which can lead to severe burnout.',
-        ],
-        explanation:
-          '«..., which can lead to + существительное» связывает причину и возможное последствие в одно гладкое предложение.',
-      },
-      {
-        id: 'm2-l4-e13',
-        type: 'multiple_choice',
-        stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Какая связка логичнее всего показывает сходство между учёбой и работой?',
-        options: [
-          { id: 'a', text: 'Similarly, employees face tight deadlines in corporate offices.' },
-          { id: 'b', text: 'On the contrary, employees face tight deadlines in corporate offices.' },
-          { id: 'c', text: 'Because of employees face tight deadlines in corporate offices.' },
-        ],
-        correctOptionId: 'a',
-        explanation:
-          '«Similarly,» (подобным образом) переносит аргумент с первой сферы (учёба) на вторую (работа), что репетитор активно применяет в эталонных эссе.',
-      },
-      {
-        id: 'm2-l4-e14',
-        type: 'open_write',
-        stage: 3,
-        source: 'tutor_pdf',
-        prompt: 'Перепиши 4 рубленых предложения в связный мини-абзац (55+ слов)',
-        taskInstruction:
-          'Исходник: «Students compete for grades. They study harder. Some students feel anxious. Healthy rules are important.» Объедини мысли с помощью «This is because», «However,», «, which can lead to» и «provided that».',
-        minWords: 55,
-        modelAnswer:
-          'When students compete for high grades, they often study much harder each week. This is because clear academic targets push them to stay disciplined and organized. However, intense pressure can make some learners overly anxious, which can lead to lower concentration during important exams. Therefore, competition remains beneficial provided that schools maintain supportive and fair grading standards.',
-        checklist: [
-          'Использованы связка причины (This is because) и контраст с новой точки (However,)',
-          'Есть придаточное следствия «, which can lead to» (не «, that»)',
-          'Добавлено условие через «provided that»',
-        ],
-        explanation:
-          'Плавная смена коротких и сложных конструкций с правильной пунктуацией напрямую поднимает балл по Coherence и Grammar.',
-      },
-    ],
-  },
-  {
-    id: 'm2-l5',
-    moduleId: 'module-2-task2',
-    order: 5,
-    stageGroup: STAGE_2_GROUP,
-    title: '5 полок глаголов, Hedging и связность текста',
-    subtitle: 'Как не ошибиться в "encourage to / prevent from / make do / lead to + V-ing" и убрать категоричность',
-    estimatedMinutes: 13,
-    source: 'tutor_pdf',
-    sourcePages: 'Памятка репетитора стр. 9-10; How to write an Essay стр. 19-26',
-    theory: {
-      summary:
-        'Для Band 7+ недостаточно знать тему, нужно точно управлять глаголами и избегать категоричных заявлений вроде «always» или «everyone». Все 16 конструкций из памятки репетитора легко запоминаются, если разложить их по 5 грамматическим полкам.',
-      blocks: [
-        {
-          type: 'roadmap',
-          stageLabel: 'Этап 2, Урок 5 из 7',
-          whereInEssay: 'Язык аргументации внутри Body 1 и Body 2',
-          prevLink: 'Из Урока 4 берём связки между предложениями.',
-          currentGoal:
-            'Правильно ставить частицу to / предлог from / V-ing после глаголов, смягчать тезисы через Hedging и убирать повторы слов.',
-          nextLink: 'В Уроке 6 научимся закрывать эссе точным Conclusion без новых аргументов.',
-        },
-        {
-          type: 'visual',
-          kind: 't2_hedging_scale',
-          title: 'Академическая осторожность (Hedging): почему «can / tend to» сильнее «always»',
-          caption:
-            'Категоричные заявления легко опровергнуть одним контрпримером. Осторожные формулировки звучат объективно и академично.',
-        },
-        {
-          type: 'table',
-          title: '16 конструкций из памятки репетитора на 5 чистых полках',
-          intro:
-            'Выучи 1-2 опорных глагола на каждой полке (выделены жирным), а остальные уверенно узнавай по той же модели.',
-          headers: ['Полка и формула', 'Опорные глаголы + доп. список', 'Живой пример'],
-          rows: [
-            [
-              '1. V + sb + to do',
-              'encourage (+ motivate, allow, enable, force) sb to do',
-              'Competition encourages students to manage time well.',
-            ],
-            [
-              '2. V + sb + from + V-ing',
-              'prevent (+ discourage) sb from doing',
-              'Fear of failure can prevent staff from sharing ideas.',
-            ],
-            [
-              '3. Без частицы to: V + sb + do',
-              'make sb do / help sb (to) do',
-              'Strict deadlines make employees work faster.',
-            ],
-            [
-              '4. Предлог + сущ. / V-ing',
-              'lead to / result in / contribute to / have an impact on',
-              'Overwork can lead to burning out (не lead to burn out!).',
-            ],
-            [
-              '5. Hedging и решения',
-              'tend to do / be likely to do / can / may / should / would',
-              'Graduates are more likely to succeed with support.',
-            ],
-          ],
-          footnote:
-            'Особая ловушка 4-й полки: в выражениях lead to, result in, contribute to слова to и in являются предлогами, поэтому после них ставится существительное или глагол с -ing (lead to burnout / lead to burning out).',
-        },
-        {
-          type: 'compare_grid',
-          title: 'Связность (Referencing) и безличные конструкции',
-          pairs: [
-            {
-              heading: 'Убираем повторы существительных: this / such / those who',
-              leftLabel: 'Повтор одного слова',
-              leftRule: 'Слово competition или people повторяется в каждой строке.',
-              leftExampleEn:
-                'Competition creates stress. Competition also reduces trust among people who work together.',
-              leftExampleRu: 'Конкуренция создаёт стресс. Конкуренция также снижает доверие между людьми.',
-              rightLabel: 'Точная связность (Band 7+)',
-              rightRule: 'Заменяем повтор на this pressure / such an environment / those who.',
-              rightExampleEn:
-                'Intense competition creates stress. Such pressure can also reduce trust among those who work in teams.',
-              rightExampleRu:
-                'Сильная конкуренция создаёт стресс. Такое давление может снижать доверие среди тех, кто работает в командах.',
-              takeaway:
-                'Тройка «this issue / such measures / those who» за один вечер убирает половину лексических повторов.',
-            },
-            {
-              heading: 'Правдоподобные решения: реальные модальные и 2nd Conditional',
-              leftLabel: 'Прямой приказ',
-              leftRule: 'Звучит слишком резко: «должны немедленно сделать».',
-              leftExampleEn: 'Companies must stop giving tough targets.',
-              leftExampleRu: 'Компании обязаны прекратить ставить жёсткие планы.',
-              rightLabel: 'Гибкое решение (should / would / could)',
-              rightRule: 'Показывает причину и ожидаемый результат.',
-              rightExampleEn:
-                'If companies rewarded teamwork alongside individual goals, workplace stress would decrease.',
-              rightExampleRu:
-                'Если бы компании поощряли командную работу наряду с личными целями, рабочий стресс снизился бы.',
-              takeaway:
-                'Условные предложения (1st / 2nd Conditional) сразу добавляют разнообразия в критерий Grammar.',
-            },
-          ],
-        },
-        {
-          type: 'traps',
-          title: '5 главных грамматических ловушек этой темы',
-          items: [
-            {
-              wrong: 'Excessive pressure makes employees to leave the company.',
-              right: 'Excessive pressure makes employees leave the company.',
-              why: 'После make (в активном залоге) частица to не ставится.',
-            },
-            {
-              wrong: 'Fear of mistakes prevents students to speak in class.',
-              right: 'Fear of mistakes prevents students from speaking in class.',
-              why: 'После prevent и discourage всегда идёт предлог from + V-ing.',
-            },
-            {
-              wrong: 'Chronic overtime can lead to burn out quickly.',
-              right: 'Chronic overtime can lead to burnout / burning out quickly.',
-              why: 'В lead to слово to является предлогом, а не инфинитивом, поэтому нужно либо существительное (burnout), либо глагол с -ing.',
-            },
-            {
-              wrong: 'Competition always causes depression and ruins all friendships.',
-              right: 'Excessive competition can cause anxiety and may weaken teamwork.',
-              why: 'Слова always, all, never, proves делают утверждение уязвимым и неакадемичным.',
-            },
-            {
-              wrong: 'High stress affects on productivity negatively.',
-              right: 'High stress affects productivity negatively (или has a negative impact on).',
-              why: 'Глагол affect используется без предлога on; предлог on нужен только после существительного impact/effect.',
-            },
-          ],
-        },
-      ],
-    },
-    keyTakeaway:
-      'Запомни 4 жёстких управления (encourage sb to do, prevent sb from V-ing, make sb do, lead to + сущ./V-ing) и всегда смягчай выводы через can, may, tend to, are likely to.',
-    exercises: [
-      {
-        id: 'm2-l5-e1',
-        type: 'error_spotter',
-        stage: 1,
-        source: 'tutor_pdf',
-        prompt: 'Найди 1 слово с неверной формой глагола после «prevents ... from»',
-        segments: [
-          'Fear',
-          'of',
-          'failure',
-          'often',
-          'prevents',
-          'students',
-          'from',
-          'experiment',
-          'with',
-          'creative',
-          'ideas.',
-        ],
-        errorIndex: 7,
-        correctedSegment: 'experimenting',
-        acceptedCorrections: ['experimenting'],
-        explanation:
-          'С глаголом prevent нужна модель «prevent someone from doing» (после предлога from идёт глагол с окончанием -ing: from experimenting).',
-      },
-      {
-        id: 'm2-l5-e2',
-        type: 'error_spotter',
-        stage: 1,
-        source: 'tutor_pdf',
-        prompt: 'Найди 1 лишнее/неверное категоричное слово и замени на более осторожное',
-        segments: [
-          'Strict',
-          'deadlines',
-          'always',
-          'cause',
-          'chronic',
-          'burnout',
-          'among',
-          'young',
-          'specialists.',
-        ],
-        errorIndex: 2,
-        correctedSegment: 'often',
-        acceptedCorrections: ['often', 'can', 'may', 'frequently', 'could', 'might', 'sometimes', 'usually'],
-        explanation:
-          'Абсолютное «always» делает тезис уязвимым. В академическом стиле заменяем на «often», «can» или «may».',
-      },
-      {
-        id: 'm2-l5-e3',
-        type: 'error_spotter',
-        stage: 1,
-        source: 'tutor_pdf',
-        prompt: 'Найди 1 слово с ошибкой в управлении существительного «impact»',
-        segments: [
-          'Supportive',
-          'mentoring',
-          'has',
-          'a',
-          'positive',
-          'impact',
-          'for',
-          'new',
-          'employees.',
-        ],
-        errorIndex: 6,
-        correctedSegment: 'on',
-        acceptedCorrections: ['on'],
-        explanation:
-          'После «have a positive/negative impact» всегда ставится предлог «on», не «for».',
-      },
-      {
-        id: 'm2-l5-e4',
-        type: 'matching',
-        stage: 1,
-        source: 'tutor_pdf',
-        prompt: 'Сопоставь глагол с его точным грамматическим управлением',
-        pairs: [
-          { id: 'v1', left: 'encourage / motivate / allow', right: '+ кого-то + to do' },
-          { id: 'v2', left: 'prevent / discourage', right: '+ кого-то + from + V-ing' },
-          { id: 'v3', left: 'make (в активе)', right: '+ кого-то + do (без to)' },
-          { id: 'v4', left: 'lead to / result in / contribute to', right: '+ существительное или V-ing' },
-        ],
-        explanation:
-          'Эти 4 модели закрывают практически любую причинно-следственную связь в эссе.',
-      },
-      {
-        id: 'm2-l5-e5',
-        type: 'multiple_choice',
-        stage: 1,
-        source: 'tutor_pdf',
-        prompt: 'Какой вариант правильно использует конструкцию «make someone do»?',
-        options: [
-          { id: 'a', text: 'High expectations can make students to study more seriously.' },
-          { id: 'b', text: 'High expectations can make students study more seriously.' },
-          { id: 'c', text: 'High expectations can make students studying more seriously.' },
-        ],
-        correctOptionId: 'b',
-        explanation:
-          'После «make someone» ставится чистый инфинитив без частицы to: make students study.',
-      },
-      {
-        id: 'm2-l5-e6',
-        type: 'gap_fill',
-        stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Выбери верную форму после «lead to» (помни: to здесь предлог!)',
-        sentenceWithGap:
-          'Unclear evaluation rules can lead to ___ trust within the team.',
-        inputMode: 'choice',
-        options: ['losing', 'lose', 'lost', 'to lose'],
-        acceptedAnswers: ['losing'],
-        explanation:
-          'После «lead to» нужен герундий (V-ing) или существительное: lead to losing trust.',
-      },
-      {
-        id: 'm2-l5-e7',
-        type: 'gap_fill',
-        stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Впиши 2 слова Hedging «склонны / как правило» (Ядро-20)',
-        hint: 't... t...',
-        sentenceWithGap:
-          'Employees who receive fair feedback ___ feel more committed to their work.',
-        inputMode: 'type',
-        placeholder: 'Впиши 2 слова...',
-        acceptedAnswers: ['tend to'],
-        explanation:
-          '«tend to + V» (склонны, как правило) смягчает утверждение и поднимает академический тон.',
-      },
-      {
-        id: 'm2-l5-e8',
-        type: 'gap_fill',
-        stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Впиши предлог после «discourage» (2-я полка глаголов)',
-        hint: 'f... (от)',
-        sentenceWithGap:
-          'Harsh criticism can discourage beginners ___ participating in discussions.',
-        inputMode: 'type',
-        placeholder: 'Впиши предлог...',
-        acceptedAnswers: ['from'],
-        explanation:
-          'Оба глагола 2-й полки (prevent и discourage) требуют предлога «from» перед V-ing.',
-      },
-      {
-        id: 'm2-l5-e9',
-        type: 'gap_fill',
-        stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Впиши 2 слова, чтобы завершить конструкцию «вероятнее всего» (be ___ ___)',
-        hint: 'l... t...',
-        sentenceWithGap:
-          'Students who set clear targets are more ___ achieve better exam results.',
-        inputMode: 'type',
-        placeholder: 'Впиши 2 слова...',
-        acceptedAnswers: ['likely to'],
-        explanation:
-          '«be likely to / be more likely to» - это ещё один надёжный инструмент Hedging из памятки репетитора.',
-      },
-      {
-        id: 'm2-l5-e10',
-        type: 'gap_fill',
-        stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Выбери слово для замены повтора «people» в академическом предложении',
-        sentenceWithGap:
-          '___ who balance competition with cooperation tend to build stronger careers.',
-        inputMode: 'choice',
-        options: ['Those', 'Them', 'Which', 'Peoples'],
-        acceptedAnswers: ['Those'],
-        explanation:
-          'Связка «Those who...» (те, кто...) звучит намного естественнее и академичнее, чем повтор «People who...».',
-      },
-      {
-        id: 'm2-l5-e11',
-        type: 'chip_builder',
-        stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Собери предложение с «encourage ... to» и Hedging',
-        cue: 'Здоровая конкуренция может побуждать студентов ставить чёткие учебные цели.',
-        chips: [
-          'Healthy competition',
-          'can encourage students',
-          'to set clear',
-          'academic goals.',
-          'set',
-          'from setting',
-        ],
-        acceptedSentences: [
-          'Healthy competition can encourage students to set clear academic goals.',
-        ],
-        explanation:
-          'Модальный «can» + управление «encourage someone to do» дают чистую, осторожную и грамматически точную фразу.',
-      },
-      {
-        id: 'm2-l5-e12',
+        id: 'm2-l6-e13',
         type: 'chip_builder',
         stage: 2,
         source: 'sorokina_course',
-        prompt: 'Собери условное предложение (2nd Conditional) для решения проблемы',
-        cue: 'Если бы компании поощряли командную работу, выгорание среди сотрудников снизилось бы.',
+        prompt: 'Собери Double Question Intro, отвечающее сразу на ОБА вопроса (причина + минус фриланса)',
+        cue: 'Многие выбирают работу на себя ради гибкости, хотя она может вызывать финансовую нестабильность.',
         chips: [
-          'If companies rewarded',
-          'teamwork more fairly,',
-          'employee burnout',
-          'would decline.',
-          'will decline',
-          'reward',
+          'Many individuals choose self-employment',
+          'mainly for greater schedule flexibility,',
+          'although it can also lead to',
+          'income instability and isolation.',
+          'this essay will discuss',
         ],
         acceptedSentences: [
-          'If companies rewarded teamwork more fairly, employee burnout would decline.',
+          'Many individuals choose self-employment mainly for greater schedule flexibility, although it can also lead to income instability and isolation.',
         ],
         explanation:
-          'Во 2nd Conditional: If + Past Simple (rewarded), ... would + инфинитив (would decline).',
+          'Сразу во вступлении даны контуры обоих будущих абзацев.',
       },
       {
-        id: 'm2-l5-e13',
-        type: 'multiple_choice',
+        id: 'm2-l6-e14',
+        type: 'matching',
         stage: 2,
-        source: 'tutor_pdf',
-        prompt: 'Какой вариант предложения наиболее академичен (без категоричности и ошибок управления)?',
-        options: [
-          { id: 'a', text: 'Working overtime always makes people to hate their jobs and leads to quit.' },
-          { id: 'b', text: 'Working excessive overtime can discourage employees from staying in their roles and may lead to burnout.' },
-          { id: 'c', text: 'Working overtime prevents employees to stay happy and affects on performance.' },
+        source: 'sorokina_course',
+        prompt: 'Подбери к каждой проблеме реалистичного исполнителя (Actor) и меру (Measure)',
+        pairs: [
+          { id: 's1', left: 'Перегрузка автомобилями в городе', right: 'Municipalities: expand bus lanes and park-and-ride zones' },
+          { id: 's2', left: 'Отвлекающие смартфоны на уроках', right: 'Schools: establish phone-free classroom rules' },
+          { id: 's3', left: 'Избыточная пластиковая упаковка', right: 'Governments: offer tax breaks for recyclable materials' },
         ],
-        correctOptionId: 'b',
         explanation:
-          'В варианте B идеально соблюдены Hedging (can, may), «discourage ... from V-ing» и «lead to + существительное».',
+          'Чем конкретнее пара Actor + Measure, тем выше убедительность эссе.',
       },
       {
-        id: 'm2-l5-e14',
+        id: 'm2-l6-e15',
         type: 'open_write',
         stage: 3,
-        source: 'tutor_pdf',
-        prompt: 'Улучши категоричный текст до уровня Band 7+ (55+ слов)',
+        source: 'sorokina_course',
+        prompt: 'Напиши Intro (40+ слов) для Double Question про самозанятость',
         taskInstruction:
-          'Исправь и расширь: «Competition always makes workers feel stressed. It prevents people to cooperate and leads to quit. Every company must ban individual bonuses.» Используй «can / tend to», «make sb do», «prevent sb from V-ing» и «lead to + сущ./V-ing».',
-        minWords: 55,
+          'Тема: «Nowadays many people choose to be self-employed rather than work for a company. Why might this be the case? What could be the disadvantages?» Перефразируй тему и коротко ответь на ОБА вопроса.',
+        minWords: 40,
         modelAnswer:
-          'Excessive workplace competition can make employees feel constantly stressed and anxious over time. Furthermore, intense rivalry tends to prevent colleagues from cooperating openly, which may eventually lead to losing trust or higher staff turnover. Rather than banning individual bonuses altogether, companies should encourage teams to share rewards fairly for their collective achievements.',
+          'In recent years, an increasing number of professionals have opted to work independently instead of joining traditional corporations. This shift is largely driven by a desire for flexible schedules and autonomy, although self-employment can also bring irregular income and social isolation.',
         checklist: [
-          'Убраны категоричные слова «always» и «every» (заменены на can / tend to / may)',
-          'После make нет частицы to',
-          'После prevent стоит from + V-ing',
-          'После lead to стоит существительное или V-ing',
+          'Тема перефразирована своими словами',
+          'Во 2-м предложении дан ответ на «Why?» (причина)',
+          'Во 2-м предложении дан ответ на «Disadvantages?» (минус)',
         ],
         explanation:
-          'Апгрейд тона и точное управление глаголами сразу переводят текст из уровня Band 5-6 в Band 7+.',
+          'Такое вступление сразу закрывает оба вопроса задания.',
+      },
+      {
+        id: 'm2-l6-e16',
+        type: 'open_write',
+        stage: 3,
+        source: 'sorokina_course',
+        prompt: 'Напиши Body 2 решений (90+ слов) по схеме Actor-Measure-Mechanism-Outcome',
+        taskInstruction:
+          'Проблема: рост пластикового мусора от упаковки товаров. Начни с «To address this issue,». Назови 2 реальные меры (государства и производителей/магазинов), покажи механизм (For example / thereby) и итог.',
+        minWords: 90,
+        modelAnswer:
+          'To address this issue, both governments and major manufacturers need to take practical steps. First, authorities should introduce financial incentives for businesses that replace single-use plastics with recyclable or biodegradable materials, thereby lowering the cost gap for eco-friendly packaging. For example, large beverage producers could shift toward refillable glass bottles or recycled containers across their main product lines. Moreover, supermarkets may encourage everyday shoppers to change habits by charging a modest fee for disposable plastic bags at checkouts. As a result, overall plastic waste entering landfills and oceans would decline steadily over time.',
+        checklist: [
+          'Абзац начинается с To address this issue, (без On the contrary)',
+          'Названы конкретные исполнители (Actor) и реальные меры (Measure)',
+          'Показаны механизм действия и результат (90+ слов)',
+          'Нет выдуманной статистики',
+        ],
+        explanation:
+          'Чистый, конкретный абзац решений без пустых призывов.',
+      },
+      {
+        id: 'm2-l6-e17',
+        type: 'open_write',
+        stage: 3,
+        source: 'sorokina_course',
+        prompt: 'Напиши Conclusion (35+ слов) для Cause & Solution эссе',
+        taskInstruction:
+          'Подытожь причину (дешёвая одноразовая упаковка) и решение (стимулы государства + переход компаний на переработку) за 1-2 предложения.',
+        minWords: 35,
+        modelAnswer:
+          'In conclusion, environmental damage from plastic waste stems primarily from heavy reliance on cheap single-use packaging. To tackle this challenge effectively, governments must combine clear regulations with incentives that encourage companies to adopt reusable and recyclable alternatives.',
+        checklist: [
+          'Начато с In conclusion,',
+          'Связаны воедино и причина (Body 1), и решение (Body 2)',
+          'Нет новых аргументов и примеров',
+        ],
+        explanation:
+          'Логичное завершение эссе проблемно-решенческого типа.',
       },
     ],
   },
